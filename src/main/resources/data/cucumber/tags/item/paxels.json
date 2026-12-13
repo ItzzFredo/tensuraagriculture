@@ -8,6 +8,12 @@
     "tensuraagriculture:mithril_paxel",
     "tensuraagriculture:orichalcum_paxel",
     "tensuraagriculture:adamantite_paxel",
-    "tensuraagriculture:hihiirokane_paxel"
+    "tensuraagriculture:hihiirokane_paxel",
+    "tensuraagriculture:wooden_paxel",
+    "tensuraagriculture:stone_paxel",
+    "tensuraagriculture:iron_paxel",
+    "tensuraagriculture:golden_paxel",
+    "tensuraagriculture:diamond_paxel",
+    "tensuraagriculture:netherite_paxel"
   ]
 }

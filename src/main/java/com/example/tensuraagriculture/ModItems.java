@@ -6,7 +6,6 @@ import java.util.Map;
 import io.github.manasmods.tensura.item.TensuraToolTiers;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Tiers;
-import net.neoforged.fml.ModList;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tier;
 import net.neoforged.bus.api.IEventBus;
@@ -16,13 +15,6 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(TensuraAgriculture.MODID);
-
-    /** Metal paxels only exist when Mystical Agradditions and Tensura Gear Evolution are installed. */
-    public static final boolean PAXELS_ENABLED = ModList.get().isLoaded("mysticalagradditions")
-            && ModList.get().isLoaded("gearevolution");
-
-    /** Vanilla paxels only exist when Tensura Gear Evolution is installed. */
-    public static final boolean VANILLA_PAXELS_ENABLED = ModList.get().isLoaded("gearevolution");
 
     /** Paxel name -> Tensura tool tier. */
     private static final Map<String, TensuraToolTiers> PAXELS = new LinkedHashMap<>();
@@ -79,16 +71,12 @@ public class ModItems {
                     () -> new SkillPotionItem(new Item.Properties(), kind)));
         }
 
-        if (PAXELS_ENABLED) {
-            PAXELS.forEach((name, tier) ->
-                    PAXEL_ITEMS.put(name + "_paxel",
-                            ITEMS.register(name + "_paxel", () -> new TensuraPaxelItem(tier, new Item.Properties()))));
-        }
-        if (VANILLA_PAXELS_ENABLED) {
-            VANILLA_PAXELS.forEach((name, tier) ->
-                    PAXEL_ITEMS.put(name + "_paxel",
-                            ITEMS.register(name + "_paxel", () -> new TensuraPaxelItem(tier, new Item.Properties()))));
-        }
+        PAXELS.forEach((name, tier) ->
+                PAXEL_ITEMS.put(name + "_paxel",
+                        ITEMS.register(name + "_paxel", () -> new TensuraPaxelItem(tier, new Item.Properties()))));
+        VANILLA_PAXELS.forEach((name, tier) ->
+                PAXEL_ITEMS.put(name + "_paxel",
+                        ITEMS.register(name + "_paxel", () -> new TensuraPaxelItem(tier, new Item.Properties()))));
         ITEMS.register(modEventBus);
         modEventBus.addListener(ModItems::addCreative);
     }

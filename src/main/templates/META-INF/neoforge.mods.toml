@@ -119,8 +119,8 @@ ORE SENSE - A Tensura ability earned by mining 1000 ores. It appears as a learna
     ordering="AFTER"
     side="BOTH"
 
-# Optional: Tensura Gear Evolution enables EP gain from mining and faster
-# paxel evolution chains. Paxels only register when it is present.
+# Optional: Tensura Gear Evolution adds EP gain from mining and evolution
+# chains for our paxels. Paxels work as plain 3-in-1 tools without it.
 [[dependencies.${mod_id}]]
     modId="gearevolution"
     type="optional"

@@ -23,11 +23,5 @@
   "result": {
     "id": "tensuraagriculture:iron_paxel",
     "count": 1
-  },
-  "neoforge:conditions": [
-    {
-      "type": "neoforge:mod_loaded",
-      "modid": "gearevolution"
-    }
-  ]
+  }
 }
