@@ -6,6 +6,7 @@ import java.util.Map;
 import io.github.manasmods.tensura.item.TensuraToolTiers;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Tiers;
+import net.neoforged.fml.ModList;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Tier;
 import net.neoforged.bus.api.IEventBus;
@@ -82,7 +83,8 @@ public class ModItems {
     }
 
     private static void addCreative(BuildCreativeModeTabContentsEvent event) {
-        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES
+                && ModList.get().isLoaded("mysticalagradditions")) {
             PAXEL_ITEMS.values().forEach(event::accept);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {

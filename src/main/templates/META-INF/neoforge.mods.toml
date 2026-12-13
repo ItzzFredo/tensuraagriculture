@@ -110,8 +110,8 @@ ORE SENSE - A Tensura ability earned by mining 1000 ores. It appears as a learna
     ordering="NONE"
     side="BOTH"
 
-# Optional: if Mystical Agradditions is installed, load after it so our
-# paxels sit nicely alongside its content. Not required.
+# Optional: Mystical Agradditions gates our paxels - their recipes and
+# creative-tab entries only appear when it is installed.
 [[dependencies.${mod_id}]]
     modId="mysticalagradditions"
     type="optional"
