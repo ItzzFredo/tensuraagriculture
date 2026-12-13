@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:sissie_fin"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_sissie",
+    "souls": 1.0
+  }
+}

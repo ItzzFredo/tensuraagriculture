@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": { "item": "mysticalagriculture:silver_essence" }
+  },
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "result": { "id": "tensura:silver_ingot", "count": 1 }
+}

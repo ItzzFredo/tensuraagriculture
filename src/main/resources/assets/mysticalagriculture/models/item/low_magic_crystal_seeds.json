@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tensuraagriculture:item/seeds/low_magic_crystal_seeds"
+  }
+}

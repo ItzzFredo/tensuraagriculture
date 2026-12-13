@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:raw_charybdis_meat"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_charybdis",
+    "souls": 1.5
+  }
+}

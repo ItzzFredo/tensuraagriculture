@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:sticky_thread"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_black_spider",
+    "souls": 0.5
+  }
+}

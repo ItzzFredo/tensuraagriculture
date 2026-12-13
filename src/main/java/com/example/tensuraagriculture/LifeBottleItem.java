@@ -1,0 +1,98 @@
+package com.example.tensuraagriculture;
+
+import java.util.List;
+
+import io.github.manasmods.tensura.util.EnergyHelper;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.Item.TooltipContext;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.UseAnim;
+import net.minecraft.world.level.Level;
+
+/**
+ * Drinkable bottles brewed from Life Essence and Hihi'Irokane Ingots. Each
+ * type permanently boosts one of the player's stats when consumed.
+ */
+public class LifeBottleItem extends Item {
+    public enum Type {
+        EP("tensuraagriculture.life_bottle.ep"),
+        MAGICULE("tensuraagriculture.life_bottle.magicule"),
+        AURA("tensuraagriculture.life_bottle.aura");
+
+        private final String messageKey;
+
+        Type(String messageKey) {
+            this.messageKey = messageKey;
+        }
+    }
+
+    private final Type type;
+
+    public LifeBottleItem(Properties properties, Type type) {
+        super(properties);
+        this.type = type;
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        player.startUsingItem(hand);
+        return InteractionResultHolder.consume(player.getItemInHand(hand));
+    }
+
+    @Override
+    public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
+        if (!level.isClientSide && entity instanceof Player player) {
+            apply(player);
+            player.displayClientMessage(Component.translatable(type.messageKey,
+                    String.format(java.util.Locale.ROOT, "%.0f%%",
+                            (Config.lifeBottleBoost() - 1.0) * 100.0)), true);
+        }
+        if (!entity.hasInfiniteMaterials()) {
+            stack.shrink(1);
+        }
+        return stack;
+    }
+
+    private void apply(Player player) {
+        applyBoost(player, type);
+    }
+
+    /** Applies the configured permanent boost for the given bottle type. */
+    public static void applyBoost(Player player, Type type) {
+        double boost = Config.lifeBottleBoost();
+        switch (type) {
+            case EP -> EnergyHelper.multiplyMaxEP(player, boost);
+            case MAGICULE -> EnergyHelper.setMaxMagicule(player,
+                    EnergyHelper.getBaseMaxMagicule(player) * boost);
+            case AURA -> EnergyHelper.setMaxAura(player,
+                    EnergyHelper.getBaseMaxAura(player) * boost);
+        }
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip,
+            TooltipFlag flag) {
+        double percent = (Config.lifeBottleBoost() - 1.0) * 100.0;
+        tooltip.add(Component.translatable(
+                "tensuraagriculture.life_bottle." + type.name().toLowerCase(java.util.Locale.ROOT) + ".tooltip",
+                String.format(java.util.Locale.ROOT, "%.0f%%", percent))
+                .withStyle(net.minecraft.ChatFormatting.GRAY));
+        super.appendHoverText(stack, context, tooltip, flag);
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack, LivingEntity entity) {
+        return 32;
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.DRINK;
+    }
+}

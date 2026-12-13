@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tensuraagriculture:item/essence/fire_elemental_essence"
+  }
+}

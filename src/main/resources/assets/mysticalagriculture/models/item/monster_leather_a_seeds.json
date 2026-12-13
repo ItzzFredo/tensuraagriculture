@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tensuraagriculture:item/seeds/monster_leather_a_seeds"
+  }
+}

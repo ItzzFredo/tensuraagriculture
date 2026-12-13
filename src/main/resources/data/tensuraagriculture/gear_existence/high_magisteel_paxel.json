@@ -1,0 +1,7 @@
+{
+  "type": "tensuraagriculture:high_magisteel_paxel",
+  "evolution": "tensuraagriculture:pure_magisteel_paxel",
+  "minEP": 15000,
+  "maxEP": 50000,
+  "epGain": 0.02
+}

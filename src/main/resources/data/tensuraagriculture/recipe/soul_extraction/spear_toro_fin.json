@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:spear_toro_fin"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_spear_toro",
+    "souls": 1.0
+  }
+}

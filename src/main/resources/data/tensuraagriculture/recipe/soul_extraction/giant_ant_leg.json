@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:giant_ant_leg"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_giant_ant",
+    "souls": 0.5
+  }
+}

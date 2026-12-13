@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "H": {
+      "item": "tensura:hihiirokane_ingot"
+    }
+  },
+  "pattern": [
+    "   ",
+    "H H",
+    " H "
+  ],
+  "result": {
+    "id": "tensuraagriculture:hihirokane_bottle",
+    "count": 1
+  }
+}

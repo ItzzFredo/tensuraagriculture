@@ -1,0 +1,7 @@
+{
+  "type": "tensuraagriculture:diamond_paxel",
+  "evolution": "tensuraagriculture:netherite_paxel",
+  "minEP": 0,
+  "maxEP": 7000,
+  "epGain": 0.003
+}

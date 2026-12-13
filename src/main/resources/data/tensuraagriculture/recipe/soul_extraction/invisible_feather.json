@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:invisible_feather"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_one_eyed_owl",
+    "souls": 1.0
+  }
+}

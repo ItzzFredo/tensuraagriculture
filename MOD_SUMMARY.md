@@ -1,0 +1,87 @@
+# Tensura Agriculture
+
+*A farming and exploration addon for Tensura: Reincarnated, built on Mystical Agriculture.*
+
+Tensura Agriculture bridges the gap between Tensura's progression and Mystical Agriculture's farming loop. Grow Tensura-themed resources as crops — including one seed per monster — brew stat-boosting bottles, craft paxels that grow with you, and learn a custom skill that lets you sense hidden ores.
+
+---
+
+## Features
+
+### Tensura Crops (Mystical Agriculture integration)
+
+**35 crops** growable through standard Mystical Agriculture farming: plant seeds, harvest produce, and compress the harvest into essences for crafting. Fully compatible with MA's mechanics — growth speed, fertilizer, and essence compression all work as usual.
+
+- **13 resource crops** — farm shared Tensura materials (monster leathers, magisteel, mithril, orichalcum, adamantite, hihiirokane, elementals, and more). Seeds are crafted in the Infusion Altar from the material + tier essence.
+- **21 mob crops** — one seed per monster, crafted from a **soul jar** of that mob (filled with a Soulium Dagger) + tier essence, exactly like MA's own chicken/cow crops. Multi-entity families share one crop (e.g. all three daemon types → one Daemon crop).
+- **1 special crop — Life Seeds** *(disabled by default, enable in config)* — seeds are crafted from filled Hihi'Irokane Bottles; its essence brews the stat bottles below.
+- **Soul Extractor support** — data-driven recipes let every mob drop convert into the matching mob's souls, so jars can be filled without the dagger.
+- Each crop's essence uncrafts back into its Tensura material(s); rarer secondary drops cost more essence.
+
+### Life Seed Bottles
+
+A self-contained potion chain:
+
+1. Craft an **empty Hihi'Irokane Bottle** (3 Hihi'Irokane ingots).
+2. Right-click it to drain **1,000,000 EP** → becomes a **filled bottle** (Infusion Altar material for Life Seeds).
+3. Grow Life Seeds → **Life Essence** + sand essence brews three drinkable bottles, each permanently boosting a stat by **+10%** (configurable):
+   - **EP Bottle** — max EP
+   - **Magicule Bottle** — max Magicule
+   - **Aura Bottle** — max Aura
+
+### Evolving Paxels (Gear Evolution integration)
+
+- **14 craftable paxels** — the all-in-one tool — themed around Tensura gear tiers.
+- Paxels participate in **Gear Evolution**: they level up and evolve through multi-stage chains as you use them.
+- Optional integration: paxels only appear when both **Mystical Agradditions** and **Tensura: Gear Evolution** are installed.
+
+### Ore Sense (custom Tensura skill)
+
+A brand-new skill learnable after mining a configurable number of ores (**1,000** by default):
+
+- **Select mode** — opens a searchable GUI of every ore type you've discovered while mining. Pick which ores to track (deepslate variants are merged automatically).
+- **Search mode** — press the ability key to release a pulse: an expanding particle wave sweeps outward and all selected ores in range glow through walls for a few seconds. Has a cooldown shown on the Tensura ability HUD.
+- **Sense mode (mastered)** — at max mastery the pulse becomes a **toggleable persistent sense**: highlights stay on continuously while draining magicule per second, auto-shutting-off when you're out. Radius and selection limits scale with mastery; rarer ores grant more mastery when scanned.
+
+Ore Sense works in singleplayer and on servers, syncs across relogs/dimension changes, and respects chunk loading. If the skill is removed (`/tensura reset`, revoke, unlearn), all ore-sense progress is wiped for a fresh start.
+
+### `/tensuraagriculture` command
+
+Admin/testing commands (op level 2):
+
+- `reload` — re-apply the config file without restarting
+- `boost <ep|magicule|aura> [player]` — apply a bottle stat boost directly
+- `bottle fill` — fill a held empty Hihi'Irokane Bottle for free
+- `oresense reset|unlock [player]` — wipe or bypass the ore-mining requirement
+
+---
+
+## Requirements
+
+| Mod | Requirement |
+|---|---|
+| Mystical Agriculture | **Required** |
+| Tensura: Reincarnated | **Required** |
+| Mystical Agradditions | Optional (needed for paxels) |
+| Tensura: Gear Evolution | Optional (needed for paxel evolution) |
+
+Minecraft **1.21.1**, **NeoForge**.
+
+---
+
+## Configuration
+
+All settings live in `config/tensuraagriculture-common.toml`:
+
+- **`[crops.<name>]`** — per-crop `enabled`, `tier`, and `material` overrides (35 crops; `life` defaults to disabled)
+- **`[ore_sense.general]`** — pulse duration, cooldowns, radii, pick limits, magicule costs, mastery divisor, scan interval, ores-to-learn
+- **`[life_bottles.general]`** — bottle EP cost and stat boost multiplier
+
+Ore Sense progress is wiped automatically when the skill is removed.
+
+---
+
+## Credits
+
+- **Author:** Fredo (ItzzFredolineHD)
+- **License:** MIT

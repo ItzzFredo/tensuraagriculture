@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "X": {
+      "item": "mysticalagriculture:life_essence"
+    },
+    "#": {
+      "item": "tensura:hihiirokane_ingot"
+    }
+  },
+  "pattern": [
+    " X ",
+    "#X#",
+    " # "
+  ],
+  "result": {
+    "id": "tensuraagriculture:aura_bottle",
+    "count": 1
+  }
+}

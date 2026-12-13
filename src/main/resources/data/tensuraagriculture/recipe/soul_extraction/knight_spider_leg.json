@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:knight_spider_leg"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_knight_spider",
+    "souls": 1.0
+  }
+}

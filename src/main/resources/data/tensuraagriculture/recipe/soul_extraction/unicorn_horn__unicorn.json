@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:unicorn_horn"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_unicorn",
+    "souls": 1.0
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "tensuraagriculture:stone_paxel",
+  "evolution": "tensuraagriculture:iron_paxel",
+  "minEP": 0,
+  "maxEP": 500,
+  "epGain": 0.003
+}

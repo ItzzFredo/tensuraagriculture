@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:armorsaurus_shell"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_armorsaurus",
+    "souls": 1.0
+  }
+}

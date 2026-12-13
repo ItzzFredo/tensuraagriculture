@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:raw_blade_tiger_meat"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_blade_tiger",
+    "souls": 1.0
+  }
+}

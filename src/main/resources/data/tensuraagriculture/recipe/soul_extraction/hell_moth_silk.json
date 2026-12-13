@@ -1,0 +1,10 @@
+{
+  "type": "mysticalagriculture:soul_extraction",
+  "input": {
+    "item": "tensura:hell_moth_silk"
+  },
+  "result": {
+    "type": "tensuraagriculture:soul_hell_moth",
+    "souls": 1.0
+  }
+}

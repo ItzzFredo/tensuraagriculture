@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "values": [
+    "tensuraagriculture:silver_paxel",
+    "tensuraagriculture:low_magisteel_paxel",
+    "tensuraagriculture:high_magisteel_paxel",
+    "tensuraagriculture:pure_magisteel_paxel",
+    "tensuraagriculture:mithril_paxel",
+    "tensuraagriculture:orichalcum_paxel",
+    "tensuraagriculture:adamantite_paxel",
+    "tensuraagriculture:hihiirokane_paxel",
+    "tensuraagriculture:wooden_paxel",
+    "tensuraagriculture:stone_paxel",
+    "tensuraagriculture:iron_paxel",
+    "tensuraagriculture:golden_paxel",
+    "tensuraagriculture:diamond_paxel",
+    "tensuraagriculture:netherite_paxel"
+  ]
+}

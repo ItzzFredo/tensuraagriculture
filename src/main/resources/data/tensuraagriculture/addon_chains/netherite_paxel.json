@@ -1,0 +1,7 @@
+{
+  "item": "tensuraagriculture:netherite_paxel",
+  "minEP": 0,
+  "maxEP": 13500,
+  "epGain": 0.003,
+  "evolution": "tensuraagriculture:low_magisteel_paxel"
+}
