@@ -48,11 +48,15 @@ authors="Fredo (ItzzFredolineHD)"
 description='''
 Tensura Agriculture bridges Tensura: Reincarnated and Mystical Agriculture.
 
-CROPS - Grow crops for 17 essences: the eight Tensura metals (Magic Ore, Low/High/Pure Magisteel, Mithril, Orichalcum, Adamantite, Hihi'Irokane) plus Slime Core, three Magic Crystals and the five Elemental essences. Seeds are crafted from the real Tensura materials, essences craft back into them, and every crop can be toggled, re-tiered or re-materialed in the config file.
+CROPS - Grow crops for essences using real Tensura materials as seeds: the eight Tensura metals (Magic Ore, Low/High/Pure Magisteel, Mithril, Orichalcum, Adamantite, Hihi'Irokane), Slime Core, Magic Crystals, the five Elemental essences, Life Essence and Skill Essence. Every crop can be toggled, re-tiered or re-materialed in the config file.
+
+LIFE BOTTLES - Fill a Hihi'Irokane Bottle by permanently sacrificing 1,000,000 of your max EP, then drink the EP, Magicule or Aura bottles to permanently raise the matching stat by 10%.
+
+SKILL POTIONS - Skill Essence brews into ten potion types: the six skill categories (Resistance, Intrinsic, Common, Extra, Unique, Ultimate) plus Magic, Battlewill, Spiritual and Mastery. Each grants one random skill from its pool with configurable catalysts, per-category blacklists, weighted rolls and duplicate handling. The Spiritual potion contracts a random elemental spirit through Tensura's own spirit system (granting its magic and manipulation), and the Mastery potion pushes unmastered skills toward mastery - or learns a new one if everything is mastered.
 
 PAXELS - Craftable tools combining pickaxe, axe and shovel in one. Available in six vanilla materials and eight Tensura metals. When paired with Tensura: Gear Evolution (and Mystical Agradditions for the metal tiers) they earn EP from mining and kills, evolving automatically up the ladder from Wooden all the way to Hihi'Irokane - the same progression as Tensura's own gear.
 
-ORE SENSE - A Tensura ability earned by mining 1000 ores. Select which ores you have discovered and the sense highlights them through walls within a mastery-scaled radius. Comes with a selection GUI, rarity-weighted mastery, a Search pulse and a permanent toggle at max mastery.
+ORE SENSE - A Tensura ability earned by mining 1000 ores. It appears as a learnable skill in the Extra Skills list; once learned, select which ores you have discovered and the sense highlights them through walls within a mastery-scaled radius. Comes with a selection GUI, rarity-weighted mastery, a Search pulse and a permanent toggle at max mastery.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
