@@ -332,17 +332,29 @@ public class Config {
         return v == null ? java.util.List.of() : v.get();
     }
 
+    /** True when the named crop's "enabled" flag is on (missing = enabled). */
+    public static boolean cropEnabled(String name) {
+        CropSettings s = crops.get(name);
+        return s == null || s.enabled().get();
+    }
+
     public static boolean potionEnabled(SkillPotionItem.Kind kind) {
         var v = potionEnabled.get(kind);
-        return v == null || v.get();
+        // Potions brew from Skill Essence — unavailable without the crop.
+        return (v == null || v.get()) && cropEnabled("skill");
     }
     public static boolean lifeBottleEnabled(LifeBottleItem.Type type) {
         var v = lifeBottleEnabled.get(type);
-        return v == null || v.get();
+        // Bottles are brewed from Life Essence — unavailable without the crop.
+        return (v == null || v.get()) && cropEnabled("life");
     }
     public static boolean oreSenseEnabled() { return oreSenseEnabled.get(); }
     public static boolean paxelsEnabled() { return paxelsEnabled.get(); }
     public static boolean hihirokaneBottleEnabled() { return hihirokaneBottleEnabled.get(); }
+    /** Bottle toggle AND the Life crop being enabled — its only purpose is Life Seeds. */
+    public static boolean hihirokaneBottleAvailable() {
+        return hihirokaneBottleEnabled() && cropEnabled("life");
+    }
     public static boolean prodigyEnabled() { return prodigyEnabled.get(); }
     public static double prodigyMaxMasteryMultiplier() { return prodigyMaxMasteryMultiplier.get(); }
     public static double prodigyMaxResistanceBonus() { return prodigyMaxResistanceBonus.get(); }
@@ -361,6 +373,9 @@ public class Config {
     public static boolean isFeatureEnabled(String feature) {
         if (feature == null) {
             return false;
+        }
+        if (feature.startsWith("crop:")) {
+            return cropEnabled(feature.substring(5));
         }
         if (feature.startsWith("potion:")) {
             SkillPotionItem.Kind kind = SkillPotionItem.Kind.byName(feature.substring(7));

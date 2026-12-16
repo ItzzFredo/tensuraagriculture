@@ -89,7 +89,7 @@ public class ModItems {
             PAXEL_ITEMS.values().forEach(event::accept);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS
-                && Config.hihirokaneBottleEnabled()) {
+                && Config.hihirokaneBottleAvailable()) {
             event.accept(HIHIIROKANE_BOTTLE);
             event.accept(HIHIIROKANE_BOTTLE_FILLED);
         }

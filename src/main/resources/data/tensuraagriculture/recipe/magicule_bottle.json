@@ -22,6 +22,10 @@
     {
       "type": "tensuraagriculture:feature_enabled",
       "feature": "life_bottle:magicule"
+    },
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "crop:life"
     }
   ]
 }

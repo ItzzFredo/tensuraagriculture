@@ -22,6 +22,10 @@
     {
       "type": "tensuraagriculture:feature_enabled",
       "feature": "life_bottle:ep"
+    },
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "crop:life"
     }
   ]
 }

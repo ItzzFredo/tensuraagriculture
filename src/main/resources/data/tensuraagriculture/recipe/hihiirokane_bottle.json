@@ -19,6 +19,10 @@
     {
       "type": "tensuraagriculture:feature_enabled",
       "feature": "hihirokane_bottle"
+    },
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "crop:life"
     }
   ]
 }

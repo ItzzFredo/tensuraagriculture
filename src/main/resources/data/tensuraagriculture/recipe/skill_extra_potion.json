@@ -5,6 +5,10 @@
     {
       "type": "tensuraagriculture:feature_enabled",
       "feature": "potion:extra"
+    },
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "crop:skill"
     }
   ]
 }

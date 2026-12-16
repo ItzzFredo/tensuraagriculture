@@ -5,6 +5,10 @@
     {
       "type": "tensuraagriculture:feature_enabled",
       "feature": "potion:common"
+    },
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "crop:skill"
     }
   ]
 }
