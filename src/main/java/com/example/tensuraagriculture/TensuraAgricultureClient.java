@@ -13,6 +13,12 @@ public class TensuraAgricultureClient {
         // Ore Sense x-ray highlighting and client state.
         com.example.tensuraagriculture.client.OreSenseClient.init();
 
+        // The reincarnation screen reads Tensura's starting-skill pool
+        // client-side, so keep Prodigy in it here too.
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
+                        com.example.tensuraagriculture.prodigy.ProdigyStarterPool.clientTick());
+
         // Mystical Agriculture tags its crop items with an "Added By: <mod>"
         // tooltip line. Hide it only when it credits this mod.
         String ourDisplayName = net.neoforged.fml.ModList.get()

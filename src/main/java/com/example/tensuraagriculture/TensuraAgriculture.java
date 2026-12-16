@@ -50,6 +50,10 @@ public class TensuraAgriculture {
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onIncomingDamage);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onDeath);
+            // Keep Prodigy in Tensura's starting-unique-skill pool while enabled.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                    (net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) ->
+                            com.example.tensuraagriculture.prodigy.ProdigyStarterPool.serverTick());
             com.example.tensuraagriculture.network.OreSenseNetwork.register(modEventBus);
             // The skill-wide toggle option is disabled: toggling is handled
             // by pressing the key in Sense mode instead. Tensura's own toggle
