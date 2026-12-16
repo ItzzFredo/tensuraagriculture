@@ -367,6 +367,69 @@ public class Config {
     public static int prodigyHardLessonHits() { return prodigyHardLessonHits.get(); }
 
     /**
+     * Raw toggle behind a feature key (ignores cross-feature dependencies
+     * like potions requiring the skill crop). Null for unknown keys.
+     */
+    private static ModConfigSpec.BooleanValue featureToggle(String feature) {
+        if (feature == null) {
+            return null;
+        }
+        if (feature.startsWith("crop:")) {
+            CropSettings s = crops.get(feature.substring(5));
+            return s == null ? null : s.enabled();
+        }
+        if (feature.startsWith("potion:")) {
+            SkillPotionItem.Kind kind = SkillPotionItem.Kind.byName(feature.substring(7));
+            return kind == null ? null : potionEnabled.get(kind);
+        }
+        if (feature.startsWith("life_bottle:")) {
+            String name = feature.substring(12).toUpperCase(java.util.Locale.ROOT);
+            for (LifeBottleItem.Type type : LifeBottleItem.Type.values()) {
+                if (type.name().equals(name)) {
+                    return lifeBottleEnabled.get(type);
+                }
+            }
+            return null;
+        }
+        return switch (feature) {
+            case "paxels" -> paxelsEnabled;
+            case "hihirokane_bottle" -> hihirokaneBottleEnabled;
+            case "ore_sense" -> oreSenseEnabled;
+            case "prodigy" -> prodigyEnabled;
+            default -> null;
+        };
+    }
+
+    /** Sets a feature toggle at runtime; persists to the config file. */
+    public static boolean setFeatureEnabled(String feature, boolean value) {
+        ModConfigSpec.BooleanValue v = featureToggle(feature);
+        if (v == null) {
+            return false;
+        }
+        v.set(value);
+        return true;
+    }
+
+    /** Every settable feature key, for command suggestions/listing. */
+    public static java.util.List<String> featureKeys() {
+        java.util.List<String> keys = new java.util.ArrayList<>();
+        for (String name : crops.keySet()) {
+            keys.add("crop:" + name);
+        }
+        for (SkillPotionItem.Kind kind : SkillPotionItem.Kind.values()) {
+            keys.add("potion:" + kind.configName());
+        }
+        for (LifeBottleItem.Type type : LifeBottleItem.Type.values()) {
+            keys.add("life_bottle:" + type.name().toLowerCase(java.util.Locale.ROOT));
+        }
+        keys.add("paxels");
+        keys.add("hihirokane_bottle");
+        keys.add("ore_sense");
+        keys.add("prodigy");
+        return keys;
+    }
+
+    /**
      * Feature key used by the tensuraagriculture:feature_enabled recipe
      * condition and internal checks. Returns false for unknown keys.
      */
@@ -390,13 +453,8 @@ public class Config {
             }
             return false;
         }
-        return switch (feature) {
-            case "paxels" -> paxelsEnabled();
-            case "hihirokane_bottle" -> hihirokaneBottleEnabled();
-            case "ore_sense" -> oreSenseEnabled();
-            case "prodigy" -> prodigyEnabled();
-            default -> false;
-        };
+        ModConfigSpec.BooleanValue v = featureToggle(feature);
+        return v != null && v.get();
     }
 
     static final ModConfigSpec SPEC = BUILDER.build();

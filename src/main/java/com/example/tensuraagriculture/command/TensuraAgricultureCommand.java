@@ -132,6 +132,24 @@ public final class TensuraAgricultureCommand {
                 .then(Commands.literal("unlearn")
                         .then(skillIdArg("unlearn"))));
 
+        root.then(Commands.literal("config")
+                .then(Commands.literal("set")
+                        .then(Commands.argument("key", StringArgumentType.word())
+                                .suggests(TensuraAgricultureCommand::suggestFeatureKeys)
+                                .then(Commands.argument("value",
+                                        com.mojang.brigadier.arguments.BoolArgumentType.bool())
+                                        .executes(ctx -> configSet(ctx,
+                                                StringArgumentType.getString(ctx, "key"),
+                                                com.mojang.brigadier.arguments.BoolArgumentType
+                                                        .getBool(ctx, "value"))))))
+                .then(Commands.literal("get")
+                        .then(Commands.argument("key", StringArgumentType.word())
+                                .suggests(TensuraAgricultureCommand::suggestFeatureKeys)
+                                .executes(ctx -> configGet(ctx,
+                                        StringArgumentType.getString(ctx, "key")))))
+                .then(Commands.literal("list")
+                        .executes(TensuraAgricultureCommand::configList)));
+
         event.getDispatcher().register(root);
     }
 
@@ -152,7 +170,8 @@ public final class TensuraAgricultureCommand {
     private static int usage(CommandContext<CommandSourceStack> ctx) {
         feedback(ctx, "Subcommands: reload | boost <ep|magicule|aura> [player] | "
                 + "bottle fill [player] | oresense reset|unlock [player] | "
-                + "prodigy reset|xp|level|points [player] | skill give|unlearn <id> [player]");
+                + "prodigy reset|xp|level|points [player] | skill give|unlearn <id> [player] | "
+                + "config set|get|list");
         return 0;
     }
 
@@ -294,6 +313,40 @@ public final class TensuraAgricultureCommand {
             ids.add(skill.getRegistryName().toString());
         }
         return SharedSuggestionProvider.suggest(ids, builder);
+    }
+
+    private static int configSet(CommandContext<CommandSourceStack> ctx, String key, boolean value) {
+        if (!Config.setFeatureEnabled(key, value)) {
+            feedback(ctx, "Unknown config key '" + key + "'. Try /tensuraagriculture config list.");
+            return 0;
+        }
+        TensuraCrops.applyConfig();
+        feedback(ctx, key + " = " + value
+                + " (saved to config; run /reload for recipe viewers to update).");
+        return 1;
+    }
+
+    private static int configGet(CommandContext<CommandSourceStack> ctx, String key) {
+        if (!Config.featureKeys().contains(key)) {
+            feedback(ctx, "Unknown config key '" + key + "'. Try /tensuraagriculture config list.");
+            return 0;
+        }
+        feedback(ctx, key + " = " + Config.isFeatureEnabled(key)
+                + " (effective; dependencies may force false).");
+        return 1;
+    }
+
+    private static int configList(CommandContext<CommandSourceStack> ctx) {
+        for (String key : Config.featureKeys()) {
+            ctx.getSource().sendSuccess(
+                    () -> Component.literal(key + " = " + Config.isFeatureEnabled(key)), false);
+        }
+        return 1;
+    }
+
+    private static java.util.concurrent.CompletableFuture<Suggestions> suggestFeatureKeys(
+            CommandContext<CommandSourceStack> ctx, SuggestionsBuilder builder) {
+        return SharedSuggestionProvider.suggest(Config.featureKeys(), builder);
     }
 
     private static void feedback(CommandContext<CommandSourceStack> ctx, String message) {
