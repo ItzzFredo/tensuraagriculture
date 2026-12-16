@@ -73,6 +73,42 @@ public final class ProdigyData {
         player.getPersistentData().remove(DATA_KEY);
     }
 
+    // --- Talent tree: XP and level ---
+
+    public static double getXp(Player player) {
+        return data(player).getDouble("xp");
+    }
+
+    public static void setXp(Player player, double xp) {
+        CompoundTag data = data(player);
+        data.putDouble("xp", Math.max(0, xp));
+        save(player, data);
+    }
+
+    public static void addXp(Player player, double amount) {
+        setXp(player, getXp(player) + amount);
+    }
+
+    public static int getLevel(Player player) {
+        return data(player).getInt("level");
+    }
+
+    public static void setLevel(Player player, int level) {
+        CompoundTag data = data(player);
+        data.putInt("level", Math.max(0, level));
+        save(player, data);
+    }
+
+    public static int getSkillPoints(Player player) {
+        return data(player).getInt("points");
+    }
+
+    public static void setSkillPoints(Player player, int points) {
+        CompoundTag data = data(player);
+        data.putInt("points", Math.max(0, points));
+        save(player, data);
+    }
+
     // --- Learn from Defeat: last killing damage type ---
 
     public static void recordKiller(Player player, String damageKey) {
