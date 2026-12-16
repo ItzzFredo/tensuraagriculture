@@ -1,0 +1,94 @@
+package com.example.tensuraagriculture.prodigy;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.StringTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.world.entity.player.Player;
+
+/**
+ * Per-player Prodigy persistence (survives death via persistent data).
+ * Currently holds Hard Lessons hit counters, learned-via-hard-lessons
+ * resistance ids and last-killer info for Learn from Defeat; the talent
+ * tree state will live here too.
+ */
+public final class ProdigyData {
+    private static final String DATA_KEY = "tensuraagriculture:prodigy";
+
+    private ProdigyData() {}
+
+    private static CompoundTag data(Player player) {
+        return player.getPersistentData().getCompound(DATA_KEY);
+    }
+
+    private static void save(Player player, CompoundTag data) {
+        player.getPersistentData().put(DATA_KEY, data);
+    }
+
+    // --- Hard Lessons: hits per damage type ---
+
+    public static int hardLessonHits(Player player, String damageKey) {
+        return data(player).getCompound("hard_lessons").getInt(damageKey);
+    }
+
+    public static int addHardLessonHit(Player player, String damageKey) {
+        CompoundTag data = data(player);
+        CompoundTag hits = data.getCompound("hard_lessons");
+        int count = hits.getInt(damageKey) + 1;
+        hits.putInt(damageKey, count);
+        data.put("hard_lessons", hits);
+        save(player, data);
+        return count;
+    }
+
+    public static boolean isHardLessonLearned(Player player, String skillId) {
+        return readList(data(player).getList("hard_lesson_skills", Tag.TAG_STRING)).contains(skillId);
+    }
+
+    public static void markHardLessonLearned(Player player, String skillId) {
+        CompoundTag data = data(player);
+        Set<String> set = new LinkedHashSet<>(readList(data.getList("hard_lesson_skills", Tag.TAG_STRING)));
+        set.add(skillId);
+        ListTag list = new ListTag();
+        for (String id : set) {
+            list.add(StringTag.valueOf(id));
+        }
+        data.put("hard_lesson_skills", list);
+        save(player, data);
+    }
+
+    private static Set<String> readList(ListTag list) {
+        Set<String> out = new LinkedHashSet<>();
+        for (Tag t : list) {
+            out.add(t.getAsString());
+        }
+        return out;
+    }
+
+    // --- Learn from Defeat: last killing damage type ---
+
+    public static void recordKiller(Player player, String damageKey) {
+        CompoundTag data = data(player);
+        data.putString("last_killer_type", damageKey);
+        data.putLong("last_killer_time", player.level().getGameTime());
+        save(player, data);
+    }
+
+    public static String lastKillerType(Player player) {
+        return data(player).getString("last_killer_type");
+    }
+
+    public static long lastKillerTime(Player player) {
+        return data(player).getLong("last_killer_time");
+    }
+
+    /** Stable key for a damage source: its damage type registry id. */
+    public static String damageKey(net.minecraft.world.damagesource.DamageSource source) {
+        return source.typeHolder().unwrapKey()
+                .map(k -> k.location().toString())
+                .orElseGet(source::getMsgId);
+    }
+}

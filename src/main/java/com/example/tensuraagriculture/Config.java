@@ -212,6 +212,21 @@ public class Config {
         prodigyRespecCount = BUILDER
                 .comment("How many respec items a full respec costs.")
                 .defineInRange("respec_count", 8, 1, 640);
+        prodigyAcquireMagiculeCost = BUILDER
+                .comment("Magicule cost to learn the Prodigy skill (kept very low so it")
+                .comment("can be taken at the start).")
+                .defineInRange("acquire_magicule_cost", 100.0, 0.0, 1.0E9);
+        prodigyLearnPointRequirement = BUILDER
+                .comment("Learn-point requirement to finish learning Prodigy.")
+                .defineInRange("learn_point_requirement", 1, 1, 100000);
+        prodigyHeadStartBonus = BUILDER
+                .comment("Flat bonus added to learn-point gains while Prodigy is owned")
+                .comment("(Head Start passive).")
+                .defineInRange("head_start_bonus", 1.0, 0.0, 100.0);
+        prodigyHardLessonHits = BUILDER
+                .comment("Hits of the same damage type needed before Hard Lessons")
+                .comment("teaches the matching resistance skill.")
+                .defineInRange("hard_lesson_hits", 5, 1, 1000);
         BUILDER.pop();
     }
 
@@ -243,6 +258,10 @@ public class Config {
     private static ModConfigSpec.BooleanValue prodigyNullificationEnabled;
     private static ModConfigSpec.ConfigValue<String> prodigyRespecItem;
     private static ModConfigSpec.IntValue prodigyRespecCount;
+    private static ModConfigSpec.DoubleValue prodigyAcquireMagiculeCost;
+    private static ModConfigSpec.IntValue prodigyLearnPointRequirement;
+    private static ModConfigSpec.DoubleValue prodigyHeadStartBonus;
+    private static ModConfigSpec.IntValue prodigyHardLessonHits;
 
     public static int oreSensePulseTicks() { return oreSensePulseTicks.get(); }
     public static int oreSensePulseCooldownSeconds() { return oreSensePulseCooldownSeconds.get(); }
@@ -325,6 +344,10 @@ public class Config {
     public static boolean prodigyNullificationEnabled() { return prodigyNullificationEnabled.get(); }
     public static String prodigyRespecItem() { return prodigyRespecItem.get(); }
     public static int prodigyRespecCount() { return prodigyRespecCount.get(); }
+    public static double prodigyAcquireMagiculeCost() { return prodigyAcquireMagiculeCost.get(); }
+    public static int prodigyLearnPointRequirement() { return prodigyLearnPointRequirement.get(); }
+    public static double prodigyHeadStartBonus() { return prodigyHeadStartBonus.get(); }
+    public static int prodigyHardLessonHits() { return prodigyHardLessonHits.get(); }
 
     /**
      * Feature key used by the tensuraagriculture:feature_enabled recipe

@@ -175,6 +175,10 @@ public class SkillPotionItem extends Item {
         List<ManasSkill> candidates = new ArrayList<>();
         var blacklist = Config.skillPotionBlacklist(poolName);
         for (ManasSkill skill : SkillAPI.getSkillRegistry()) {
+            if (skill.getRegistryName().equals(
+                    com.example.tensuraagriculture.skill.ProdigySkill.PRODIGY_ID)) {
+                continue; // Prodigy is never potion-granted.
+            }
             if (effective.test(skill)
                     && storage.getSkill(skill.getRegistryName()).isEmpty()
                     && !blacklist.contains(skill.getRegistryName().toString())) {
@@ -346,6 +350,10 @@ public class SkillPotionItem extends Item {
         }
         List<ManasSkill> candidates = new ArrayList<>();
         for (ManasSkill skill : SkillAPI.getSkillRegistry()) {
+            if (skill.getRegistryName().equals(
+                    com.example.tensuraagriculture.skill.ProdigySkill.PRODIGY_ID)) {
+                continue;
+            }
             if (storage.getSkill(skill.getRegistryName()).isEmpty()
                     && !blacklist.contains(skill.getRegistryName().toString())) {
                 candidates.add(skill);

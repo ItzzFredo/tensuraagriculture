@@ -41,6 +41,15 @@ public class TensuraAgriculture {
             io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry()
                     .register(com.example.tensuraagriculture.ore.OreSenseData.SKILL_ID,
                             com.example.tensuraagriculture.skill.OreSenseSkill::new);
+            // Prodigy is always registered; Config.prodigyEnabled() gates
+            // whether it can actually be learned.
+            io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry()
+                    .register(com.example.tensuraagriculture.skill.ProdigySkill.PRODIGY_ID,
+                            com.example.tensuraagriculture.skill.ProdigySkill::new);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onIncomingDamage);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onDeath);
             com.example.tensuraagriculture.network.OreSenseNetwork.register(modEventBus);
             // The skill-wide toggle option is disabled: toggling is handled
             // by pressing the key in Sense mode instead. Tensura's own toggle
