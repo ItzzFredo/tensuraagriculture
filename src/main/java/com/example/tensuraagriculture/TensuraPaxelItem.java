@@ -86,14 +86,15 @@ public class TensuraPaxelItem extends TieredItem {
 
     @Override
     public boolean canPerformAction(ItemStack stack, ItemAbility itemAbility) {
-        return ItemAbilities.DEFAULT_PICKAXE_ACTIONS.contains(itemAbility)
+        return Config.paxelsEnabled()
+                && (ItemAbilities.DEFAULT_PICKAXE_ACTIONS.contains(itemAbility)
                 || ItemAbilities.DEFAULT_AXE_ACTIONS.contains(itemAbility)
-                || ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(itemAbility);
+                || ItemAbilities.DEFAULT_SHOVEL_ACTIONS.contains(itemAbility));
     }
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        return true;
+        return Config.paxelsEnabled();
     }
 
     @Override
@@ -103,6 +104,9 @@ public class TensuraPaxelItem extends TieredItem {
 
     @Override
     public InteractionResult useOn(UseOnContext context) {
+        if (!Config.paxelsEnabled()) {
+            return InteractionResult.PASS;
+        }
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         Player player = context.getPlayer();

@@ -25,6 +25,16 @@ public class TensuraAgriculture {
         ModItems.register(modEventBus);
         ModRecipes.register(modEventBus);
 
+        // Recipe condition: {"type":"tensuraagriculture:feature_enabled","feature":"..."}
+        // reads our COMMON config so disabled features hide their recipes.
+        var conditionCodecs = net.neoforged.neoforge.registries.DeferredRegister
+                .<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.conditions.ICondition>>create(
+                        net.neoforged.neoforge.registries.NeoForgeRegistries.Keys.CONDITION_CODECS,
+                        TensuraAgriculture.MODID);
+        conditionCodecs.register("feature_enabled",
+                () -> com.example.tensuraagriculture.condition.FeatureEnabledCondition.CODEC);
+        conditionCodecs.register(modEventBus);
+
         // Ore Sense ability (requires Tensura's skill system, which is a
         // mandatory dependency anyway).
         if (net.neoforged.fml.ModList.get().isLoaded("tensura")) {

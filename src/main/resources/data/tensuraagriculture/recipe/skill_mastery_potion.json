@@ -1,4 +1,10 @@
 {
   "type": "tensuraagriculture:skill_potion",
-  "potion": "mastery"
+  "potion": "mastery",
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "potion:mastery"
+    }
+  ]
 }

@@ -20,10 +20,10 @@ import net.minecraft.world.level.Level;
  * filled variant, which is the Life Seed crop's Infusion Altar material.
  * The filled variant is inert.
  */
-public class HihirokaneBottleItem extends Item {
+public class HihiirokaneBottleItem extends Item {
     private final boolean filled;
 
-    public HihirokaneBottleItem(Properties properties, boolean filled) {
+    public HihiirokaneBottleItem(Properties properties, boolean filled) {
         super(properties);
         this.filled = filled;
     }
@@ -39,7 +39,7 @@ public class HihirokaneBottleItem extends Item {
         boolean free = player.hasInfiniteMaterials();
         if (!free && EnergyHelper.getMaxEP(player) < cost) {
             player.displayClientMessage(Component.translatable(
-                    "tensuraagriculture.hihirokane_bottle.no_ep",
+                    "tensuraagriculture.hihiirokane_bottle.no_ep",
                     String.format(java.util.Locale.ROOT, "%,.0f", EnergyHelper.getMaxEP(player)),
                     String.format(java.util.Locale.ROOT, "%,.0f", cost)), true);
             return InteractionResultHolder.fail(stack);
@@ -56,7 +56,7 @@ public class HihirokaneBottleItem extends Item {
             }
         }
 
-        ItemStack filledStack = new ItemStack(ModItems.HIHIROKANE_BOTTLE_FILLED.get());
+        ItemStack filledStack = new ItemStack(ModItems.HIHIIROKANE_BOTTLE_FILLED.get());
         if (stack.getCount() == 1) {
             player.setItemInHand(hand, filledStack);
         } else {
@@ -72,10 +72,10 @@ public class HihirokaneBottleItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip,
             TooltipFlag flag) {
         if (filled) {
-            tooltip.add(Component.translatable("tensuraagriculture.hihirokane_bottle_filled.tooltip")
+            tooltip.add(Component.translatable("tensuraagriculture.hihiirokane_bottle_filled.tooltip")
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
         } else {
-            tooltip.add(Component.translatable("tensuraagriculture.hihirokane_bottle.tooltip",
+            tooltip.add(Component.translatable("tensuraagriculture.hihiirokane_bottle.tooltip",
                     String.format(java.util.Locale.ROOT, "%,.0f", Config.lifeBottleEpCost()))
                     .withStyle(net.minecraft.ChatFormatting.GRAY));
         }

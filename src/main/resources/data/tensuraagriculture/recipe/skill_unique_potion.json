@@ -1,4 +1,10 @@
 {
   "type": "tensuraagriculture:skill_potion",
-  "potion": "unique"
+  "potion": "unique",
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "potion:unique"
+    }
+  ]
 }

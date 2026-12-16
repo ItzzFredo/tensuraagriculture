@@ -93,7 +93,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             // Life Seeds: seeds are crafted from filled Hihi'Irokane bottles.
             // Disabled by default (see DEFAULT_DISABLED); its essence crafts
             // the EP/Magicule/Aura bottles.
-            new CropDef("life",                   CropTier.FIVE, 0xFFFFFF, "tensuraagriculture:hihirokane_bottle_filled", true),
+            new CropDef("life",                   CropTier.FIVE, 0xFFFFFF, "tensuraagriculture:hihiirokane_bottle_filled", true),
 
             // Skill Seeds: seeds are crafted from magic tomes; its essence
             // brews the skill potion line. Disabled by default like Life.

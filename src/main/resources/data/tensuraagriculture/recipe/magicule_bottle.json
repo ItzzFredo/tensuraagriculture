@@ -17,5 +17,11 @@
   "result": {
     "id": "tensuraagriculture:magicule_bottle",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "life_bottle:magicule"
+    }
+  ]
 }

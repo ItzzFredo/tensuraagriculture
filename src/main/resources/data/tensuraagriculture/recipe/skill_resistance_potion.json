@@ -1,4 +1,10 @@
 {
   "type": "tensuraagriculture:skill_potion",
-  "potion": "resistance"
+  "potion": "resistance",
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "potion:resistance"
+    }
+  ]
 }

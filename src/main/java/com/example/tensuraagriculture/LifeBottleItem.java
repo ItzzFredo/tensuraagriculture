@@ -41,13 +41,17 @@ public class LifeBottleItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        if (!Config.lifeBottleEnabled(type)) {
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(player.getItemInHand(hand));
     }
 
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (!level.isClientSide && entity instanceof Player player) {
+        if (!level.isClientSide && entity instanceof Player player
+                && Config.lifeBottleEnabled(type)) {
             apply(player);
             player.displayClientMessage(Component.translatable(type.messageKey,
                     String.format(java.util.Locale.ROOT, "%.0f%%",

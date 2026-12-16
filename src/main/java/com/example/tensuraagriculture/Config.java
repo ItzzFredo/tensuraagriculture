@@ -19,6 +19,10 @@ public class Config {
     public static final Map<String, CropSettings> crops = new LinkedHashMap<>();
     private static final Map<String, ModConfigSpec.ConfigValue<String>> skillPotionCatalysts = new LinkedHashMap<>();
     private static final Map<String, ModConfigSpec.ConfigValue<java.util.List<? extends String>>> skillPotionBlacklists = new LinkedHashMap<>();
+    private static final Map<SkillPotionItem.Kind, ModConfigSpec.BooleanValue> potionEnabled =
+            new java.util.EnumMap<>(SkillPotionItem.Kind.class);
+    private static final Map<LifeBottleItem.Type, ModConfigSpec.BooleanValue> lifeBottleEnabled =
+            new java.util.EnumMap<>(LifeBottleItem.Type.class);
 
     static {
         BUILDER.push("crops");
@@ -162,6 +166,53 @@ public class Config {
         spiritGreaterWeight = BUILDER.defineInRange("greater_weight", 5, 0, 1000000);
         BUILDER.pop();
         BUILDER.pop();
+
+        BUILDER.push("features");
+        BUILDER.comment("Master toggles. A disabled feature cannot be crafted or used",
+                "and is hidden from the creative tab and recipe viewers.");
+        for (SkillPotionItem.Kind kind : SkillPotionItem.Kind.values()) {
+            potionEnabled.put(kind, BUILDER
+                    .comment("Enable the " + kind.configName() + " skill potion.")
+                    .define(kind.configName() + "_potion_enabled", true));
+        }
+        for (LifeBottleItem.Type type : LifeBottleItem.Type.values()) {
+            lifeBottleEnabled.put(type, BUILDER
+                    .comment("Enable the " + type.name().toLowerCase(java.util.Locale.ROOT)
+                            + " Life Bottle.")
+                    .define(type.name().toLowerCase(java.util.Locale.ROOT) + "_bottle_enabled", true));
+        }
+        oreSenseEnabled = BUILDER
+                .comment("Enable the Ore Sense ability.")
+                .define("ore_sense_enabled", true);
+        paxelsEnabled = BUILDER
+                .comment("Enable paxels. Recipes additionally require Mystical Agradditions;")
+                .comment("Gear Evolution adds EP gain and evolution chains when installed.")
+                .define("paxels_enabled", true);
+        BUILDER.pop();
+
+        BUILDER.push("prodigy");
+        BUILDER.comment("Prodigy unique skill and its talent tree (disabled by default).");
+        prodigyEnabled = BUILDER
+                .comment("Enable the Prodigy skill.")
+                .define("enabled", false);
+        prodigyMaxMasteryMultiplier = BUILDER
+                .comment("Hard cap on the total mastery multiplier granted by Prodigy itself")
+                .comment("(core passives + talent nodes combined). Does not limit other mods.")
+                .defineInRange("max_mastery_multiplier", 12.0, 1.0, 100.0);
+        prodigyMaxResistanceBonus = BUILDER
+                .comment("Hard cap on the total bonus Prodigy grants to resistances and")
+                .comment("damage reduction, as a fraction (1.0 = +100%). Prevents near-immunity.")
+                .defineInRange("max_resistance_bonus", 1.0, 0.0, 10.0);
+        prodigyNullificationEnabled = BUILDER
+                .comment("Allow the Second Nature node to grant Nullification effects.")
+                .define("nullification_enabled", true);
+        prodigyRespecItem = BUILDER
+                .comment("Item consumed per respec of the Prodigy talent tree.")
+                .define("respec_item", "tensura:medium_quality_magic_crystal");
+        prodigyRespecCount = BUILDER
+                .comment("How many respec items a full respec costs.")
+                .defineInRange("respec_count", 8, 1, 640);
+        BUILDER.pop();
     }
 
     private static ModConfigSpec.IntValue oreSensePulseTicks;
@@ -184,6 +235,14 @@ public class Config {
     private static ModConfigSpec.IntValue spiritLesserWeight;
     private static ModConfigSpec.IntValue spiritMediumWeight;
     private static ModConfigSpec.IntValue spiritGreaterWeight;
+    private static ModConfigSpec.BooleanValue oreSenseEnabled;
+    private static ModConfigSpec.BooleanValue paxelsEnabled;
+    private static ModConfigSpec.BooleanValue prodigyEnabled;
+    private static ModConfigSpec.DoubleValue prodigyMaxMasteryMultiplier;
+    private static ModConfigSpec.DoubleValue prodigyMaxResistanceBonus;
+    private static ModConfigSpec.BooleanValue prodigyNullificationEnabled;
+    private static ModConfigSpec.ConfigValue<String> prodigyRespecItem;
+    private static ModConfigSpec.IntValue prodigyRespecCount;
 
     public static int oreSensePulseTicks() { return oreSensePulseTicks.get(); }
     public static int oreSensePulseCooldownSeconds() { return oreSensePulseCooldownSeconds.get(); }
@@ -248,6 +307,52 @@ public class Config {
     public static java.util.List<? extends String> skillPotionBlacklist(String kind) {
         var v = skillPotionBlacklists.get(kind);
         return v == null ? java.util.List.of() : v.get();
+    }
+
+    public static boolean potionEnabled(SkillPotionItem.Kind kind) {
+        var v = potionEnabled.get(kind);
+        return v == null || v.get();
+    }
+    public static boolean lifeBottleEnabled(LifeBottleItem.Type type) {
+        var v = lifeBottleEnabled.get(type);
+        return v == null || v.get();
+    }
+    public static boolean oreSenseEnabled() { return oreSenseEnabled.get(); }
+    public static boolean paxelsEnabled() { return paxelsEnabled.get(); }
+    public static boolean prodigyEnabled() { return prodigyEnabled.get(); }
+    public static double prodigyMaxMasteryMultiplier() { return prodigyMaxMasteryMultiplier.get(); }
+    public static double prodigyMaxResistanceBonus() { return prodigyMaxResistanceBonus.get(); }
+    public static boolean prodigyNullificationEnabled() { return prodigyNullificationEnabled.get(); }
+    public static String prodigyRespecItem() { return prodigyRespecItem.get(); }
+    public static int prodigyRespecCount() { return prodigyRespecCount.get(); }
+
+    /**
+     * Feature key used by the tensuraagriculture:feature_enabled recipe
+     * condition and internal checks. Returns false for unknown keys.
+     */
+    public static boolean isFeatureEnabled(String feature) {
+        if (feature == null) {
+            return false;
+        }
+        if (feature.startsWith("potion:")) {
+            SkillPotionItem.Kind kind = SkillPotionItem.Kind.byName(feature.substring(7));
+            return kind != null && potionEnabled(kind);
+        }
+        if (feature.startsWith("life_bottle:")) {
+            String name = feature.substring(12).toUpperCase(java.util.Locale.ROOT);
+            for (LifeBottleItem.Type type : LifeBottleItem.Type.values()) {
+                if (type.name().equals(name)) {
+                    return lifeBottleEnabled(type);
+                }
+            }
+            return false;
+        }
+        return switch (feature) {
+            case "paxels" -> paxelsEnabled();
+            case "ore_sense" -> oreSenseEnabled();
+            case "prodigy" -> prodigyEnabled();
+            default -> false;
+        };
     }
 
     static final ModConfigSpec SPEC = BUILDER.build();

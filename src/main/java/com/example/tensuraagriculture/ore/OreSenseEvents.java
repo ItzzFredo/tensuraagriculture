@@ -12,6 +12,15 @@ public final class OreSenseEvents {
     private OreSenseEvents() {}
 
     public static void onBlockBreak(BlockEvent.BreakEvent event) {
+        if (!com.example.tensuraagriculture.Config.paxelsEnabled()
+                && event.getPlayer().getMainHandItem()
+                        .getItem() instanceof com.example.tensuraagriculture.TensuraPaxelItem) {
+            event.setCanceled(true);
+            return;
+        }
+        if (!com.example.tensuraagriculture.Config.oreSenseEnabled()) {
+            return;
+        }
         if (event.getPlayer() instanceof ServerPlayer player) {
             OreSenseData.onOreMined(player, event.getState());
         }

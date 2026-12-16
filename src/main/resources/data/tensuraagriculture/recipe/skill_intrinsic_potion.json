@@ -1,4 +1,10 @@
 {
   "type": "tensuraagriculture:skill_potion",
-  "potion": "intrinsic"
+  "potion": "intrinsic",
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "potion:intrinsic"
+    }
+  ]
 }

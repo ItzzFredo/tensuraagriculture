@@ -128,6 +128,9 @@ public class SkillPotionItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        if (!Config.potionEnabled(kind)) {
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(player.getItemInHand(hand));
     }
@@ -146,6 +149,9 @@ public class SkillPotionItem extends Item {
 
     /** Applies the potion effect. Returns false when the potion is refunded (not consumed). */
     private boolean apply(Player player) {
+        if (!Config.potionEnabled(kind)) {
+            return false;
+        }
         return switch (kind) {
             case SPIRITUAL -> applySpirit(player);
             case MASTERY -> applyMastery(player);

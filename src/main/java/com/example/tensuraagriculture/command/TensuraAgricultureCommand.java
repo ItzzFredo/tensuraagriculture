@@ -103,13 +103,13 @@ public final class TensuraAgricultureCommand {
     private static int fillBottle(CommandContext<CommandSourceStack> ctx, ServerPlayer player) {
         for (InteractionHand hand : InteractionHand.values()) {
             ItemStack stack = player.getItemInHand(hand);
-            if (stack.is(ModItems.HIHIROKANE_BOTTLE.get())) {
+            if (stack.is(ModItems.HIHIIROKANE_BOTTLE.get())) {
                 if (stack.getCount() == 1) {
                     player.setItemInHand(hand,
-                            new ItemStack(ModItems.HIHIROKANE_BOTTLE_FILLED.get()));
+                            new ItemStack(ModItems.HIHIIROKANE_BOTTLE_FILLED.get()));
                 } else {
                     stack.shrink(1);
-                    ItemStack filled = new ItemStack(ModItems.HIHIROKANE_BOTTLE_FILLED.get());
+                    ItemStack filled = new ItemStack(ModItems.HIHIIROKANE_BOTTLE_FILLED.get());
                     if (!player.getInventory().add(filled)) {
                         player.drop(filled, false);
                     }

@@ -45,8 +45,8 @@ public class ModItems {
 
     private static final Map<String, DeferredItem<? extends Item>> PAXEL_ITEMS = new LinkedHashMap<>();
 
-    public static DeferredItem<HihirokaneBottleItem> HIHIROKANE_BOTTLE;
-    public static DeferredItem<HihirokaneBottleItem> HIHIROKANE_BOTTLE_FILLED;
+    public static DeferredItem<HihiirokaneBottleItem> HIHIIROKANE_BOTTLE;
+    public static DeferredItem<HihiirokaneBottleItem> HIHIIROKANE_BOTTLE_FILLED;
     public static DeferredItem<LifeBottleItem> EP_BOTTLE;
     public static DeferredItem<LifeBottleItem> MAGICULE_BOTTLE;
     public static DeferredItem<LifeBottleItem> AURA_BOTTLE;
@@ -56,10 +56,10 @@ public class ModItems {
             new java.util.EnumMap<>(SkillPotionItem.Kind.class);
 
     public static void register(IEventBus modEventBus) {
-        HIHIROKANE_BOTTLE = ITEMS.register("hihirokane_bottle",
-                () -> new HihirokaneBottleItem(new Item.Properties(), false));
-        HIHIROKANE_BOTTLE_FILLED = ITEMS.register("hihirokane_bottle_filled",
-                () -> new HihirokaneBottleItem(new Item.Properties(), true));
+        HIHIIROKANE_BOTTLE = ITEMS.register("hihiirokane_bottle",
+                () -> new HihiirokaneBottleItem(new Item.Properties(), false));
+        HIHIIROKANE_BOTTLE_FILLED = ITEMS.register("hihiirokane_bottle_filled",
+                () -> new HihiirokaneBottleItem(new Item.Properties(), true));
         EP_BOTTLE = ITEMS.register("ep_bottle",
                 () -> new LifeBottleItem(new Item.Properties(), LifeBottleItem.Type.EP));
         MAGICULE_BOTTLE = ITEMS.register("magicule_bottle",
@@ -84,18 +84,29 @@ public class ModItems {
 
     private static void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES
+                && Config.paxelsEnabled()
                 && ModList.get().isLoaded("mysticalagradditions")) {
             PAXEL_ITEMS.values().forEach(event::accept);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-            event.accept(HIHIROKANE_BOTTLE);
-            event.accept(HIHIROKANE_BOTTLE_FILLED);
+            event.accept(HIHIIROKANE_BOTTLE);
+            event.accept(HIHIIROKANE_BOTTLE_FILLED);
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
-            event.accept(EP_BOTTLE);
-            event.accept(MAGICULE_BOTTLE);
-            event.accept(AURA_BOTTLE);
-            SKILL_POTIONS.values().forEach(event::accept);
+            for (LifeBottleItem.Type type : LifeBottleItem.Type.values()) {
+                if (Config.lifeBottleEnabled(type)) {
+                    event.accept(switch (type) {
+                        case EP -> EP_BOTTLE;
+                        case MAGICULE -> MAGICULE_BOTTLE;
+                        case AURA -> AURA_BOTTLE;
+                    });
+                }
+            }
+            SKILL_POTIONS.forEach((kind, item) -> {
+                if (Config.potionEnabled(kind)) {
+                    event.accept(item);
+                }
+            });
         }
     }
 }

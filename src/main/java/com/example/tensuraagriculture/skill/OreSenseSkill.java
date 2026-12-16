@@ -17,7 +17,7 @@ public class OreSenseSkill extends Skill {
     @Override
     public boolean checkAcquiringRequirement(net.minecraft.world.entity.player.Player player, double magicule) {
         // Shown grayed out in the skill menu until the player has mined enough ores.
-        return OreSenseData.hasMetOreRequirement(player);
+        return Config.oreSenseEnabled() && OreSenseData.hasMetOreRequirement(player);
     }
 
     @Override
@@ -70,7 +70,7 @@ public class OreSenseSkill extends Skill {
 
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int keyNumber, int mode) {
-        if (!(entity instanceof ServerPlayer player)) {
+        if (!(entity instanceof ServerPlayer player) || !Config.oreSenseEnabled()) {
             return;
         }
         if (mode == 0) {
@@ -99,7 +99,7 @@ public class OreSenseSkill extends Skill {
 
     @Override
     public boolean canTick(ManasSkillInstance instance, LivingEntity entity) {
-        return instance.isToggled();
+        return Config.oreSenseEnabled() && instance.isToggled();
     }
 
     @Override
@@ -118,7 +118,8 @@ public class OreSenseSkill extends Skill {
 
     @Override
     public void onTick(ManasSkillInstance instance, LivingEntity entity) {
-        if (!(entity instanceof ServerPlayer player) || player.level().isClientSide()) {
+        if (!(entity instanceof ServerPlayer player) || player.level().isClientSide()
+                || !Config.oreSenseEnabled()) {
             return;
         }
         var tag = instance.getOrCreateTag();
