@@ -88,7 +88,8 @@ public class ModItems {
                 && ModList.get().isLoaded("mysticalagradditions")) {
             PAXEL_ITEMS.values().forEach(event::accept);
         }
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS
+                && Config.hihirokaneBottleEnabled()) {
             event.accept(HIHIIROKANE_BOTTLE);
             event.accept(HIHIIROKANE_BOTTLE_FILLED);
         }

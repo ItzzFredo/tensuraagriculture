@@ -68,6 +68,11 @@ public final class ProdigyData {
         return out;
     }
 
+    /** Wipes all Prodigy progress (Hard Lessons, last-killer, tree state). */
+    public static void reset(Player player) {
+        player.getPersistentData().remove(DATA_KEY);
+    }
+
     // --- Learn from Defeat: last killing damage type ---
 
     public static void recordKiller(Player player, String damageKey) {

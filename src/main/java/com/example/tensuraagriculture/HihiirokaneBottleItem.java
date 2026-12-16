@@ -31,7 +31,7 @@ public class HihiirokaneBottleItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
-        if (filled || level.isClientSide) {
+        if (filled || level.isClientSide || !Config.hihirokaneBottleEnabled()) {
             return InteractionResultHolder.pass(stack);
         }
 

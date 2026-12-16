@@ -14,5 +14,11 @@
   "result": {
     "id": "tensuraagriculture:hihiirokane_bottle",
     "count": 1
-  }
+  },
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "hihirokane_bottle"
+    }
+  ]
 }

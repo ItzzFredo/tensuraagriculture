@@ -56,6 +56,9 @@ public class SkillPotionRecipe implements CraftingRecipe {
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
+        if (!Config.potionEnabled(kind)) {
+            return false;
+        }
         Item catalyst = catalystItem(kind.configName());
         if (catalyst == Items.AIR) {
             return false;

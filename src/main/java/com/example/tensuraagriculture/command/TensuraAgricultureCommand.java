@@ -74,12 +74,20 @@ public final class TensuraAgricultureCommand {
                                         false))
                                 .then(Commands.argument("player", EntityArgument.player())
                                         .executes(ctx -> oreSense(ctx,
-                                                EntityArgument.getPlayer(ctx, "player"), false))))));
+                                                EntityArgument.getPlayer(ctx, "player"), false)))))
+
+                .then(Commands.literal("prodigy")
+                        .then(Commands.literal("reset")
+                                .executes(ctx -> prodigy(ctx,
+                                        (ServerPlayer) ctx.getSource().getEntityOrException()))
+                                .then(Commands.argument("player", EntityArgument.player())
+                                        .executes(ctx -> prodigy(ctx,
+                                                EntityArgument.getPlayer(ctx, "player")))))));
     }
 
     private static int usage(CommandContext<CommandSourceStack> ctx) {
         feedback(ctx, "Subcommands: reload | boost <ep|magicule|aura> [player] | "
-                + "bottle fill | oresense reset|unlock [player]");
+                + "bottle fill | oresense reset|unlock [player] | prodigy reset [player]");
         return 0;
     }
 
@@ -133,6 +141,13 @@ public final class TensuraAgricultureCommand {
             feedback(ctx, player.getName().getString()
                     + "'s Ore Sense requirement was marked as met — learn it from the skill menu.");
         }
+        return 1;
+    }
+
+    private static int prodigy(CommandContext<CommandSourceStack> ctx, Player player) {
+        com.example.tensuraagriculture.prodigy.ProdigyData.reset(player);
+        feedback(ctx, player.getName().getString()
+                + "'s Prodigy data was reset (Hard Lessons, tree progress).");
         return 1;
     }
 

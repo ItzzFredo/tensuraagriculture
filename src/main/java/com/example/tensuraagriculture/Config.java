@@ -188,6 +188,9 @@ public class Config {
                 .comment("Enable paxels. Recipes additionally require Mystical Agradditions;")
                 .comment("Gear Evolution adds EP gain and evolution chains when installed.")
                 .define("paxels_enabled", true);
+        hihirokaneBottleEnabled = BUILDER
+                .comment("Enable the Hihi'Irokane Bottle (Life Seed altar material).")
+                .define("hihirokane_bottle_enabled", true);
         BUILDER.pop();
 
         BUILDER.push("prodigy");
@@ -252,6 +255,7 @@ public class Config {
     private static ModConfigSpec.IntValue spiritGreaterWeight;
     private static ModConfigSpec.BooleanValue oreSenseEnabled;
     private static ModConfigSpec.BooleanValue paxelsEnabled;
+    private static ModConfigSpec.BooleanValue hihirokaneBottleEnabled;
     private static ModConfigSpec.BooleanValue prodigyEnabled;
     private static ModConfigSpec.DoubleValue prodigyMaxMasteryMultiplier;
     private static ModConfigSpec.DoubleValue prodigyMaxResistanceBonus;
@@ -338,6 +342,7 @@ public class Config {
     }
     public static boolean oreSenseEnabled() { return oreSenseEnabled.get(); }
     public static boolean paxelsEnabled() { return paxelsEnabled.get(); }
+    public static boolean hihirokaneBottleEnabled() { return hihirokaneBottleEnabled.get(); }
     public static boolean prodigyEnabled() { return prodigyEnabled.get(); }
     public static double prodigyMaxMasteryMultiplier() { return prodigyMaxMasteryMultiplier.get(); }
     public static double prodigyMaxResistanceBonus() { return prodigyMaxResistanceBonus.get(); }
@@ -372,6 +377,7 @@ public class Config {
         }
         return switch (feature) {
             case "paxels" -> paxelsEnabled();
+            case "hihirokane_bottle" -> hihirokaneBottleEnabled();
             case "ore_sense" -> oreSenseEnabled();
             case "prodigy" -> prodigyEnabled();
             default -> false;
