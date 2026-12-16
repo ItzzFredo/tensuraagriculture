@@ -188,9 +188,9 @@ public class Config {
                 .comment("Enable paxels. Recipes additionally require Mystical Agradditions;")
                 .comment("Gear Evolution adds EP gain and evolution chains when installed.")
                 .define("paxels_enabled", true);
-        hihirokaneBottleEnabled = BUILDER
+        hihiirokaneBottleEnabled = BUILDER
                 .comment("Enable the Hihi'Irokane Bottle (Life Seed altar material).")
-                .define("hihirokane_bottle_enabled", true);
+                .define("hihiirokane_bottle_enabled", true);
         BUILDER.pop();
 
         BUILDER.push("prodigy");
@@ -255,7 +255,7 @@ public class Config {
     private static ModConfigSpec.IntValue spiritGreaterWeight;
     private static ModConfigSpec.BooleanValue oreSenseEnabled;
     private static ModConfigSpec.BooleanValue paxelsEnabled;
-    private static ModConfigSpec.BooleanValue hihirokaneBottleEnabled;
+    private static ModConfigSpec.BooleanValue hihiirokaneBottleEnabled;
     private static ModConfigSpec.BooleanValue prodigyEnabled;
     private static ModConfigSpec.DoubleValue prodigyMaxMasteryMultiplier;
     private static ModConfigSpec.DoubleValue prodigyMaxResistanceBonus;
@@ -350,10 +350,10 @@ public class Config {
     }
     public static boolean oreSenseEnabled() { return oreSenseEnabled.get(); }
     public static boolean paxelsEnabled() { return paxelsEnabled.get(); }
-    public static boolean hihirokaneBottleEnabled() { return hihirokaneBottleEnabled.get(); }
+    public static boolean hihiirokaneBottleEnabled() { return hihiirokaneBottleEnabled.get(); }
     /** Bottle toggle AND the Life crop being enabled — its only purpose is Life Seeds. */
-    public static boolean hihirokaneBottleAvailable() {
-        return hihirokaneBottleEnabled() && cropEnabled("life");
+    public static boolean hihiirokaneBottleAvailable() {
+        return hihiirokaneBottleEnabled() && cropEnabled("life");
     }
     public static boolean prodigyEnabled() { return prodigyEnabled.get(); }
     public static double prodigyMaxMasteryMultiplier() { return prodigyMaxMasteryMultiplier.get(); }
@@ -393,7 +393,7 @@ public class Config {
         }
         return switch (feature) {
             case "paxels" -> paxelsEnabled;
-            case "hihirokane_bottle" -> hihirokaneBottleEnabled;
+            case "hihiirokane_bottle" -> hihiirokaneBottleEnabled;
             case "ore_sense" -> oreSenseEnabled;
             case "prodigy" -> prodigyEnabled;
             default -> null;
@@ -423,7 +423,7 @@ public class Config {
             keys.add("life_bottle:" + type.name().toLowerCase(java.util.Locale.ROOT));
         }
         keys.add("paxels");
-        keys.add("hihirokane_bottle");
+        keys.add("hihiirokane_bottle");
         keys.add("ore_sense");
         keys.add("prodigy");
         return keys;

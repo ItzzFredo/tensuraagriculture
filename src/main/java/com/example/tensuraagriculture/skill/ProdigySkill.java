@@ -151,10 +151,20 @@ public class ProdigySkill extends Skill {
      * desired amount changed since last application.
      */
     private void applyPassives(ManasSkillInstance instance, LivingEntity entity, boolean force) {
+        var tag = instance.getOrCreateTag();
         if (!Config.prodigyEnabled()) {
+            // Config flipped off after learning: strip the permanent
+            // modifiers and reset the cached amounts so a re-enable
+            // reapplies them cleanly.
+            if (tag.getDouble(LAST_MASTERY_MOD) != 0.0
+                    || tag.getDouble(LAST_LEARNING_MOD) != 0.0) {
+                removePassives(entity);
+                tag.putDouble(LAST_MASTERY_MOD, 0.0);
+                tag.putDouble(LAST_LEARNING_MOD, 0.0);
+                instance.markDirty();
+            }
             return;
         }
-        var tag = instance.getOrCreateTag();
 
         // Head Start: flat learn-point bonus.
         double learning = Config.prodigyHeadStartBonus()

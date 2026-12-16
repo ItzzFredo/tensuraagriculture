@@ -18,7 +18,7 @@
   "neoforge:conditions": [
     {
       "type": "tensuraagriculture:feature_enabled",
-      "feature": "hihirokane_bottle"
+      "feature": "hihiirokane_bottle"
     },
     {
       "type": "tensuraagriculture:feature_enabled",
