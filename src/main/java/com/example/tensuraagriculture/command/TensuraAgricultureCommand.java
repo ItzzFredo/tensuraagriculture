@@ -366,7 +366,7 @@ public final class TensuraAgricultureCommand {
 
     private static int configSet(CommandContext<CommandSourceStack> ctx, String key, boolean value) {
         if (!Config.setFeatureEnabled(key, value)) {
-            feedback(ctx, "Unknown config key '" + key + "'. Try /tensuraagriculture config list.");
+            feedback(ctx, unknownKeyMessage(key));
             return 0;
         }
         TensuraCrops.applyConfig();
@@ -377,7 +377,7 @@ public final class TensuraAgricultureCommand {
 
     private static int configGet(CommandContext<CommandSourceStack> ctx, String key) {
         if (!Config.featureKeys().contains(key)) {
-            feedback(ctx, "Unknown config key '" + key + "'. Try /tensuraagriculture config list.");
+            feedback(ctx, unknownKeyMessage(key));
             return 0;
         }
         feedback(ctx, key + " = " + Config.isFeatureEnabled(key)
@@ -391,6 +391,40 @@ public final class TensuraAgricultureCommand {
                     () -> Component.literal(key + " = " + Config.isFeatureEnabled(key)), false);
         }
         return 1;
+    }
+
+    /** "Unknown key 'x'. Did you mean: a, b? Try config list." */
+    private static String unknownKeyMessage(String key) {
+        List<String> close = Config.featureKeys().stream()
+                .map(k -> new String[] { k, String.valueOf(levenshtein(key, k)) })
+                .filter(a -> Integer.parseInt(a[1]) <= 3
+                        || a[0].startsWith(key) || key.startsWith(a[0]))
+                .sorted(java.util.Comparator.comparingInt(a -> Integer.parseInt(a[1])))
+                .limit(5)
+                .map(a -> a[0])
+                .toList();
+        StringBuilder msg = new StringBuilder("Unknown config key '").append(key).append("'");
+        if (!close.isEmpty()) {
+            msg.append(". Did you mean: ").append(String.join(", ", close)).append('?');
+        }
+        return msg.append(" Try /tensuraagriculture config list.").toString();
+    }
+
+    private static int levenshtein(String a, String b) {
+        int[] prev = new int[b.length() + 1];
+        for (int j = 0; j <= b.length(); j++) {
+            prev[j] = j;
+        }
+        for (int i = 1; i <= a.length(); i++) {
+            int[] cur = new int[b.length() + 1];
+            cur[0] = i;
+            for (int j = 1; j <= b.length(); j++) {
+                cur[j] = Math.min(Math.min(cur[j - 1] + 1, prev[j] + 1),
+                        prev[j - 1] + (a.charAt(i - 1) == b.charAt(j - 1) ? 0 : 1));
+            }
+            prev = cur;
+        }
+        return prev[b.length()];
     }
 
     private static void feedback(CommandContext<CommandSourceStack> ctx, String message) {
