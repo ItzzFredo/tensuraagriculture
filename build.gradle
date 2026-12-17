@@ -251,12 +251,18 @@ idea {
 // automatically — just hit Play in the FTB App after building.
 // ---------------------------------------------------------------------------
 def ftbInstancesRoot = file('C:/Users/itzzf/AppData/Local/.ftba/instances')
+def curseforgeInstancesRoot = file('C:/Users/itzzf/curseforge/minecraft/Instances')
 
 tasks.register('syncTestInstances') {
-    description = 'Copies mod jar + runtime deps into FTB App 1.21.1 instance mods folders.'
+    description = 'Syncs mod jar (+deps for empty FTB instances) into 1.21.1 test instance mods folders.'
     dependsOn tasks.named('jar')
+    // Resolve at configuration time — the configuration cache forbids
+    // touching TaskContainer/Configuration inside doLast.
+    def modJar = tasks.named('jar').get().archiveFile.get().asFile
+    def allDepJars = configurations.localRuntime.files.findAll { it.name.endsWith('.jar') }
     doLast {
-        def instanceDirs = ftbInstancesRoot.listFiles()?.findAll { dir ->
+        // FTB App instances get the full dep set — they are fresh test beds.
+        def ftbDirs = ftbInstancesRoot.listFiles()?.findAll { dir ->
             def inst = new File(dir, 'instance.json')
             if (!inst.isFile()) {
                 return false
@@ -267,19 +273,49 @@ tasks.register('syncTestInstances') {
                 return false
             }
         } ?: []
-        if (instanceDirs.isEmpty()) {
-            logger.lifecycle('syncTestInstances: no 1.21.1 FTB App instances found, skipping')
-            return
-        }
-        def jars = (configurations.localRuntime.files +
-                tasks.named('jar').get().archiveFile.get().asFile).findAll { it.name.endsWith('.jar') }
-        instanceDirs.each { instDir ->
+
+        // CurseForge instances already have a curated mod list, so only
+        // our own jar is synced — and only into instances that already
+        // contain it (opt-in). Copying into every 1.21.1 pack would
+        // pollute modpacks the user never intended to test with.
+        def cfDirs = curseforgeInstancesRoot.listFiles()?.findAll { dir ->
+            def inst = new File(dir, 'minecraftinstance.json')
+            def modsDir = new File(dir, 'mods')
+            if (!inst.isFile() || !modsDir.isDirectory()) {
+                return false
+            }
+            try {
+                if (new groovy.json.JsonSlurper().parse(inst).gameVersion != '1.21.1') {
+                    return false
+                }
+            } catch (Exception ignored) {
+                return false
+            }
+            return modsDir.listFiles()?.any {
+                it.name.startsWith('tensuraagriculture-') && it.name.endsWith('.jar')
+            } == true
+        } ?: []
+
+        ftbDirs.each { instDir ->
             def modsDir = new File(instDir, 'mods')
             modsDir.mkdirs()
-            jars.each { jar ->
-                copy { from(jar); into(modsDir) }
-                logger.lifecycle("syncTestInstances: ${jar.name} -> ${instDir.name}/mods")
+            (allDepJars + modJar).each { jar ->
+                java.nio.file.Files.copy(jar.toPath(),
+                        new File(modsDir, jar.name).toPath(),
+                        java.nio.file.StandardCopyOption.REPLACE_EXISTING)
             }
+            logger.lifecycle("syncTestInstances: ${allDepJars.size() + 1} jars -> FTB:${instDir.name}/mods")
+        }
+        cfDirs.each { instDir ->
+            def modsDir = new File(instDir, 'mods')
+            modsDir.mkdirs()
+            java.nio.file.Files.copy(modJar.toPath(),
+                    new File(modsDir, modJar.name).toPath(),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            logger.lifecycle("syncTestInstances: ${modJar.name} -> CF:${instDir.name}/mods")
+        }
+        if (ftbDirs.isEmpty() && cfDirs.isEmpty()) {
+            logger.lifecycle('syncTestInstances: no 1.21.1 test instances found, skipping')
         }
     }
 }
