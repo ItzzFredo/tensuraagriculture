@@ -16,8 +16,10 @@ public class TensuraAgricultureClient {
         // The reincarnation screen reads Tensura's starting-skill pool
         // client-side, so keep Prodigy in it here too.
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
-                (net.neoforged.neoforge.client.event.ClientTickEvent.Post event) ->
-                        com.example.tensuraagriculture.prodigy.ProdigyStarterPool.clientTick());
+                (net.neoforged.neoforge.client.event.ClientTickEvent.Post event) -> {
+                        com.example.tensuraagriculture.prodigy.ProdigyStarterPool.clientTick();
+                        com.example.tensuraagriculture.client.FoxWikiCompat.clientTick();
+                });
 
         // Mystical Agriculture tags its crop items with an "Added By: <mod>"
         // tooltip line. Hide it only when it credits this mod.
