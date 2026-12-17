@@ -40,6 +40,14 @@ public final class ProdigyEvents {
             return;
         }
         String key = ProdigyData.damageKey(source);
+        // At most one counted hit per configured interval, across all
+        // damage types, so burst damage can't fast-forward the lesson.
+        long now = player.level().getGameTime();
+        if (now - ProdigyData.lastHardLessonHit(player)
+                < Config.prodigyHardLessonIntervalTicks()) {
+            return;
+        }
+        ProdigyData.markHardLessonHit(player, now);
         int hits = ProdigyData.addHardLessonHit(player, key);
         if (hits < Config.prodigyHardLessonHits()) {
             return;

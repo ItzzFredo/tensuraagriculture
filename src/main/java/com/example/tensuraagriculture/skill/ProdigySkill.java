@@ -191,6 +191,26 @@ public class ProdigySkill extends Skill {
         }
     }
 
+    /**
+     * Quick Study must not accelerate Prodigy's own mastery: this method
+     * only runs when the Prodigy instance itself gains mastery, so
+     * subtracting our modifier here excludes Prodigy without touching
+     * the bonus every other skill receives.
+     */
+    @Override
+    protected double getDefaultMasteryIncrement(ManasSkillInstance instance,
+            LivingEntity entity, int mode) {
+        double increment = super.getDefaultMasteryIncrement(instance, entity, mode);
+        AttributeInstance attr = entity.getAttribute(TensuraAttributes.ABILITY_MASTERY_GAIN);
+        if (attr != null) {
+            AttributeModifier mod = attr.getModifier(MASTERY_MOD_ID);
+            if (mod != null) {
+                increment = Math.max(0.0, increment - mod.amount());
+            }
+        }
+        return increment;
+    }
+
     private static double masteryFraction(ManasSkillInstance instance) {
         int max = instance.getMaxMastery();
         if (max <= 0) {

@@ -229,7 +229,13 @@ public class Config {
         prodigyHardLessonHits = BUILDER
                 .comment("Hits of the same damage type needed before Hard Lessons")
                 .comment("teaches the matching resistance skill.")
-                .defineInRange("hard_lesson_hits", 5, 1, 1000);
+                .comment("Renamed from 'hard_lesson_hits'; old configs keep their")
+                .comment("value under the dead key and use this new default.")
+                .defineInRange("hard_lesson_hits_required", 30, 1, 1000);
+        prodigyHardLessonIntervalSeconds = BUILDER
+                .comment("Minimum seconds between counted Hard Lessons hits.")
+                .comment("0 counts every hit.")
+                .defineInRange("hard_lesson_hit_interval_seconds", 1, 0, 3600);
         BUILDER.pop();
     }
 
@@ -266,6 +272,7 @@ public class Config {
     private static ModConfigSpec.IntValue prodigyLearnPointRequirement;
     private static ModConfigSpec.DoubleValue prodigyHeadStartBonus;
     private static ModConfigSpec.IntValue prodigyHardLessonHits;
+    private static ModConfigSpec.IntValue prodigyHardLessonIntervalSeconds;
 
     public static int oreSensePulseTicks() { return oreSensePulseTicks.get(); }
     public static int oreSensePulseCooldownSeconds() { return oreSensePulseCooldownSeconds.get(); }
@@ -365,6 +372,9 @@ public class Config {
     public static int prodigyLearnPointRequirement() { return prodigyLearnPointRequirement.get(); }
     public static double prodigyHeadStartBonus() { return prodigyHeadStartBonus.get(); }
     public static int prodigyHardLessonHits() { return prodigyHardLessonHits.get(); }
+    public static int prodigyHardLessonIntervalTicks() {
+        return prodigyHardLessonIntervalSeconds.get() * 20;
+    }
 
     /**
      * Raw toggle behind a feature key (ignores cross-feature dependencies

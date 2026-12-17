@@ -44,6 +44,17 @@ public final class ProdigyData {
         return count;
     }
 
+    /** Game time of the last counted Hard Lessons hit (rate limit). */
+    public static long lastHardLessonHit(Player player) {
+        return data(player).getLong("hard_lesson_last_hit");
+    }
+
+    public static void markHardLessonHit(Player player, long gameTime) {
+        CompoundTag data = data(player);
+        data.putLong("hard_lesson_last_hit", gameTime);
+        save(player, data);
+    }
+
     public static boolean isHardLessonLearned(Player player, String skillId) {
         return readList(data(player).getList("hard_lesson_skills", Tag.TAG_STRING)).contains(skillId);
     }
