@@ -383,8 +383,13 @@ public final class TensuraAgricultureCommand {
             return 0;
         }
         TensuraCrops.applyConfig();
+        // Recipe conditions (ours and Mystical Agriculture's crop conditions)
+        // are only re-evaluated on a datapack reload — trigger the same
+        // reload /reload does so toggles take effect in one step.
+        net.minecraft.server.commands.ReloadCommand.reloadPacks(java.util.List.of(),
+                ctx.getSource());
         feedback(ctx, key + " = " + value
-                + " (saved to config; run /reload for recipe viewers to update).");
+                + " (saved to config; datapack reload started — recipes and EMI update automatically).");
         return 1;
     }
 
