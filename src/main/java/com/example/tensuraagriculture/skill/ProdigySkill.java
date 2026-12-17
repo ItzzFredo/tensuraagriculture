@@ -16,7 +16,8 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Prodigy — a fast learner usable from the start. Mostly passive:
+ * Prodigy — a fast learner usable from the start. Mostly passive, and
+ * opt-in: the player toggles the skill on to enable the effects:
  *
  * - Quick Study (free): ABILITY_MASTERY_GAIN scales 4x at low mastery to
  *   8x at full Prodigy mastery, multiplied by unlocked talent-node
@@ -96,12 +97,26 @@ public class ProdigySkill extends Skill {
 
     @Override
     public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) {
-        return false;
+        return Config.prodigyEnabled();
     }
 
     @Override
     public boolean canTick(ManasSkillInstance instance, LivingEntity entity) {
-        return true;
+        return instance.isToggled();
+    }
+
+    @Override
+    public void onToggleOn(ManasSkillInstance instance, LivingEntity entity) {
+        applyPassives(instance, entity, true);
+    }
+
+    @Override
+    public void onToggleOff(ManasSkillInstance instance, LivingEntity entity) {
+        removePassives(entity);
+        var tag = instance.getOrCreateTag();
+        tag.putDouble(LAST_MASTERY_MOD, 0.0);
+        tag.putDouble(LAST_LEARNING_MOD, 0.0);
+        instance.markDirty();
     }
 
     @Override
@@ -152,7 +167,7 @@ public class ProdigySkill extends Skill {
      */
     private void applyPassives(ManasSkillInstance instance, LivingEntity entity, boolean force) {
         var tag = instance.getOrCreateTag();
-        if (!Config.prodigyEnabled()) {
+        if (!instance.isToggled() || !Config.prodigyEnabled()) {
             // Config flipped off after learning: strip the permanent
             // modifiers and reset the cached amounts so a re-enable
             // reapplies them cleanly.

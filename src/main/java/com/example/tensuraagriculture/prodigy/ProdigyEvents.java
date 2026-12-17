@@ -27,8 +27,12 @@ public final class ProdigyEvents {
     private ProdigyEvents() {}
 
     private static boolean hasProdigy(ServerPlayer player) {
-        return Config.prodigyEnabled()
-                && SkillAPI.getSkillsFrom(player).getSkill(ProdigySkill.PRODIGY_ID).isPresent();
+        if (!Config.prodigyEnabled()) {
+            return false;
+        }
+        return SkillAPI.getSkillsFrom(player).getSkill(ProdigySkill.PRODIGY_ID)
+                .map(ManasSkillInstance::isToggled)
+                .orElse(false);
     }
 
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
