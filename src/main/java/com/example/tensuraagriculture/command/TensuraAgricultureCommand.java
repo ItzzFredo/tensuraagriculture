@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * grant|revoke, and stat editing by /tensura edit stat, so those are not
  * duplicated here. Requires permission level 2 (ops / cheats enabled).
  *
- *   config set|get|list
+ *   config set|get|list|all <true|false>
  *   prodigy reset|xp <n>|level <n>|points <n> [player]
  *   oresense reset|unlock [player]
  */
@@ -99,13 +99,17 @@ public final class TensuraAgricultureCommand {
                                 .executes(ctx -> configGet(ctx,
                                         StringArgumentType.getString(ctx, "key").trim()))))
                 .then(Commands.literal("list")
-                        .executes(TensuraAgricultureCommand::configList)));
+                        .executes(TensuraAgricultureCommand::configList))
+                .then(Commands.literal("all")
+                        .then(Commands.argument("value", com.mojang.brigadier.arguments.BoolArgumentType.bool())
+                                .executes(ctx -> configAll(ctx,
+                                        com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx, "value"))))));
 
         event.getDispatcher().register(root);
     }
 
     private static int usage(CommandContext<CommandSourceStack> ctx) {
-        feedback(ctx, "Subcommands: config set|get|list | "
+        feedback(ctx, "Subcommands: config set|get|list|all <true|false> | "
                 + "prodigy reset|xp|level|points [player] | "
                 + "oresense reset|unlock [player]");
         return 0;
@@ -245,6 +249,22 @@ public final class TensuraAgricultureCommand {
         }
         feedback(ctx, key + " = " + Config.isFeatureEnabled(key)
                 + " (effective; dependencies may force false).");
+        return 1;
+    }
+
+    /** Sets every feature toggle at once, then applies config + reloads packs once. */
+    private static int configAll(CommandContext<CommandSourceStack> ctx, boolean value) {
+        int count = 0;
+        for (String key : Config.featureKeys()) {
+            if (Config.setFeatureEnabled(key, value)) {
+                count++;
+            }
+        }
+        TensuraCrops.applyConfig();
+        net.minecraft.server.commands.ReloadCommand.reloadPacks(java.util.List.of(),
+                ctx.getSource());
+        feedback(ctx, "All " + count + " features set to " + value
+                + " (saved to config; datapack reload started).");
         return 1;
     }
 
