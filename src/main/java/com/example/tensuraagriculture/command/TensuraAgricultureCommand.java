@@ -139,8 +139,7 @@ public final class TensuraAgricultureCommand {
                                 .executes(TensuraAgricultureCommand::configSetRaw)))
                 .then(Commands.literal("get")
                         .then(Commands.argument("key", StringArgumentType.greedyString())
-                                .suggests((ctx, builder) -> SharedSuggestionProvider
-                                        .suggest(Config.featureKeys(), builder))
+                                .suggests(TensuraAgricultureCommand::suggestKeys)
                                 .executes(ctx -> configGet(ctx,
                                         StringArgumentType.getString(ctx, "key").trim()))))
                 .then(Commands.literal("list")
@@ -346,18 +345,36 @@ public final class TensuraAgricultureCommand {
 
     /**
      * Suggests "<key> true" / "<key> false" pairs for every feature key.
-     * SharedSuggestionProvider.suggest fuzzy-matches (subsequence) the
-     * typed text against each full suggestion, so "life" finds
-     * crop:life and life_bottle:* without any filtering here.
+     * Vanilla's SharedSuggestionProvider only matches text at the start of
+     * a suggestion or after '.'/'_' boundaries — ':' in keys like
+     * "crop:life" is not a boundary, so "life" would never match.
+     * We filter ourselves with a plain substring check instead.
      */
     private static java.util.concurrent.CompletableFuture<Suggestions> suggestSetInputs(
             CommandContext<CommandSourceStack> ctx, SuggestionsBuilder builder) {
-        List<String> out = new ArrayList<>();
+        String typed = builder.getRemaining().toLowerCase(Locale.ROOT);
         for (String k : Config.featureKeys()) {
-            out.add(k + " true");
-            out.add(k + " false");
+            String kl = k.toLowerCase(Locale.ROOT);
+            for (String v : List.of("true", "false")) {
+                String candidate = kl + " " + v;
+                if (candidate.contains(typed)) {
+                    builder.suggest(k + " " + v);
+                }
+            }
         }
-        return SharedSuggestionProvider.suggest(out, builder);
+        return builder.buildFuture();
+    }
+
+    /** Substring matching for `config get` — same reason as suggestSetInputs. */
+    private static java.util.concurrent.CompletableFuture<Suggestions> suggestKeys(
+            CommandContext<CommandSourceStack> ctx, SuggestionsBuilder builder) {
+        String typed = builder.getRemaining().toLowerCase(Locale.ROOT);
+        for (String k : Config.featureKeys()) {
+            if (k.toLowerCase(Locale.ROOT).contains(typed)) {
+                builder.suggest(k);
+            }
+        }
+        return builder.buildFuture();
     }
 
     private static int configSet(CommandContext<CommandSourceStack> ctx, String key, boolean value) {
