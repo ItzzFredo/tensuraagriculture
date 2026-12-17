@@ -134,8 +134,7 @@ public final class TensuraAgricultureCommand {
 
         root.then(Commands.literal("config")
                 .then(Commands.literal("set")
-                        .then(Commands.argument("key", StringArgumentType.word())
-                                .suggests(TensuraAgricultureCommand::suggestFeatureKeys)
+                        .then(Commands.argument("key", FEATURE_KEY)
                                 .then(Commands.argument("value",
                                         com.mojang.brigadier.arguments.BoolArgumentType.bool())
                                         .suggests((ctx, builder) -> SharedSuggestionProvider
@@ -145,8 +144,7 @@ public final class TensuraAgricultureCommand {
                                                 com.mojang.brigadier.arguments.BoolArgumentType
                                                         .getBool(ctx, "value"))))))
                 .then(Commands.literal("get")
-                        .then(Commands.argument("key", StringArgumentType.word())
-                                .suggests(TensuraAgricultureCommand::suggestFeatureKeys)
+                        .then(Commands.argument("key", FEATURE_KEY)
                                 .executes(ctx -> configGet(ctx,
                                         StringArgumentType.getString(ctx, "key")))))
                 .then(Commands.literal("list")
@@ -317,6 +315,46 @@ public final class TensuraAgricultureCommand {
         return SharedSuggestionProvider.suggest(ids, builder);
     }
 
+    /**
+     * Feature keys contain ':' (crop:life, potion:resistance) which
+     * Brigadier's word() argument refuses to parse — this type reads any
+     * run of non-whitespace characters instead, and suggests the keys.
+     */
+    private static final com.mojang.brigadier.exceptions.SimpleCommandExceptionType EXPECTED_KEY =
+            new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(
+                    () -> "Expected a config key");
+
+    private static final com.mojang.brigadier.arguments.ArgumentType<String> FEATURE_KEY =
+            new com.mojang.brigadier.arguments.ArgumentType<>() {
+                @Override
+                public String parse(com.mojang.brigadier.StringReader reader)
+                        throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+                    StringBuilder sb = new StringBuilder();
+                    while (reader.canRead()) {
+                        char c = reader.peek();
+                        if (c <= ' ') {
+                            break;
+                        }
+                        sb.append(reader.read());
+                    }
+                    if (sb.isEmpty()) {
+                        throw EXPECTED_KEY.createWithContext(reader);
+                    }
+                    return sb.toString();
+                }
+
+                @Override
+                public <S> java.util.concurrent.CompletableFuture<Suggestions>
+                        listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
+                    return SharedSuggestionProvider.suggest(Config.featureKeys(), builder);
+                }
+
+                @Override
+                public java.util.Collection<String> getExamples() {
+                    return java.util.List.of("crop:life", "potion:resistance", "prodigy");
+                }
+            };
+
     private static int configSet(CommandContext<CommandSourceStack> ctx, String key, boolean value) {
         if (!Config.setFeatureEnabled(key, value)) {
             feedback(ctx, "Unknown config key '" + key + "'. Try /tensuraagriculture config list.");
@@ -344,11 +382,6 @@ public final class TensuraAgricultureCommand {
                     () -> Component.literal(key + " = " + Config.isFeatureEnabled(key)), false);
         }
         return 1;
-    }
-
-    private static java.util.concurrent.CompletableFuture<Suggestions> suggestFeatureKeys(
-            CommandContext<CommandSourceStack> ctx, SuggestionsBuilder builder) {
-        return SharedSuggestionProvider.suggest(Config.featureKeys(), builder);
     }
 
     private static void feedback(CommandContext<CommandSourceStack> ctx, String message) {
