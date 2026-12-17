@@ -1,7 +1,1 @@
-{
-  "item": "tensuraagriculture:adamantite_paxel",
-  "minEP": 75000,
-  "maxEP": 230000,
-  "epGain": 0.003,
-  "evolution": "tensuraagriculture:hihiirokane_paxel"
-}
+{"item":"tensuraagriculture:adamantite_paxel","minEP":225000,"maxEP":750000,"epGain":0.025,"evolution":"tensuraagriculture:hihiirokane_paxel"}

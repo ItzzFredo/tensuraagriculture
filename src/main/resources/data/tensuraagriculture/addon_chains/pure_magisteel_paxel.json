@@ -1,7 +1,1 @@
-{
-  "item": "tensuraagriculture:pure_magisteel_paxel",
-  "minEP": 30000,
-  "maxEP": 100000,
-  "epGain": 0.025,
-  "evolution": "tensuraagriculture:mithril_paxel"
-}
+{"item":"tensuraagriculture:pure_magisteel_paxel","minEP":52000,"maxEP":225000,"epGain":0.025,"evolution":"tensuraagriculture:adamantite_paxel"}

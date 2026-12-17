@@ -1,7 +1,1 @@
-{
-  "item": "tensuraagriculture:mithril_paxel",
-  "minEP": 30000,
-  "maxEP": 140000,
-  "epGain": 0.025,
-  "evolution": "tensuraagriculture:orichalcum_paxel"
-}
+{"item":"tensuraagriculture:mithril_paxel","minEP":45000,"maxEP":225000,"epGain":0.025,"evolution":"tensuraagriculture:adamantite_paxel"}

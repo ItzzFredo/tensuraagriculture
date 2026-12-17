@@ -1,7 +1,1 @@
-{
-  "item": "tensuraagriculture:silver_paxel",
-  "minEP": 5000,
-  "maxEP": 18000,
-  "epGain": 0.003,
-  "evolution": "tensuraagriculture:low_magisteel_paxel"
-}
+{"item":"tensuraagriculture:silver_paxel","minEP":0,"maxEP":3800,"epGain":0.003,"evolution":"tensuraagriculture:mithril_paxel"}

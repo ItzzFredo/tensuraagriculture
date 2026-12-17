@@ -1,6 +1,1 @@
-{
-  "item": "tensuraagriculture:hihiirokane_paxel",
-  "minEP": 75000,
-  "maxEP": 250000,
-  "epGain": 0.04
-}
+{"item":"tensuraagriculture:hihiirokane_paxel","minEP":750000,"maxEP":1000000,"epGain":0.04}
