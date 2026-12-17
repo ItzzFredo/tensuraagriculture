@@ -95,17 +95,6 @@ public class TensuraAgriculture {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                 .addListener(com.example.tensuraagriculture.command.TensuraAgricultureCommand::register);
 
-        // Custom command argument types must be registered or the server
-        // cannot serialize the command tree (players can't join worlds).
-        modEventBus.addListener(net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent.class,
-                event -> event.enqueueWork(() ->
-                        net.minecraft.commands.synchronization.ArgumentTypeInfos.registerByClass(
-                                com.example.tensuraagriculture.command.TensuraAgricultureCommand
-                                        .FeatureKeyArgument.class,
-                                net.minecraft.commands.synchronization.SingletonArgumentInfo
-                                        .contextFree(com.example.tensuraagriculture.command
-                                                .TensuraAgricultureCommand.FeatureKeyArgument::new))));
-
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 

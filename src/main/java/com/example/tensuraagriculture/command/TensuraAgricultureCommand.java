@@ -134,19 +134,15 @@ public final class TensuraAgricultureCommand {
 
         root.then(Commands.literal("config")
                 .then(Commands.literal("set")
-                        .then(Commands.argument("key", FEATURE_KEY)
-                                .then(Commands.argument("value",
-                                        com.mojang.brigadier.arguments.BoolArgumentType.bool())
-                                        .suggests((ctx, builder) -> SharedSuggestionProvider
-                                                .suggest(java.util.List.of("true", "false"), builder))
-                                        .executes(ctx -> configSet(ctx,
-                                                StringArgumentType.getString(ctx, "key"),
-                                                com.mojang.brigadier.arguments.BoolArgumentType
-                                                        .getBool(ctx, "value"))))))
+                        .then(Commands.argument("input", StringArgumentType.greedyString())
+                                .suggests(TensuraAgricultureCommand::suggestSetInputs)
+                                .executes(TensuraAgricultureCommand::configSetRaw)))
                 .then(Commands.literal("get")
-                        .then(Commands.argument("key", FEATURE_KEY)
+                        .then(Commands.argument("key", StringArgumentType.greedyString())
+                                .suggests((ctx, builder) -> SharedSuggestionProvider
+                                        .suggest(Config.featureKeys(), builder))
                                 .executes(ctx -> configGet(ctx,
-                                        StringArgumentType.getString(ctx, "key")))))
+                                        StringArgumentType.getString(ctx, "key").trim()))))
                 .then(Commands.literal("list")
                         .executes(TensuraAgricultureCommand::configList)));
 
@@ -320,49 +316,51 @@ public final class TensuraAgricultureCommand {
      * Brigadier's word() argument refuses to parse — this type reads any
      * run of non-whitespace characters instead, and suggests the keys.
      */
-    private static final com.mojang.brigadier.exceptions.SimpleCommandExceptionType EXPECTED_KEY =
-            new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(
-                    () -> "Expected a config key");
-
     /**
-     * Feature keys contain ':' (crop:life, potion:resistance) which
-     * Brigadier's word() argument refuses to parse — this type reads any
-     * run of non-whitespace characters instead, and suggests the keys.
-     * Must be registered in ArgumentTypeInfos (see TensuraAgriculture)
-     * or the command tree fails to serialize and players can't join.
+     * Splits the greedy "<key> <true|false>" input on the last space —
+     * feature keys contain ':' which Brigadier's word() refuses, and a
+     * custom ArgumentType broke client-side suggestions, so the value
+     * rides inside the same argument instead.
      */
-    public static final class FeatureKeyArgument
-            implements com.mojang.brigadier.arguments.ArgumentType<String> {
-        @Override
-        public String parse(com.mojang.brigadier.StringReader reader)
-                throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-            StringBuilder sb = new StringBuilder();
-            while (reader.canRead()) {
-                char c = reader.peek();
-                if (c <= ' ') {
-                    break;
-                }
-                sb.append(reader.read());
-            }
-            if (sb.isEmpty()) {
-                throw EXPECTED_KEY.createWithContext(reader);
-            }
-            return sb.toString();
+    private static int configSetRaw(CommandContext<CommandSourceStack> ctx) {
+        String input = StringArgumentType.getString(ctx, "input").trim();
+        int sp = input.lastIndexOf(' ');
+        if (sp < 0) {
+            feedback(ctx, "Usage: /tensuraagriculture config set <key> <true|false>"
+                    + " — e.g. crop:life true. Try /tensuraagriculture config list.");
+            return 0;
         }
-
-        @Override
-        public <S> java.util.concurrent.CompletableFuture<Suggestions>
-                listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
-            return SharedSuggestionProvider.suggest(Config.featureKeys(), builder);
+        String key = input.substring(0, sp).trim();
+        String value = input.substring(sp + 1).trim();
+        Boolean bool = switch (value.toLowerCase(Locale.ROOT)) {
+            case "true" -> Boolean.TRUE;
+            case "false" -> Boolean.FALSE;
+            default -> null;
+        };
+        if (bool == null) {
+            feedback(ctx, "Value must be true or false.");
+            return 0;
         }
-
-        @Override
-        public java.util.Collection<String> getExamples() {
-            return java.util.List.of("crop:life", "potion:resistance", "prodigy");
-        }
+        return configSet(ctx, key, bool);
     }
 
-    private static final FeatureKeyArgument FEATURE_KEY = new FeatureKeyArgument();
+    /**
+     * Suggests "<key> true" / "<key> false" pairs. Keys are matched
+     * against the typed text both as prefix ("crop:li") and as
+     * key+space ("crop:life t") so completion works at both stages.
+     */
+    private static java.util.concurrent.CompletableFuture<Suggestions> suggestSetInputs(
+            CommandContext<CommandSourceStack> ctx, SuggestionsBuilder builder) {
+        String rem = builder.getRemaining();
+        List<String> out = new ArrayList<>();
+        for (String k : Config.featureKeys()) {
+            if (k.startsWith(rem) || rem.startsWith(k + " ")) {
+                out.add(k + " true");
+                out.add(k + " false");
+            }
+        }
+        return SharedSuggestionProvider.suggest(out, builder);
+    }
 
     private static int configSet(CommandContext<CommandSourceStack> ctx, String key, boolean value) {
         if (!Config.setFeatureEnabled(key, value)) {
