@@ -1,0 +1,7 @@
+{
+  "item": "mysticalagradditions:tertium_paxel",
+  "minEP": 0,
+  "maxEP": 7000,
+  "epGain": 0.003,
+  "evolution": "mysticalagradditions:imperium_paxel"
+}

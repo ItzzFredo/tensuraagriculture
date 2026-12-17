@@ -14,6 +14,12 @@
     "tensuraagriculture:iron_paxel",
     "tensuraagriculture:golden_paxel",
     "tensuraagriculture:diamond_paxel",
-    "tensuraagriculture:netherite_paxel"
+    "tensuraagriculture:netherite_paxel",
+    "mysticalagradditions:inferium_paxel",
+    "mysticalagradditions:prudentium_paxel",
+    "mysticalagradditions:tertium_paxel",
+    "mysticalagradditions:imperium_paxel",
+    "mysticalagradditions:supremium_paxel",
+    "mysticalagradditions:awakened_supremium_paxel"
   ]
 }

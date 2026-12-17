@@ -1,7 +1,0 @@
-{
-  "type": "tensuraagriculture:mithril_paxel",
-  "evolution": "tensuraagriculture:adamantite_paxel",
-  "minEP": 30000,
-  "maxEP": 100000,
-  "epGain": 0.025
-}

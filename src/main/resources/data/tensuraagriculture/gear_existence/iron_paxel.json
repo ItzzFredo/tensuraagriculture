@@ -1,7 +1,0 @@
-{
-  "type": "tensuraagriculture:iron_paxel",
-  "evolution": "tensuraagriculture:diamond_paxel",
-  "minEP": 0,
-  "maxEP": 2600,
-  "epGain": 0.003
-}

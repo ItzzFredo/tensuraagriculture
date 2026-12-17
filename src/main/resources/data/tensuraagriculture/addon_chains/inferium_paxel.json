@@ -1,0 +1,7 @@
+{
+  "item": "mysticalagradditions:inferium_paxel",
+  "minEP": 0,
+  "maxEP": 1000,
+  "epGain": 0.003,
+  "evolution": "mysticalagradditions:prudentium_paxel"
+}
