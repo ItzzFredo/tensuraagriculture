@@ -44,11 +44,16 @@ public class ProdigySkill extends Skill {
         super(SkillType.UNIQUE);
     }
 
-    // --- Acquisition: gated by config, kept cheap ---
+    // --- Acquisition ---
 
     @Override
     public boolean checkAcquiringRequirement(Player player, double magicule) {
-        return Config.prodigyEnabled();
+        // Tensura's AttributeHandler calls this on every EP gain and
+        // auto-learns any skill whose requirement passes. Prodigy must
+        // never be granted that way — it is only offered in the starting
+        // skill pool at character creation (ProdigyStarterPool) or via
+        // admin commands, like a normal unique skill.
+        return false;
     }
 
     @Override
