@@ -138,6 +138,8 @@ public final class TensuraAgricultureCommand {
                                 .suggests(TensuraAgricultureCommand::suggestFeatureKeys)
                                 .then(Commands.argument("value",
                                         com.mojang.brigadier.arguments.BoolArgumentType.bool())
+                                        .suggests((ctx, builder) -> SharedSuggestionProvider
+                                                .suggest(java.util.List.of("true", "false"), builder))
                                         .executes(ctx -> configSet(ctx,
                                                 StringArgumentType.getString(ctx, "key"),
                                                 com.mojang.brigadier.arguments.BoolArgumentType
