@@ -3,6 +3,7 @@ package com.example.tensuraagriculture.client;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
+import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
@@ -18,11 +19,11 @@ import net.neoforged.fml.ModList;
  *
  * The wiki keeps its skill descriptions in a single hardcoded resource
  * (foxablazeaqzl_wiki:wiki/skill_descriptions.json) with no extension
- * point, so we inject our entries into its parsed map reflectively once
- * the mod is present. Translation keys resolve through Minecraft's
- * language system, so the text lives in our own lang file and the wiki
- * mod can be absent entirely — in that case this class does nothing and
- * the skills simply show their default descriptions.
+ * point, and publishes them as an immutable map, so we swap the private
+ * static field for a copy containing our entries. Translation keys
+ * resolve through Minecraft's language system, so the text lives in our
+ * own lang file and the wiki mod can be absent entirely — in that case
+ * this class does nothing and the skills show their default descriptions.
  */
 public final class FoxWikiCompat {
     private static final String WIKI_MOD_ID = "foxablazeaqzl_wiki";
@@ -35,6 +36,7 @@ public final class FoxWikiCompat {
     private static Method loadMethod;
     private static Constructor<?> entryCtor;
     private static int ticks;
+    private static boolean injected;
 
     private FoxWikiCompat() {}
 
@@ -56,7 +58,7 @@ public final class FoxWikiCompat {
         }
         try {
             inject();
-        } catch (ReflectiveOperationException | RuntimeException ignored) {
+        } catch (ReflectiveOperationException | RuntimeException e) {
             // Wiki internals changed or aren't ready yet; try again next poll.
         }
     }
@@ -72,6 +74,9 @@ public final class FoxWikiCompat {
                     .getDeclaredConstructor(String.class, String.class);
             entryCtor.setAccessible(true);
         } catch (ReflectiveOperationException | RuntimeException e) {
+            TensuraAgriculture.LOGGER.warn(
+                    "Tensura Skill Wiki present but its internals are incompatible; "
+                            + "wiki entries for our skills will not appear", e);
             present = false;
         }
     }
@@ -88,8 +93,24 @@ public final class FoxWikiCompat {
                 return;
             }
         }
-        put(entries, OreSenseData.SKILL_ID, "ore_sense");
-        put(entries, ProdigySkill.PRODIGY_ID, "prodigy");
+        if (hasAll(entries)) {
+            injected = true;
+            return;
+        }
+        Map<String, Object> merged = new HashMap<>(entries);
+        put(merged, OreSenseData.SKILL_ID, "ore_sense");
+        put(merged, ProdigySkill.PRODIGY_ID, "prodigy");
+        entriesField.set(null, merged);
+        if (!injected) {
+            injected = true;
+            TensuraAgriculture.LOGGER.info(
+                    "Registered Ore Sense and Prodigy in the Tensura Skill Wiki");
+        }
+    }
+
+    private static boolean hasAll(Map<String, Object> entries) {
+        return entries.containsKey(OreSenseData.SKILL_ID.toString())
+                && entries.containsKey(ProdigySkill.PRODIGY_ID.toString());
     }
 
     private static void put(Map<String, Object> entries, ResourceLocation skillId, String path)
