@@ -345,19 +345,17 @@ public final class TensuraAgricultureCommand {
     }
 
     /**
-     * Suggests "<key> true" / "<key> false" pairs. Keys are matched
-     * against the typed text both as prefix ("crop:li") and as
-     * key+space ("crop:life t") so completion works at both stages.
+     * Suggests "<key> true" / "<key> false" pairs for every feature key.
+     * SharedSuggestionProvider.suggest fuzzy-matches (subsequence) the
+     * typed text against each full suggestion, so "life" finds
+     * crop:life and life_bottle:* without any filtering here.
      */
     private static java.util.concurrent.CompletableFuture<Suggestions> suggestSetInputs(
             CommandContext<CommandSourceStack> ctx, SuggestionsBuilder builder) {
-        String rem = builder.getRemaining();
         List<String> out = new ArrayList<>();
         for (String k : Config.featureKeys()) {
-            if (k.startsWith(rem) || rem.startsWith(k + " ")) {
-                out.add(k + " true");
-                out.add(k + " false");
-            }
+            out.add(k + " true");
+            out.add(k + " false");
         }
         return SharedSuggestionProvider.suggest(out, builder);
     }
