@@ -1,0 +1,7 @@
+{
+  "item": "mysticalagriculture:supremium_leggings",
+  "minEP": 0,
+  "maxEP": 35000,
+  "epGain": 0.003,
+  "evolution": "mysticalagriculture:awakened_supremium_leggings"
+}

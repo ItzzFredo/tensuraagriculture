@@ -1,0 +1,7 @@
+{
+  "item": "mysticalagriculture:prudentium_chestplate",
+  "minEP": 0,
+  "maxEP": 3000,
+  "epGain": 0.003,
+  "evolution": "mysticalagriculture:tertium_chestplate"
+}

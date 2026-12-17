@@ -1,0 +1,7 @@
+{
+  "item": "mysticalagriculture:imperium_boots",
+  "minEP": 0,
+  "maxEP": 15000,
+  "epGain": 0.003,
+  "evolution": "mysticalagriculture:supremium_boots"
+}

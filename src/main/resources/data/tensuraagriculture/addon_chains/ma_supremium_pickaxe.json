@@ -1,0 +1,7 @@
+{
+  "item": "mysticalagriculture:supremium_pickaxe",
+  "minEP": 0,
+  "maxEP": 35000,
+  "epGain": 0.003,
+  "evolution": "mysticalagriculture:awakened_supremium_pickaxe"
+}
