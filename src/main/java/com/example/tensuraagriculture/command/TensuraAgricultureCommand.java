@@ -324,36 +324,45 @@ public final class TensuraAgricultureCommand {
             new com.mojang.brigadier.exceptions.SimpleCommandExceptionType(
                     () -> "Expected a config key");
 
-    private static final com.mojang.brigadier.arguments.ArgumentType<String> FEATURE_KEY =
-            new com.mojang.brigadier.arguments.ArgumentType<>() {
-                @Override
-                public String parse(com.mojang.brigadier.StringReader reader)
-                        throws com.mojang.brigadier.exceptions.CommandSyntaxException {
-                    StringBuilder sb = new StringBuilder();
-                    while (reader.canRead()) {
-                        char c = reader.peek();
-                        if (c <= ' ') {
-                            break;
-                        }
-                        sb.append(reader.read());
-                    }
-                    if (sb.isEmpty()) {
-                        throw EXPECTED_KEY.createWithContext(reader);
-                    }
-                    return sb.toString();
+    /**
+     * Feature keys contain ':' (crop:life, potion:resistance) which
+     * Brigadier's word() argument refuses to parse — this type reads any
+     * run of non-whitespace characters instead, and suggests the keys.
+     * Must be registered in ArgumentTypeInfos (see TensuraAgriculture)
+     * or the command tree fails to serialize and players can't join.
+     */
+    public static final class FeatureKeyArgument
+            implements com.mojang.brigadier.arguments.ArgumentType<String> {
+        @Override
+        public String parse(com.mojang.brigadier.StringReader reader)
+                throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+            StringBuilder sb = new StringBuilder();
+            while (reader.canRead()) {
+                char c = reader.peek();
+                if (c <= ' ') {
+                    break;
                 }
+                sb.append(reader.read());
+            }
+            if (sb.isEmpty()) {
+                throw EXPECTED_KEY.createWithContext(reader);
+            }
+            return sb.toString();
+        }
 
-                @Override
-                public <S> java.util.concurrent.CompletableFuture<Suggestions>
-                        listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
-                    return SharedSuggestionProvider.suggest(Config.featureKeys(), builder);
-                }
+        @Override
+        public <S> java.util.concurrent.CompletableFuture<Suggestions>
+                listSuggestions(CommandContext<S> context, SuggestionsBuilder builder) {
+            return SharedSuggestionProvider.suggest(Config.featureKeys(), builder);
+        }
 
-                @Override
-                public java.util.Collection<String> getExamples() {
-                    return java.util.List.of("crop:life", "potion:resistance", "prodigy");
-                }
-            };
+        @Override
+        public java.util.Collection<String> getExamples() {
+            return java.util.List.of("crop:life", "potion:resistance", "prodigy");
+        }
+    }
+
+    private static final FeatureKeyArgument FEATURE_KEY = new FeatureKeyArgument();
 
     private static int configSet(CommandContext<CommandSourceStack> ctx, String key, boolean value) {
         if (!Config.setFeatureEnabled(key, value)) {
