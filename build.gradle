@@ -148,7 +148,11 @@ dependencies {
 
     // Tensura Gear Evolution supplies mining EP and fast paxel evolution chains.
     // Paxels only register when it is present. Local jar (CurseForge 1501711, NeoForge 1.3.0).
+    compileOnly files("libs/gearevolution-1.3.0.jar")
     localRuntime files("libs/gearevolution-1.3.0.jar")
+
+    // Mixin annotations for the optional Gear Evolution enchant hook.
+    compileOnly "org.spongepowered:mixin:0.8.5"
     // Required by Tensura Gear Evolution on NeoForge.
     localRuntime "maven.modrinth:9s6osm5g:izKINKFg"
 

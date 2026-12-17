@@ -97,7 +97,9 @@ public class ProdigySkill extends Skill {
 
     @Override
     public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) {
-        return Config.prodigyEnabled();
+        // Always toggleable once learned; learning itself is gated by
+        // Config.prodigyEnabled() in canLearnSkill.
+        return true;
     }
 
     @Override
