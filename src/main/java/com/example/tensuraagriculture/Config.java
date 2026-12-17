@@ -23,14 +23,19 @@ public class Config {
             new java.util.EnumMap<>(SkillPotionItem.Kind.class);
     private static final Map<LifeBottleItem.Type, ModConfigSpec.BooleanValue> lifeBottleEnabled =
             new java.util.EnumMap<>(LifeBottleItem.Type.class);
+    // Spec defaults per feature key, recorded while the spec is built so
+    // `config all default` can restore them without hardcoding twice.
+    private static final Map<String, Boolean> featureDefaults = new LinkedHashMap<>();
 
     static {
         BUILDER.push("crops");
         for (TensuraCrops.CropDefBase def : TensuraCrops.allDefs()) {
             BUILDER.push(def.name());
+            boolean cropDefault = !TensuraCrops.DEFAULT_DISABLED.contains(def.name());
             var enabled = BUILDER
                     .comment("Set to false to disable the '" + def.name() + "' crop entirely.")
-                    .define("enabled", !TensuraCrops.DEFAULT_DISABLED.contains(def.name()));
+                    .define("enabled", cropDefault);
+            featureDefaults.put("crop:" + def.name(), cropDefault);
             var tier = BUILDER
                     .comment("Growth tier and seed recipe essence cost. One of: elemental, 1, 2, 3, 4, 5")
                     .define("tier", def.tier().getName());
@@ -174,23 +179,29 @@ public class Config {
             potionEnabled.put(kind, BUILDER
                     .comment("Enable the " + kind.configName() + " skill potion.")
                     .define(kind.configName() + "_potion_enabled", true));
+            featureDefaults.put("potion:" + kind.configName(), true);
         }
         for (LifeBottleItem.Type type : LifeBottleItem.Type.values()) {
             lifeBottleEnabled.put(type, BUILDER
                     .comment("Enable the " + type.name().toLowerCase(java.util.Locale.ROOT)
                             + " Life Bottle.")
                     .define(type.name().toLowerCase(java.util.Locale.ROOT) + "_bottle_enabled", true));
+            featureDefaults.put("life_bottle:"
+                    + type.name().toLowerCase(java.util.Locale.ROOT), true);
         }
         oreSenseEnabled = BUILDER
                 .comment("Enable the Ore Sense ability.")
                 .define("ore_sense_enabled", true);
+        featureDefaults.put("ore_sense", true);
         paxelsEnabled = BUILDER
                 .comment("Enable paxels. Recipes additionally require Mystical Agradditions;")
                 .comment("Gear Evolution adds EP gain and evolution chains when installed.")
                 .define("paxels_enabled", true);
+        featureDefaults.put("paxels", true);
         hihiirokaneBottleEnabled = BUILDER
                 .comment("Enable the Hihi'Irokane Bottle (Life Seed altar material).")
                 .define("hihiirokane_bottle_enabled", true);
+        featureDefaults.put("hihiirokane_bottle", true);
         BUILDER.pop();
 
         BUILDER.push("prodigy");
@@ -198,6 +209,7 @@ public class Config {
         prodigyEnabled = BUILDER
                 .comment("Enable the Prodigy skill.")
                 .define("enabled", false);
+        featureDefaults.put("prodigy", false);
         prodigyMaxMasteryMultiplier = BUILDER
                 .comment("Hard cap on the total mastery multiplier granted by Prodigy itself")
                 .comment("(core passives + talent nodes combined). Does not limit other mods.")
@@ -408,6 +420,11 @@ public class Config {
             case "prodigy" -> prodigyEnabled;
             default -> null;
         };
+    }
+
+    /** Spec default for a feature key; null for unknown keys. */
+    public static Boolean featureDefault(String feature) {
+        return featureDefaults.get(feature);
     }
 
     /** Sets a feature toggle at runtime; persists to the config file. */

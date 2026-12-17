@@ -27,7 +27,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * grant|revoke, and stat editing by /tensura edit stat, so those are not
  * duplicated here. Requires permission level 2 (ops / cheats enabled).
  *
- *   config set|get|list|all <true|false>
+ *   config set|get|list|all <true|false|default>
  *   prodigy reset|xp <n>|level <n>|points <n> [player]
  *   oresense reset|unlock [player]
  */
@@ -101,15 +101,23 @@ public final class TensuraAgricultureCommand {
                 .then(Commands.literal("list")
                         .executes(TensuraAgricultureCommand::configList))
                 .then(Commands.literal("all")
-                        .then(Commands.argument("value", com.mojang.brigadier.arguments.BoolArgumentType.bool())
+                        .then(Commands.argument("value", StringArgumentType.word())
+                                .suggests((ctx, b) -> {
+                                    for (String v : List.of("true", "false", "default")) {
+                                        if (v.startsWith(b.getRemaining().toLowerCase(Locale.ROOT))) {
+                                            b.suggest(v);
+                                        }
+                                    }
+                                    return b.buildFuture();
+                                })
                                 .executes(ctx -> configAll(ctx,
-                                        com.mojang.brigadier.arguments.BoolArgumentType.getBool(ctx, "value"))))));
+                                        StringArgumentType.getString(ctx, "value"))))));
 
         event.getDispatcher().register(root);
     }
 
     private static int usage(CommandContext<CommandSourceStack> ctx) {
-        feedback(ctx, "Subcommands: config set|get|list|all <true|false> | "
+        feedback(ctx, "Subcommands: config set|get|list|all <true|false|default> | "
                 + "prodigy reset|xp|level|points [player] | "
                 + "oresense reset|unlock [player]");
         return 0;
@@ -252,19 +260,32 @@ public final class TensuraAgricultureCommand {
         return 1;
     }
 
-    /** Sets every feature toggle at once, then applies config + reloads packs once. */
-    private static int configAll(CommandContext<CommandSourceStack> ctx, boolean value) {
+    /**
+     * Sets every feature toggle at once — "true"/"false" force a state,
+     * "default" restores each key's spec default. Applies the crop config
+     * and reloads packs once either way.
+     */
+    private static int configAll(CommandContext<CommandSourceStack> ctx, String value) {
+        String mode = value.toLowerCase(Locale.ROOT);
+        if (!mode.equals("true") && !mode.equals("false") && !mode.equals("default")) {
+            feedback(ctx, "Value must be true, false or default.");
+            return 0;
+        }
         int count = 0;
         for (String key : Config.featureKeys()) {
-            if (Config.setFeatureEnabled(key, value)) {
+            boolean target = mode.equals("default")
+                    ? Boolean.TRUE.equals(Config.featureDefault(key))
+                    : Boolean.parseBoolean(mode);
+            if (Config.setFeatureEnabled(key, target)) {
                 count++;
             }
         }
         TensuraCrops.applyConfig();
         net.minecraft.server.commands.ReloadCommand.reloadPacks(java.util.List.of(),
                 ctx.getSource());
-        feedback(ctx, "All " + count + " features set to " + value
-                + " (saved to config; datapack reload started).");
+        feedback(ctx, "All " + count + " features set to " + mode
+                + (mode.equals("default") ? " (spec defaults)" : "")
+                + " — saved to config; datapack reload started.");
         return 1;
     }
 
