@@ -278,6 +278,10 @@ public class ProdigyTreeScreen extends Screen {
             fillCircle(g, cx, cy, r + 3, 0xFFFFFFFF);
             fillCircle(g, cx, cy, r + 1, 0xFF000000);
         }
+        // Unlocked glow ring first so the body covers its center.
+        if (state == 3) {
+            fillCircle(g, cx, cy, r + 3, 0xFFFFFFFF);
+        }
         // Body + branch-color outline. The state fill stays visible as a
         // rim around the icon — do NOT cover it with a big dark disc.
         fillCircle(g, cx, cy, r, fill);
@@ -288,10 +292,6 @@ public class ProdigyTreeScreen extends Screen {
         if (state <= 1) {
             int iconR = Math.max(3, (int) Math.round(r * 0.62));
             fillCircle(g, cx, cy, iconR, state == 0 ? 0x880F1018 : 0x660F1018);
-        }
-        // Unlocked marker: small bright dot at top of the ring.
-        if (state == 3) {
-            g.fill(cx - 1, cy - r + 1, cx + 2, cy - r + 4, 0xFFFFFFFF);
         }
     }
 
@@ -433,27 +433,26 @@ public class ProdigyTreeScreen extends Screen {
     }
 
     private boolean inRespecButton(double mx, double my) {
-        return mx > width - 190 && mx < width - 10 && my > height - 32 && my < height - 8;
+        return mx > width - 190 && mx < width - 10 && my > height - 38 && my < height - 10;
     }
 
     private void drawRespecButton(GuiGraphics g, int mx, int my) {
         boolean hoverBtn = inRespecButton(mx, my);
-        int x1 = width - 190, y1 = height - 32, x2 = width - 10, y2 = height - 8;
+        int x1 = width - 190, y1 = height - 38, x2 = width - 10, y2 = height - 10;
         g.fill(x1, y1, x2, y2, hoverBtn ? 0xE0383850 : 0xD0202028);
         g.renderOutline(x1, y1, x2 - x1, y2 - y1, hoverBtn ? 0xFFFFFFFF : 0xFF8A8A96);
-        int midY = (y1 + y2) / 2;
         int cost = Config.prodigyRespecCount();
         int textColor = hoverBtn ? 0xFFFFFFFF : 0xFFDDDDDD;
         // Label: "Respec (8× [item])" with the sprite inline.
         String prefix = "Respec (" + cost + "× ";
         int tx = x1 + 8;
-        g.drawString(font, prefix, tx, midY - 4, textColor, false);
+        g.drawString(font, prefix, tx, y1 + 5, textColor, false);
         tx += font.width(prefix);
-        drawItemIcon(g, respecItemStack(), tx, midY - 5, 10);
+        drawItemIcon(g, respecItemStack(), tx, y1 + 4, 10);
         tx += 12;
-        g.drawString(font, ")", tx, midY - 4, textColor, false);
+        g.drawString(font, ")", tx, y1 + 5, textColor, false);
         Component sub = Component.translatable("tensuraagriculture.prodigy_tree.respec_hint");
-        g.drawString(font, sub, x1 + 8, midY + 6, 0xFF999999, false);
+        g.drawString(font, sub, x1 + 8, y1 + 15, 0xFF999999, false);
     }
 
     /** Draws an item sprite at an exact pixel size, top-left anchored. */
