@@ -243,7 +243,7 @@ public class Config {
                 .comment("teaches the matching resistance skill.")
                 .comment("Renamed from 'hard_lesson_hits'; old configs keep their")
                 .comment("value under the dead key and use this new default.")
-                .defineInRange("hard_lesson_hits_required", 30, 1, 1000);
+                .defineInRange("hard_lesson_hits_required", 5, 1, 1000);
         prodigyHardLessonIntervalSeconds = BUILDER
                 .comment("Minimum seconds between counted Hard Lessons hits.")
                 .comment("0 counts every hit.")
