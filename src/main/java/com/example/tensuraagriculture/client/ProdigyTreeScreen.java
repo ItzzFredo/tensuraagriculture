@@ -81,6 +81,8 @@ public class ProdigyTreeScreen extends Screen {
     public boolean mouseClicked(double mx, double my, int button) {
         if (button == 0) {
             if (inRespecButton(mx, my)) {
+                com.example.tensuraagriculture.TensuraAgriculture.LOGGER.info(
+                        "[prodigy] respec button clicked (client)");
                 PacketDistributor.sendToServer(new ProdigyNetwork.RespecPayload());
                 return true;
             }
@@ -143,8 +145,8 @@ public class ProdigyTreeScreen extends Screen {
     // ---------- node state ----------
 
     private static final int COL_AVAILABLE = 0xFFFFFFFF;
-    private static final int COL_POOR = 0xFFFF9944;
-    private static final int COL_LOCKED = 0xFF3A3A46;
+    private static final int COL_POOR = 0xFFFF8822;
+    private static final int COL_LOCKED = 0xFF565B70;
 
     /** 0=locked, 1=reqs met but poor, 2=available, 3=unlocked */
     private int nodeState(NodeView n) {
@@ -274,16 +276,16 @@ public class ProdigyTreeScreen extends Screen {
             fillCircle(g, cx, cy, r + 3, 0xFFFFFFFF);
             fillCircle(g, cx, cy, r + 1, 0xFF000000);
         }
-        // Body + branch-color outline.
+        // Body + branch-color outline. The state fill stays visible as a
+        // rim around the icon — do NOT cover it with a big dark disc.
         fillCircle(g, cx, cy, r, fill);
         drawCircleOutline(g, cx, cy, r, branchColor(n.branch));
-        // Dark inner disc so the icon reads on bright fills.
-        fillCircle(g, cx, cy, Math.max(3, r - 3), 0xFF101018);
         // Item icon, scaled with the node.
         drawNodeIcon(g, n, cx, cy, r);
-        // Mute locked/poor icons.
+        // Mute only the icon area for locked/poor nodes.
         if (state <= 1) {
-            fillCircle(g, cx, cy, Math.max(3, r - 3), state == 0 ? 0xB0101018 : 0x80101018);
+            int iconR = Math.max(3, (int) Math.round(r * 0.62));
+            fillCircle(g, cx, cy, iconR, state == 0 ? 0x880F1018 : 0x660F1018);
         }
         // Unlocked marker: small bright dot at top of the ring.
         if (state == 3) {
@@ -305,7 +307,7 @@ public class ProdigyTreeScreen extends Screen {
     }
 
     private void drawNodeIcon(GuiGraphics g, NodeView n, int cx, int cy, int r) {
-        int size = Math.max(8, (int) Math.round(r * 1.6));
+        int size = Math.max(8, (int) Math.round(r * 1.2));
         float k = size / 16f;
         ItemStack stack = iconFor(n);
         g.pose().pushPose();
