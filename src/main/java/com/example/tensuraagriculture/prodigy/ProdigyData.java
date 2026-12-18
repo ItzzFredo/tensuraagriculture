@@ -97,7 +97,9 @@ public final class ProdigyData {
     }
 
     public static void addXp(Player player, double amount) {
-        setXp(player, getXp(player) + amount);
+        double xp = getXp(player) + amount;
+        setXp(player, xp);
+        setLevel(player, levelForXp(xp));
     }
 
     public static int getLevel(Player player) {
@@ -110,14 +112,49 @@ public final class ProdigyData {
         save(player, data);
     }
 
-    public static int getSkillPoints(Player player) {
-        return data(player).getInt("points");
+    /** Level derived from total XP: 1 point per level, capped at 100. */
+    public static int levelForXp(double xp) {
+        return (int) Math.min(100, xp / com.example.tensuraagriculture.Config.prodigyXpPerLevel());
     }
 
-    public static void setSkillPoints(Player player, int points) {
-        CompoundTag data = data(player);
-        data.putInt("points", Math.max(0, points));
-        save(player, data);
+    // --- Talent tree: unlocked nodes & spent points ---
+
+    public static boolean isNodeUnlocked(Player player, String nodeId) {
+        return readList(data(player).getList("nodes", Tag.TAG_STRING)).contains(nodeId);
+    }
+
+    public static Set<String> unlockedNodes(Player player) {
+        return readList(data(player).getList("nodes", Tag.TAG_STRING));
+    }
+
+    public static void unlockNode(Player player, String nodeId, int cost) {
+        CompoundTag d = data(player);
+        Set<String> set = new LinkedHashSet<>(readList(d.getList("nodes", Tag.TAG_STRING)));
+        set.add(nodeId);
+        ListTag list = new ListTag();
+        for (String id : set) {
+            list.add(StringTag.valueOf(id));
+        }
+        d.put("nodes", list);
+        d.putInt("spent", d.getInt("spent") + cost);
+        save(player, d);
+    }
+
+    public static int spentPoints(Player player) {
+        return data(player).getInt("spent");
+    }
+
+    /** Points available to spend = level earned minus points already spent. */
+    public static int pointsAvailable(Player player) {
+        return Math.max(0, getLevel(player) - spentPoints(player));
+    }
+
+    /** Refunds all spent points and clears every unlocked node. */
+    public static void respec(Player player) {
+        CompoundTag d = data(player);
+        d.putInt("spent", 0);
+        d.remove("nodes");
+        save(player, d);
     }
 
     // --- Learn from Defeat: last killing damage type ---
@@ -142,5 +179,35 @@ public final class ProdigyData {
         return source.typeHolder().unwrapKey()
                 .map(k -> k.location().toString())
                 .orElseGet(source::getMsgId);
+    }
+
+    // --- Second Wind cooldown ---
+
+    public static long secondWindReadyAt(Player player) {
+        return data(player).getLong("second_wind_ready");
+    }
+
+    public static void markSecondWindUsed(Player player, long gameTime) {
+        CompoundTag d = data(player);
+        d.putLong("second_wind_ready", gameTime);
+        save(player, d);
+    }
+
+    // --- Warrior XP: mob types already killed ---
+
+    public static boolean isMobSeen(Player player, String mobId) {
+        return readList(data(player).getList("seen_mobs", Tag.TAG_STRING)).contains(mobId);
+    }
+
+    public static void markMobSeen(Player player, String mobId) {
+        CompoundTag d = data(player);
+        Set<String> set = new LinkedHashSet<>(readList(d.getList("seen_mobs", Tag.TAG_STRING)));
+        set.add(mobId);
+        ListTag list = new ListTag();
+        for (String id : set) {
+            list.add(StringTag.valueOf(id));
+        }
+        d.put("seen_mobs", list);
+        save(player, d);
     }
 }

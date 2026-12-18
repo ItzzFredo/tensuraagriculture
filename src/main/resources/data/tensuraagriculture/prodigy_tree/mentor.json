@@ -1,0 +1,206 @@
+{
+  "branch": "mentor",
+  "nodes": [
+    {
+      "id": "mentor_leader",
+      "cost": 1,
+      "requires": [],
+      "name": "Natural Leader",
+      "desc": "Nearby subordinates gain +5% stats",
+      "effect": {
+        "type": "ally_stats",
+        "params": {
+          "percent": 5,
+          "radius": 16
+        }
+      }
+    },
+    {
+      "id": "mentor_pack_tactics",
+      "cost": 2,
+      "requires": [
+        "mentor_leader"
+      ],
+      "name": "Pack Tactics",
+      "desc": "+5% damage per nearby ally, cap 3",
+      "effect": {
+        "type": "damage_per_ally",
+        "params": {
+          "percent": 5,
+          "cap": 3,
+          "radius": 12
+        }
+      }
+    },
+    {
+      "id": "mentor_command_aura",
+      "cost": 2,
+      "requires": [
+        "mentor_leader"
+      ],
+      "name": "Command Aura",
+      "desc": "Subordinates regen 1% HP/s and +5% damage",
+      "effect": {
+        "type": "ally_regen",
+        "params": {
+          "hp_per_sec": 1,
+          "damage": 5,
+          "radius": 16
+        }
+      }
+    },
+    {
+      "id": "mentor_rallying_cry",
+      "cost": 2,
+      "requires": [
+        "mentor_pack_tactics"
+      ],
+      "name": "Rallying Cry",
+      "desc": "Allies within 12 blocks: +10% aura/magicule regen",
+      "effect": {
+        "type": "ally_regen_aura",
+        "params": {
+          "percent": 10,
+          "radius": 12
+        }
+      }
+    },
+    {
+      "id": "mentor_symbiosis",
+      "cost": 3,
+      "requires": [
+        "mentor_command_aura"
+      ],
+      "name": "Symbiosis",
+      "desc": "Share 10% of your resistance effectiveness with allies",
+      "effect": {
+        "type": "shared_resistance",
+        "params": {
+          "percent": 10,
+          "radius": 16
+        }
+      }
+    },
+    {
+      "id": "mentor_tactician",
+      "cost": 3,
+      "requires": [
+        "mentor_rallying_cry"
+      ],
+      "name": "Battlefield Tactician",
+      "desc": "Allies gain +10% damage while you are in combat",
+      "effect": {
+        "type": "ally_combat_damage",
+        "params": {
+          "percent": 10,
+          "radius": 16
+        }
+      }
+    },
+    {
+      "id": "mentor_shared_lessons",
+      "cost": 2,
+      "requires": [
+        "mentor_leader"
+      ],
+      "name": "Shared Lessons",
+      "desc": "When you gain mastery, allies within 16 blocks who know the skill get 25%",
+      "effect": {
+        "type": "shared_mastery",
+        "params": {
+          "percent": 25,
+          "radius": 16
+        }
+      }
+    },
+    {
+      "id": "mentor_war_chorus",
+      "cost": 3,
+      "requires": [
+        "mentor_tactician"
+      ],
+      "name": "War Chorus",
+      "desc": "Battlewill cooldowns -10% with 2+ allies nearby",
+      "effect": {
+        "type": "cooldown_reduction",
+        "params": {
+          "percent": 10,
+          "allies": 2,
+          "radius": 16
+        }
+      }
+    },
+    {
+      "id": "mentor_iron_legion",
+      "cost": 3,
+      "requires": [
+        "mentor_symbiosis"
+      ],
+      "name": "Iron Legion",
+      "desc": "Subordinates take -15% damage, revive once at 10% HP",
+      "effect": {
+        "type": "ally_defense",
+        "params": {
+          "damage_reduction": 15,
+          "revive_hp": 10,
+          "radius": 16
+        }
+      }
+    },
+    {
+      "id": "mentor_teacher",
+      "cost": 4,
+      "requires": [
+        "mentor_tactician",
+        "mentor_leader"
+      ],
+      "name": "Teacher",
+      "desc": "Allies within 16 blocks: +25% skill/magic learning speed. Requires Prodigy mastered",
+      "effect": {
+        "type": "ally_learning",
+        "params": {
+          "percent": 25,
+          "radius": 16,
+          "requires_mastered": true
+        }
+      }
+    },
+    {
+      "id": "mentor_inspiring_presence",
+      "cost": 2,
+      "requires": [
+        "mentor_command_aura"
+      ],
+      "name": "Inspiring Presence",
+      "desc": "Allies within 12 blocks: +10% max HP and +20% knockback resistance",
+      "effect": {
+        "type": "ally_presence",
+        "params": {
+          "max_hp": 10,
+          "knockback_resist": 20,
+          "radius": 12
+        }
+      }
+    },
+    {
+      "id": "mentor_legend",
+      "cost": 5,
+      "requires": [
+        "mentor_teacher",
+        "mentor_iron_legion",
+        "mentor_war_chorus"
+      ],
+      "name": "Legend",
+      "desc": "Teacher radius x2, +50% learning, subordinates inherit top resistance at 25%, allies +10% all stats",
+      "effect": {
+        "type": "capstone_mentor",
+        "params": {
+          "learning": 50,
+          "radius_mult": 2,
+          "resist_inherit": 25,
+          "stats": 10
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "branch": "survivor",
+  "nodes": [
+    {
+      "id": "survivor_thick_skin",
+      "cost": 1,
+      "requires": [],
+      "name": "Thick Skin",
+      "desc": "+5% all resistance effectiveness",
+      "effect": {
+        "type": "resistance_effectiveness",
+        "params": {
+          "percent": 5
+        }
+      }
+    },
+    {
+      "id": "survivor_hardy",
+      "cost": 2,
+      "requires": [
+        "survivor_thick_skin"
+      ],
+      "name": "Hardy",
+      "desc": "+10% max HP",
+      "effect": {
+        "type": "max_hp",
+        "params": {
+          "percent": 10
+        }
+      }
+    },
+    {
+      "id": "survivor_iron_will",
+      "cost": 2,
+      "requires": [
+        "survivor_thick_skin"
+      ],
+      "name": "Iron Will",
+      "desc": "+8% all resistances",
+      "effect": {
+        "type": "resistance_bonus",
+        "params": {
+          "percent": 8
+        }
+      }
+    },
+    {
+      "id": "survivor_tenacious",
+      "cost": 2,
+      "requires": [
+        "survivor_iron_will"
+      ],
+      "name": "Tenacious",
+      "desc": "+10% damage reduction below 50% HP",
+      "effect": {
+        "type": "damage_reduction_low_hp",
+        "params": {
+          "percent": 10,
+          "threshold": 0.5
+        }
+      }
+    },
+    {
+      "id": "survivor_avoidance",
+      "cost": 2,
+      "requires": [
+        "survivor_hardy"
+      ],
+      "name": "Avoidance",
+      "desc": "+5% dodge chance",
+      "effect": {
+        "type": "dodge",
+        "params": {
+          "percent": 5
+        }
+      }
+    },
+    {
+      "id": "survivor_endurance",
+      "cost": 3,
+      "requires": [
+        "survivor_tenacious"
+      ],
+      "name": "Endurance",
+      "desc": "+20% aura and magicule regen",
+      "effect": {
+        "type": "regen_percent",
+        "params": {
+          "aura": 20,
+          "magicule": 20
+        }
+      }
+    },
+    {
+      "id": "survivor_learn_defeat",
+      "cost": 3,
+      "requires": [
+        "survivor_iron_will"
+      ],
+      "name": "Learn from Defeat",
+      "desc": "Last killing damage type: -10% damage taken, 2x resistance learning speed",
+      "effect": {
+        "type": "learn_from_defeat",
+        "params": {
+          "damage_reduction": 10,
+          "learning_speed": 2
+        }
+      }
+    },
+    {
+      "id": "survivor_scar_tissue",
+      "cost": 3,
+      "requires": [
+        "survivor_learn_defeat"
+      ],
+      "name": "Scar Tissue",
+      "desc": "Each resistance learned: +2% max HP, +2% all resistances",
+      "effect": {
+        "type": "hp_per_resistance",
+        "params": {
+          "hp": 2,
+          "resistance": 2
+        }
+      }
+    },
+    {
+      "id": "survivor_natural",
+      "cost": 4,
+      "requires": [
+        "survivor_scar_tissue"
+      ],
+      "name": "Second Nature",
+      "desc": "Mastered resistances: 50% chance to grant Nullification",
+      "effect": {
+        "type": "nullification_chance",
+        "params": {
+          "percent": 50
+        }
+      }
+    },
+    {
+      "id": "survivor_bulwark",
+      "cost": 3,
+      "requires": [
+        "survivor_avoidance"
+      ],
+      "name": "Bulwark",
+      "desc": "-20% resistance degradation",
+      "effect": {
+        "type": "resistance_degradation",
+        "params": {
+          "percent": 20
+        }
+      }
+    },
+    {
+      "id": "survivor_second_wind",
+      "cost": 2,
+      "requires": [
+        "survivor_endurance"
+      ],
+      "name": "Second Wind",
+      "desc": "Survive fatal damage at 1 HP, once per 5 min",
+      "effect": {
+        "type": "second_wind",
+        "params": {
+          "hp": 1,
+          "cooldown": 300
+        }
+      }
+    },
+    {
+      "id": "survivor_unbreakable",
+      "cost": 5,
+      "requires": [
+        "survivor_natural",
+        "survivor_bulwark",
+        "survivor_learn_defeat"
+      ],
+      "name": "Unbreakable",
+      "desc": "+25% all resistances, reflect 10% damage, Learn from Defeat doubled",
+      "effect": {
+        "type": "capstone_survivor",
+        "params": {
+          "resistance": 25,
+          "reflect": 10,
+          "lfd_mult": 2
+        }
+      }
+    }
+  ]
+}

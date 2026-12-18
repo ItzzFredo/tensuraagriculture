@@ -1,0 +1,197 @@
+{
+  "branch": "scholar",
+  "nodes": [
+    {
+      "id": "scholar_eager_mind",
+      "cost": 1,
+      "requires": [],
+      "name": "Eager Mind",
+      "desc": "+10% skill/magic/battlewill mastery gain",
+      "effect": {
+        "type": "mastery_gain",
+        "params": {
+          "percent": 10,
+          "scope": "all"
+        }
+      }
+    },
+    {
+      "id": "scholar_sage_instinct",
+      "cost": 2,
+      "requires": [
+        "scholar_eager_mind"
+      ],
+      "name": "Sage Instinct",
+      "desc": "+10% magic mastery gain",
+      "effect": {
+        "type": "mastery_gain",
+        "params": {
+          "percent": 10,
+          "scope": "magic"
+        }
+      }
+    },
+    {
+      "id": "scholar_battle_wits",
+      "cost": 2,
+      "requires": [
+        "scholar_eager_mind"
+      ],
+      "name": "Battle Wits",
+      "desc": "+10% battlewill mastery gain",
+      "effect": {
+        "type": "mastery_gain",
+        "params": {
+          "percent": 10,
+          "scope": "battlewill"
+        }
+      }
+    },
+    {
+      "id": "scholar_deep_study",
+      "cost": 2,
+      "requires": [
+        "scholar_sage_instinct"
+      ],
+      "name": "Deep Study",
+      "desc": "+15% mastery gain on skills below 50% mastery",
+      "effect": {
+        "type": "mastery_gain_low",
+        "params": {
+          "percent": 15
+        }
+      }
+    },
+    {
+      "id": "scholar_spiritual_study",
+      "cost": 2,
+      "requires": [
+        "scholar_sage_instinct"
+      ],
+      "name": "Spiritual Studies",
+      "desc": "+15% spiritual magic mastery gain",
+      "effect": {
+        "type": "mastery_gain",
+        "params": {
+          "percent": 15,
+          "scope": "spiritual"
+        }
+      }
+    },
+    {
+      "id": "scholar_war_scholar",
+      "cost": 2,
+      "requires": [
+        "scholar_battle_wits"
+      ],
+      "name": "War Scholar",
+      "desc": "+10% battlewill mastery, -10% battlewill learning requirement",
+      "effect": {
+        "type": "mastery_and_learning",
+        "params": {
+          "mastery_percent": 10,
+          "learning_percent": -10,
+          "scope": "battlewill"
+        }
+      }
+    },
+    {
+      "id": "scholar_eureka",
+      "cost": 3,
+      "requires": [
+        "scholar_deep_study"
+      ],
+      "name": "Eureka",
+      "desc": "5% chance on mastery gain: +25% burst",
+      "effect": {
+        "type": "eureka",
+        "params": {
+          "chance": 5,
+          "burst": 25
+        }
+      }
+    },
+    {
+      "id": "scholar_eureka_2",
+      "cost": 3,
+      "requires": [
+        "scholar_eureka"
+      ],
+      "name": "Eureka II",
+      "desc": "+5% burst chance, +10% burst size",
+      "effect": {
+        "type": "eureka",
+        "params": {
+          "chance": 5,
+          "burst": 10
+        }
+      }
+    },
+    {
+      "id": "scholar_easy_lesson",
+      "cost": 2,
+      "requires": [
+        "scholar_eager_mind"
+      ],
+      "name": "Easy Lesson",
+      "desc": "-10% skill learning progress required",
+      "effect": {
+        "type": "learning_reduction",
+        "params": {
+          "percent": 10
+        }
+      }
+    },
+    {
+      "id": "scholar_cram_session",
+      "cost": 3,
+      "requires": [
+        "scholar_easy_lesson"
+      ],
+      "name": "Cram Session",
+      "desc": "-15% further learning reduction",
+      "effect": {
+        "type": "learning_reduction",
+        "params": {
+          "percent": 15
+        }
+      }
+    },
+    {
+      "id": "scholar_polymath",
+      "cost": 3,
+      "requires": [
+        "scholar_war_scholar",
+        "scholar_spiritual_study"
+      ],
+      "name": "Polymath",
+      "desc": "+10% mastery gain for resistance skills",
+      "effect": {
+        "type": "mastery_gain",
+        "params": {
+          "percent": 10,
+          "scope": "resistance"
+        }
+      }
+    },
+    {
+      "id": "scholar_sage_heart",
+      "cost": 5,
+      "requires": [
+        "scholar_eureka_2",
+        "scholar_cram_session",
+        "scholar_polymath"
+      ],
+      "name": "Sage Heart",
+      "desc": "All mastery +25%, learning -30%, Eureka +10% chance",
+      "effect": {
+        "type": "capstone_scholar",
+        "params": {
+          "mastery": 25,
+          "learning": -30,
+          "eureka": 10
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,234 @@
+package com.example.tensuraagriculture.network;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.example.tensuraagriculture.TensuraAgriculture;
+import com.example.tensuraagriculture.prodigy.ProdigyData;
+import com.example.tensuraagriculture.skill.prodigy.ProdigyNode;
+import com.example.tensuraagriculture.skill.prodigy.ProdigyTree;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.neoforged.neoforge.network.registration.PayloadRegistrar;
+
+/**
+ * Talent-tree networking:
+ *  - S2C OpenTree: full node defs + player state, opens the GUI.
+ *  - S2C TreeState: state refresh after purchase/respec/login.
+ *  - C2S Purchase / Respec requests (server validates everything).
+ */
+public final class ProdigyNetwork {
+    private ProdigyNetwork() {}
+
+    public static void register(IEventBus modEventBus) {
+        modEventBus.addListener(RegisterPayloadHandlersEvent.class, ProdigyNetwork::onRegister);
+    }
+
+    private static void onRegister(RegisterPayloadHandlersEvent event) {
+        PayloadRegistrar registrar = event.registrar("1");
+        registrar.playToClient(OpenTreePayload.TYPE, OpenTreePayload.CODEC, OpenTreePayload::handle);
+        registrar.playToClient(TreeStatePayload.TYPE, TreeStatePayload.CODEC, TreeStatePayload::handle);
+        registrar.playToServer(PurchasePayload.TYPE, PurchasePayload.CODEC, PurchasePayload::handle);
+        registrar.playToServer(RespecPayload.TYPE, RespecPayload.CODEC, RespecPayload::handle);
+    }
+
+    private static ResourceLocation rl(String path) {
+        return ResourceLocation.fromNamespaceAndPath(TensuraAgriculture.MODID, "prodigy/" + path);
+    }
+
+    // ---------- shared node snapshot ----------
+
+    public record NodeSnapshot(String id, String branch, int cost, List<String> requires,
+            String name, String desc, String effectType, String paramsJson,
+            int x, int y) {}
+
+    private static List<NodeSnapshot> snapshots() {
+        List<NodeSnapshot> out = new ArrayList<>();
+        for (ProdigyNode n : ProdigyTree.all()) {
+            out.add(new NodeSnapshot(n.id(), n.branch(), n.cost(), List.of(n.requires()),
+                    n.name(), n.desc(), n.effectType(), n.params().toString(), n.x(), n.y()));
+        }
+        return out;
+    }
+
+    // ---------- S2C: open the tree screen ----------
+
+    public record OpenTreePayload(List<NodeSnapshot> nodes, double xp, int level,
+            int pointsAvailable, int spent, List<String> unlocked) implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<OpenTreePayload> TYPE =
+                new CustomPacketPayload.Type<>(ProdigyNetwork.rl("open_tree"));
+        public static final StreamCodec<FriendlyByteBuf, OpenTreePayload> CODEC = StreamCodec.of(
+                (buf, p) -> {
+                    writeNodes(buf, p.nodes);
+                    buf.writeDouble(p.xp);
+                    buf.writeVarInt(p.level);
+                    buf.writeVarInt(p.pointsAvailable);
+                    buf.writeVarInt(p.spent);
+                    writeStrings(buf, p.unlocked);
+                },
+                buf -> new OpenTreePayload(readNodes(buf), buf.readDouble(), buf.readVarInt(),
+                        buf.readVarInt(), buf.readVarInt(), readStrings(buf)));
+
+        @Override
+        public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public void handle(IPayloadContext context) {
+            context.enqueueWork(() -> com.example.tensuraagriculture.client.ProdigyTreeClient
+                    .open(nodes, xp, level, pointsAvailable, spent, unlocked));
+        }
+    }
+
+    // ---------- S2C: state refresh ----------
+
+    public record TreeStatePayload(double xp, int level, int pointsAvailable, int spent,
+            List<String> unlocked, List<String> messages) implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<TreeStatePayload> TYPE =
+                new CustomPacketPayload.Type<>(ProdigyNetwork.rl("tree_state"));
+        public static final StreamCodec<FriendlyByteBuf, TreeStatePayload> CODEC = StreamCodec.of(
+                (buf, p) -> {
+                    buf.writeDouble(p.xp);
+                    buf.writeVarInt(p.level);
+                    buf.writeVarInt(p.pointsAvailable);
+                    buf.writeVarInt(p.spent);
+                    writeStrings(buf, p.unlocked);
+                    writeStrings(buf, p.messages);
+                },
+                buf -> new TreeStatePayload(buf.readDouble(), buf.readVarInt(),
+                        buf.readVarInt(), buf.readVarInt(), readStrings(buf), readStrings(buf)));
+
+        @Override
+        public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public void handle(IPayloadContext context) {
+            context.enqueueWork(() -> com.example.tensuraagriculture.client.ProdigyTreeClient
+                    .updateState(xp, level, pointsAvailable, spent, unlocked, messages));
+        }
+    }
+
+    // ---------- C2S ----------
+
+    public record PurchasePayload(String nodeId) implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<PurchasePayload> TYPE =
+                new CustomPacketPayload.Type<>(ProdigyNetwork.rl("purchase"));
+        public static final StreamCodec<FriendlyByteBuf, PurchasePayload> CODEC = StreamCodec.of(
+                (buf, p) -> buf.writeUtf(p.nodeId),
+                buf -> new PurchasePayload(buf.readUtf()));
+
+        @Override
+        public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public void handle(IPayloadContext context) {
+            context.enqueueWork(() -> {
+                if (context.player() instanceof ServerPlayer player) {
+                    List<String> msgs = new ArrayList<>();
+                    if (ProdigyTree.purchase(player, nodeId)) {
+                        msgs.add("purchased");
+                    } else {
+                        msgs.add("failed");
+                    }
+                    sendTreeState(player, msgs);
+                }
+            });
+        }
+    }
+
+    public record RespecPayload() implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<RespecPayload> TYPE =
+                new CustomPacketPayload.Type<>(ProdigyNetwork.rl("respec"));
+        public static final StreamCodec<FriendlyByteBuf, RespecPayload> CODEC = StreamCodec.of(
+                (buf, p) -> {}, buf -> new RespecPayload());
+
+        @Override
+        public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public void handle(IPayloadContext context) {
+            context.enqueueWork(() -> {
+                if (context.player() instanceof ServerPlayer player) {
+                    List<String> msgs = new ArrayList<>();
+                    msgs.add(ProdigyTree.respec(player) ? "respec_ok" : "respec_failed");
+                    sendTreeState(player, msgs);
+                }
+            });
+        }
+    }
+
+    // ---------- server -> client ----------
+
+    public static void sendOpenTree(ServerPlayer player) {
+        PacketDistributor.sendToPlayer(player, new OpenTreePayload(snapshots(),
+                ProdigyData.getXp(player), ProdigyData.getLevel(player),
+                ProdigyData.pointsAvailable(player), ProdigyData.spentPoints(player),
+                List.copyOf(ProdigyData.unlockedNodes(player))));
+    }
+
+    public static void sendTreeState(ServerPlayer player) {
+        sendTreeState(player, List.of());
+    }
+
+    public static void sendTreeState(ServerPlayer player, List<String> messages) {
+        PacketDistributor.sendToPlayer(player, new TreeStatePayload(
+                ProdigyData.getXp(player), ProdigyData.getLevel(player),
+                ProdigyData.pointsAvailable(player), ProdigyData.spentPoints(player),
+                List.copyOf(ProdigyData.unlockedNodes(player)), messages));
+    }
+
+    // ---------- codec helpers ----------
+
+    private static void writeNodes(FriendlyByteBuf buf, List<NodeSnapshot> nodes) {
+        buf.writeVarInt(nodes.size());
+        for (NodeSnapshot n : nodes) {
+            buf.writeUtf(n.id());
+            buf.writeUtf(n.branch());
+            buf.writeVarInt(n.cost());
+            writeStrings(buf, n.requires());
+            buf.writeUtf(n.name());
+            buf.writeUtf(n.desc());
+            buf.writeUtf(n.effectType());
+            buf.writeUtf(n.paramsJson());
+            buf.writeVarInt(n.x());
+            buf.writeVarInt(n.y());
+        }
+    }
+
+    private static List<NodeSnapshot> readNodes(FriendlyByteBuf buf) {
+        int size = buf.readVarInt();
+        List<NodeSnapshot> out = new ArrayList<>(size);
+        for (int i = 0; i < size; i++) {
+            out.add(new NodeSnapshot(buf.readUtf(), buf.readUtf(), buf.readVarInt(),
+                    readStrings(buf), buf.readUtf(), buf.readUtf(), buf.readUtf(),
+                    buf.readUtf(), buf.readVarInt(), buf.readVarInt()));
+        }
+        return out;
+    }
+
+    private static void writeStrings(FriendlyByteBuf buf, List<String> values) {
+        buf.writeVarInt(values.size());
+        for (String s : values) {
+            buf.writeUtf(s);
+        }
+    }
+
+    private static List<String> readStrings(FriendlyByteBuf buf) {
+        int size = buf.readVarInt();
+        List<String> out = new ArrayList<>(size);
+        for (int i = 0; i < size; i++) {
+            out.add(buf.readUtf());
+        }
+        return out;
+    }
+}

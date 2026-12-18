@@ -128,7 +128,10 @@ public class ProdigySkill extends Skill {
 
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int keyNumber, int mode) {
-        // Phase 4: open the talent tree screen.
+        // Open the talent tree screen (server sends the node snapshot).
+        if (entity instanceof net.minecraft.server.level.ServerPlayer player) {
+            com.example.tensuraagriculture.network.ProdigyNetwork.sendOpenTree(player);
+        }
     }
 
     // --- Passive attribute management ---
@@ -166,6 +169,15 @@ public class ProdigySkill extends Skill {
         tag.putLong("prodigy_tick", now);
         instance.markDirty();
         applyPassives(instance, player, false);
+        // Talent-tree trickle XP + keep attribute-driven node effects fresh.
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) {
+            double trickle = Config.prodigyXpTrickle();
+            if (trickle > 0) {
+                com.example.tensuraagriculture.prodigy.ProdigyXp.addXp(sp,
+                        com.example.tensuraagriculture.prodigy.ProdigyXp.Source.TRICKLE, trickle);
+            }
+        }
+        ProdigyEffects.refreshAttributes(player);
     }
 
     /**

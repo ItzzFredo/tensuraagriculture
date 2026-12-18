@@ -1,0 +1,195 @@
+{
+  "branch": "artisan",
+  "nodes": [
+    {
+      "id": "artisan_dexterous",
+      "cost": 1,
+      "requires": [],
+      "name": "Dexterous",
+      "desc": "+10% harvest yield",
+      "effect": {
+        "type": "harvest_yield",
+        "params": {
+          "percent": 10
+        }
+      }
+    },
+    {
+      "id": "artisan_green_thumb",
+      "cost": 2,
+      "requires": [
+        "artisan_dexterous"
+      ],
+      "name": "Green Thumb",
+      "desc": "+15% crop growth speed in 16-block radius",
+      "effect": {
+        "type": "crop_growth_speed",
+        "params": {
+          "percent": 15,
+          "radius": 16
+        }
+      }
+    },
+    {
+      "id": "artisan_strong_arm",
+      "cost": 2,
+      "requires": [
+        "artisan_dexterous"
+      ],
+      "name": "Strong Arm",
+      "desc": "+25% mining speed",
+      "effect": {
+        "type": "mining_speed",
+        "params": {
+          "percent": 25
+        }
+      }
+    },
+    {
+      "id": "artisan_vein_miner",
+      "cost": 3,
+      "requires": [
+        "artisan_strong_arm"
+      ],
+      "name": "Vein Miner",
+      "desc": "Chance to vein-mine matching blocks",
+      "effect": {
+        "type": "vein_miner",
+        "params": {
+          "chance": 25,
+          "cap": 16
+        }
+      }
+    },
+    {
+      "id": "artisan_salvager",
+      "cost": 2,
+      "requires": [
+        "artisan_dexterous"
+      ],
+      "name": "Salvager",
+      "desc": "10% chance harvests/mining give one extra normal drop",
+      "effect": {
+        "type": "extra_drop",
+        "params": {
+          "percent": 10
+        }
+      }
+    },
+    {
+      "id": "artisan_tinker",
+      "cost": 3,
+      "requires": [
+        "artisan_salvager"
+      ],
+      "name": "Tinkerer",
+      "desc": "+15% tool durability, our tools repair 50% faster",
+      "effect": {
+        "type": "tool_durability",
+        "params": {
+          "durability": 15,
+          "repair": 50
+        }
+      }
+    },
+    {
+      "id": "artisan_fortune",
+      "cost": 3,
+      "requires": [
+        "artisan_green_thumb"
+      ],
+      "name": "Fortune's Touch",
+      "desc": "+1 effective fortune on our crops/paxels",
+      "effect": {
+        "type": "fortune",
+        "params": {
+          "amount": 1
+        }
+      }
+    },
+    {
+      "id": "artisan_harvester",
+      "cost": 2,
+      "requires": [
+        "artisan_green_thumb"
+      ],
+      "name": "Harvester",
+      "desc": "More Prodigy XP from farming and mining",
+      "effect": {
+        "type": "xp_bonus",
+        "params": {
+          "percent": 50,
+          "source": "artisan"
+        }
+      }
+    },
+    {
+      "id": "artisan_prospector",
+      "cost": 3,
+      "requires": [
+        "artisan_strong_arm"
+      ],
+      "name": "Prospector",
+      "desc": "Briefly reveals nearby ore positions",
+      "effect": {
+        "type": "ore_reveal",
+        "params": {
+          "radius": 16,
+          "ticks": 100
+        }
+      }
+    },
+    {
+      "id": "artisan_artificer",
+      "cost": 2,
+      "requires": [
+        "artisan_salvager"
+      ],
+      "name": "Artificer",
+      "desc": "Furnaces near you burn fuel 25% longer",
+      "effect": {
+        "type": "fuel_efficiency",
+        "params": {
+          "percent": 25,
+          "radius": 8
+        }
+      }
+    },
+    {
+      "id": "artisan_muscle_memory",
+      "cost": 2,
+      "requires": [
+        "artisan_dexterous"
+      ],
+      "name": "Muscle Memory",
+      "desc": "Repeating an action within 10s: +5% Artisan effect per stack, cap 4",
+      "effect": {
+        "type": "action_stacks",
+        "params": {
+          "percent": 5,
+          "cap": 4,
+          "window": 200
+        }
+      }
+    },
+    {
+      "id": "artisan_master_hand",
+      "cost": 5,
+      "requires": [
+        "artisan_muscle_memory",
+        "artisan_vein_miner",
+        "artisan_fortune"
+      ],
+      "name": "Master Hand",
+      "desc": "Muscle Memory cap 8, vein miner works on our crops, +1 fortune",
+      "effect": {
+        "type": "capstone_artisan",
+        "params": {
+          "stack_cap": 8,
+          "vein_crops": true,
+          "fortune": 1
+        }
+      }
+    }
+  ]
+}

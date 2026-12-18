@@ -50,6 +50,33 @@ public class TensuraAgriculture {
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onIncomingDamage);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onDeath);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onLivingDamage);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onBlockBreak);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onPlayerLoggedIn);
+            com.example.tensuraagriculture.network.ProdigyNetwork.register(modEventBus);
+            // Talent-tree node definitions: datapack JSON, reloadable.
+            modEventBus.addListener(net.neoforged.neoforge.event.AddReloadListenerEvent.class,
+                    event -> event.addListener(
+                            new net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener(
+                                    new com.google.gson.Gson(), "prodigy_tree") {
+                                @Override
+                                protected void apply(java.util.Map<net.minecraft.resources.ResourceLocation,
+                                        com.google.gson.JsonElement> map,
+                                        net.minecraft.server.packs.resources.ResourceManager rm,
+                                        net.minecraft.util.profiling.ProfilerFiller profiler) {
+                                    com.example.tensuraagriculture.skill.prodigy.ProdigyTree.load(map);
+                                }
+                            }));
+            // Scholar/XP hooks on the manascore + Tensura skill events.
+            io.github.manasmods.manascore.skill.api.SkillEvents.SKILL_MASTERY.register(
+                    com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillMastery);
+            io.github.manasmods.manascore.skill.api.SkillEvents.UNLOCK_SKILL.register(
+                    com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillUnlock);
+            io.github.manasmods.tensura.event.TensuraSkillEvents.SKILL_LEARNING.register(
+                    com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillLearning);
             // Keep Prodigy in Tensura's starting-unique-skill pool while enabled.
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                     (net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) ->

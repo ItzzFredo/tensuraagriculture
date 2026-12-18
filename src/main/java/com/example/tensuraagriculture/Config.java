@@ -248,6 +248,44 @@ public class Config {
                 .comment("Minimum seconds between counted Hard Lessons hits.")
                 .comment("0 counts every hit.")
                 .defineInRange("hard_lesson_hit_interval_seconds", 1, 0, 3600);
+        // --- Talent tree ---
+        prodigyXpPerLevel = BUILDER
+                .comment("Total Prodigy XP required per talent-tree level.")
+                .comment("Level 1 point per level, max level 100.")
+                .defineInRange("xp_per_level", 100.0, 1.0, 1.0E9);
+        prodigyXpTrickle = BUILDER
+                .comment("Small Prodigy XP granted per second while the skill is toggled on.")
+                .defineInRange("xp_trickle_per_second", 1.0, 0.0, 1000.0);
+        prodigyXpCapScholar = BUILDER
+                .comment("Max Scholar-branch XP per minute (anti-AFK). 0 = unlimited.")
+                .defineInRange("xp_cap_scholar_per_minute", 600.0, 0.0, 1.0E9);
+        prodigyXpCapWarrior = BUILDER
+                .comment("Max Warrior-branch XP per minute (anti-AFK). 0 = unlimited.")
+                .defineInRange("xp_cap_warrior_per_minute", 400.0, 0.0, 1.0E9);
+        prodigyXpCapArtisan = BUILDER
+                .comment("Max Artisan-branch XP per minute (anti-AFK). 0 = unlimited.")
+                .defineInRange("xp_cap_artisan_per_minute", 400.0, 0.0, 1.0E9);
+        prodigyXpCapSurvivor = BUILDER
+                .comment("Max Survivor-branch XP per minute (anti-AFK). 0 = unlimited.")
+                .defineInRange("xp_cap_survivor_per_minute", 300.0, 0.0, 1.0E9);
+        prodigyXpCapMentor = BUILDER
+                .comment("Max Mentor-branch XP per minute (anti-AFK). 0 = unlimited.")
+                .defineInRange("xp_cap_mentor_per_minute", 300.0, 0.0, 1.0E9);
+        prodigyDisabledBranches = BUILDER
+                .comment("Talent-tree branches disabled entirely.")
+                .comment("Valid: scholar, survivor, artisan, warrior, mentor")
+                .defineListAllowEmpty("disabled_branches",
+                        java.util.List.of(), o -> o instanceof String);
+        prodigyDisabledNodes = BUILDER
+                .comment("Individual talent-tree node ids disabled.")
+                .defineListAllowEmpty("disabled_nodes",
+                        java.util.List.of(), o -> o instanceof String);
+        prodigySecondWindEnabled = BUILDER
+                .comment("Allow the Second Wind node to save the player from fatal damage.")
+                .define("second_wind_enabled", true);
+        prodigySecondWindCooldown = BUILDER
+                .comment("Seconds between Second Wind triggers.")
+                .defineInRange("second_wind_cooldown_seconds", 300, 0, 86400);
         BUILDER.pop();
     }
 
@@ -285,6 +323,17 @@ public class Config {
     private static ModConfigSpec.DoubleValue prodigyHeadStartBonus;
     private static ModConfigSpec.IntValue prodigyHardLessonHits;
     private static ModConfigSpec.IntValue prodigyHardLessonIntervalSeconds;
+    private static ModConfigSpec.DoubleValue prodigyXpPerLevel;
+    private static ModConfigSpec.DoubleValue prodigyXpTrickle;
+    private static ModConfigSpec.DoubleValue prodigyXpCapScholar;
+    private static ModConfigSpec.DoubleValue prodigyXpCapWarrior;
+    private static ModConfigSpec.DoubleValue prodigyXpCapArtisan;
+    private static ModConfigSpec.DoubleValue prodigyXpCapSurvivor;
+    private static ModConfigSpec.DoubleValue prodigyXpCapMentor;
+    private static ModConfigSpec.ConfigValue<java.util.List<? extends String>> prodigyDisabledBranches;
+    private static ModConfigSpec.ConfigValue<java.util.List<? extends String>> prodigyDisabledNodes;
+    private static ModConfigSpec.BooleanValue prodigySecondWindEnabled;
+    private static ModConfigSpec.IntValue prodigySecondWindCooldown;
 
     public static int oreSensePulseTicks() { return oreSensePulseTicks.get(); }
     public static int oreSensePulseCooldownSeconds() { return oreSensePulseCooldownSeconds.get(); }
@@ -386,6 +435,28 @@ public class Config {
     public static int prodigyHardLessonHits() { return prodigyHardLessonHits.get(); }
     public static int prodigyHardLessonIntervalTicks() {
         return prodigyHardLessonIntervalSeconds.get() * 20;
+    }
+    public static double prodigyXpPerLevel() { return prodigyXpPerLevel.get(); }
+    public static double prodigyXpTrickle() { return prodigyXpTrickle.get(); }
+    public static double prodigyXpCap(String source) {
+        return switch (source) {
+            case "scholar" -> prodigyXpCapScholar.get();
+            case "warrior" -> prodigyXpCapWarrior.get();
+            case "artisan" -> prodigyXpCapArtisan.get();
+            case "survivor" -> prodigyXpCapSurvivor.get();
+            case "mentor" -> prodigyXpCapMentor.get();
+            default -> 0.0;
+        };
+    }
+    public static boolean isBranchDisabled(String branch) {
+        return prodigyDisabledBranches.get().contains(branch);
+    }
+    public static boolean isNodeDisabled(String nodeId) {
+        return prodigyDisabledNodes.get().contains(nodeId);
+    }
+    public static boolean prodigySecondWindEnabled() { return prodigySecondWindEnabled.get(); }
+    public static int prodigySecondWindCooldownTicks() {
+        return prodigySecondWindCooldown.get() * 20;
     }
 
     /**

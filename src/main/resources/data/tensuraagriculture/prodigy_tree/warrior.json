@@ -1,0 +1,198 @@
+{
+  "branch": "warrior",
+  "nodes": [
+    {
+      "id": "warrior_battle_spirit",
+      "cost": 1,
+      "requires": [],
+      "name": "Battle Spirit",
+      "desc": "+10% battlewill mastery gain",
+      "effect": {
+        "type": "mastery_gain",
+        "params": {
+          "percent": 10,
+          "scope": "battlewill"
+        }
+      }
+    },
+    {
+      "id": "warrior_aggressive",
+      "cost": 2,
+      "requires": [
+        "warrior_battle_spirit"
+      ],
+      "name": "Aggressive",
+      "desc": "+8% melee damage",
+      "effect": {
+        "type": "damage_percent",
+        "params": {
+          "percent": 8,
+          "scope": "melee"
+        }
+      }
+    },
+    {
+      "id": "warrior_bloodlust",
+      "cost": 2,
+      "requires": [
+        "warrior_aggressive"
+      ],
+      "name": "Bloodlust",
+      "desc": "Damage scaling with missing HP",
+      "effect": {
+        "type": "missing_hp_damage",
+        "params": {
+          "percent": 20,
+          "cap": 50
+        }
+      }
+    },
+    {
+      "id": "warrior_elemental",
+      "cost": 2,
+      "requires": [
+        "warrior_battle_spirit"
+      ],
+      "name": "Elemental Edge",
+      "desc": "+10% magic damage",
+      "effect": {
+        "type": "damage_percent",
+        "params": {
+          "percent": 10,
+          "scope": "magic"
+        }
+      }
+    },
+    {
+      "id": "warrior_aura_flow",
+      "cost": 2,
+      "requires": [
+        "warrior_elemental"
+      ],
+      "name": "Aura Flow",
+      "desc": "+15% aura gain, +10% max aura",
+      "effect": {
+        "type": "aura_flow",
+        "params": {
+          "gain": 15,
+          "max": 10
+        }
+      }
+    },
+    {
+      "id": "warrior_spell_weave",
+      "cost": 3,
+      "requires": [
+        "warrior_elemental"
+      ],
+      "name": "Spell Weave",
+      "desc": "Casting grants next attack +15% damage (5s)",
+      "effect": {
+        "type": "next_attack_bonus",
+        "params": {
+          "percent": 15,
+          "duration": 100
+        }
+      }
+    },
+    {
+      "id": "warrior_battle_momentum",
+      "cost": 3,
+      "requires": [
+        "warrior_aggressive"
+      ],
+      "name": "Battle Momentum",
+      "desc": "Consecutive hits: +2% damage each, cap 10",
+      "effect": {
+        "type": "hit_stacks",
+        "params": {
+          "percent": 2,
+          "cap": 10
+        }
+      }
+    },
+    {
+      "id": "warrior_berserker",
+      "cost": 3,
+      "requires": [
+        "warrior_bloodlust"
+      ],
+      "name": "Berserker",
+      "desc": "Below 30% HP: +20% damage, -20% aura cost",
+      "effect": {
+        "type": "berserker",
+        "params": {
+          "threshold": 30,
+          "damage": 20,
+          "aura_cost": -20
+        }
+      }
+    },
+    {
+      "id": "warrior_arcane_armor",
+      "cost": 2,
+      "requires": [
+        "warrior_aura_flow"
+      ],
+      "name": "Arcane Armor",
+      "desc": "+10% magic resistance",
+      "effect": {
+        "type": "magic_resistance",
+        "params": {
+          "percent": 10
+        }
+      }
+    },
+    {
+      "id": "warrior_executioner",
+      "cost": 3,
+      "requires": [
+        "warrior_battle_momentum"
+      ],
+      "name": "Executioner",
+      "desc": "+25% damage to targets below 25% HP",
+      "effect": {
+        "type": "execute",
+        "params": {
+          "threshold": 25,
+          "damage": 25
+        }
+      }
+    },
+    {
+      "id": "warrior_duelist",
+      "cost": 2,
+      "requires": [
+        "warrior_battle_momentum"
+      ],
+      "name": "Duelist",
+      "desc": "+10% attack speed, +5% crit chance",
+      "effect": {
+        "type": "attack_speed_crit",
+        "params": {
+          "speed": 10,
+          "crit": 5
+        }
+      }
+    },
+    {
+      "id": "warrior_tyrant",
+      "cost": 5,
+      "requires": [
+        "warrior_berserker",
+        "warrior_executioner",
+        "warrior_spell_weave"
+      ],
+      "name": "Tyrant",
+      "desc": "Battlewill mastery +40%, momentum cap 20, Spell Weave chains twice",
+      "effect": {
+        "type": "capstone_warrior",
+        "params": {
+          "mastery": 40,
+          "momentum_cap": 20,
+          "weave_chains": 2
+        }
+      }
+    }
+  ]
+}
