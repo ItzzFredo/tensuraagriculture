@@ -202,10 +202,6 @@ public class Config {
                 .comment("Enable the Hihi'Irokane Bottle (Life Seed altar material).")
                 .define("hihiirokane_bottle_enabled", true);
         featureDefaults.put("hihiirokane_bottle", true);
-        spawnEggsEnabled = BUILDER
-                .comment("Enable mob-crop essence -> spawn egg recipes.")
-                .define("spawn_eggs_enabled", true);
-        featureDefaults.put("spawn_eggs", true);
         BUILDER.pop();
 
         BUILDER.push("prodigy");
@@ -278,7 +274,6 @@ public class Config {
     private static ModConfigSpec.BooleanValue oreSenseEnabled;
     private static ModConfigSpec.BooleanValue paxelsEnabled;
     private static ModConfigSpec.BooleanValue hihiirokaneBottleEnabled;
-    private static ModConfigSpec.BooleanValue spawnEggsEnabled;
     private static ModConfigSpec.BooleanValue prodigyEnabled;
     private static ModConfigSpec.DoubleValue prodigyMaxMasteryMultiplier;
     private static ModConfigSpec.DoubleValue prodigyMaxResistanceBonus;
@@ -422,7 +417,6 @@ public class Config {
             case "paxels" -> paxelsEnabled;
             case "hihiirokane_bottle" -> hihiirokaneBottleEnabled;
             case "ore_sense" -> oreSenseEnabled;
-            case "spawn_eggs" -> spawnEggsEnabled;
             case "prodigy" -> prodigyEnabled;
             default -> null;
         };
@@ -458,7 +452,6 @@ public class Config {
         keys.add("paxels");
         keys.add("hihiirokane_bottle");
         keys.add("ore_sense");
-        keys.add("spawn_eggs");
         keys.add("prodigy");
         return keys;
     }

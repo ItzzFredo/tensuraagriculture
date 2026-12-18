@@ -100,11 +100,10 @@ no lazy or illogical assignments.
       sword/armor mats, spawn eggs, summoning items). Each output should
       pull from the crop that logically produces it — no shortcuts like
       "crop A's essence works for thing B because it was convenient."
-- [ ] **Mob crops should feed their own mob.** A crop grown from a
-      mob's soul should have a logical use tied to that mob — e.g. its
-      essence should be able to craft that mob's spawn egg / summoning
-      item. Known gap: Charybdis essence currently can't craft the
-      Charybdis egg — check every mob crop for the same problem.
+- [x] ~~Mob crops should feed their own mob~~ — **decided against:**
+      spawn egg recipes were prototyped then removed. Principle: crops
+      mirror what mobs actually drop; mobs don't drop their own eggs,
+      so essences never craft spawn eggs or other non-drop items.
 - [ ] **Known issue — Hinata's swords:** two different crops currently
       feed materials for Hinata's swords, which isn't logical. (Hinata
       is just one example — sweep for every case where unrelated crops

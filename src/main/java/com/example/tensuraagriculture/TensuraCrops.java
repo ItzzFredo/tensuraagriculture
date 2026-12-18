@@ -128,7 +128,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new MobCropDef("spear_toro",      CropTier.THREE, 0xFFFFFF, "soul:tensura:spear_toro",                        20, 0xCD853F, true),
             new MobCropDef("one_eyed_owl",    CropTier.THREE, 0xFFFFFF, "soul:tensura:one_eyed_owl",                      20, 0x9370DB, true),
             new MobCropDef("dragon_peacock",  CropTier.THREE, 0xFFFFFF, "soul:tensura:dragon_peacock",                    20, 0x228B22, true),
-            new MobCropDef("lizardman",       CropTier.THREE, 0xFFFFFF, "soul:tensura:lizardman",                         20, 0x556B2F, true),
+            new MobCropDef("lizardman",       CropTier.FIVE,  0xFFFFFF, "soul:tensura:lizardman",                         20, 0x556B2F, true),
 
             new MobCropDef("pegacorn",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:pegacorn",                          35, 0xFFD700, true),
             new MobCropDef("basilisk",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:basilisk",                          35, 0x228B22, true),
