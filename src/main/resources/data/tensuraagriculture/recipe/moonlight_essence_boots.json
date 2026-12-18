@@ -3,16 +3,15 @@
   "category": "misc",
   "key": {
     "#": {
-      "item": "mysticalagriculture:charybdis_essence"
+      "item": "mysticalagriculture:moonlight_essence"
     }
   },
   "pattern": [
     "###",
-    "# #",
     "###"
   ],
   "result": {
-    "id": "tensura:dragon_essence",
+    "id": "tensura:holy_armaments_boots",
     "count": 1
   }
 }

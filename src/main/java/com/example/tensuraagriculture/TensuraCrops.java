@@ -86,8 +86,6 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new CropDef("marionette_heart",       CropTier.THREE, 0xFFFFFF, "tensura:marionette_heart",         true),
             new CropDef("dragon_knuckle",         CropTier.FOUR,  0xFFFFFF, "tensura:dragon_knuckle",           true),
             new CropDef("elemental_essence",      CropTier.FIVE,  0xFFFFFF, "tensura:elemental_essence",        true),
-            new CropDef("moonlight",              CropTier.FIVE,  0xFFFFFF, "tensura:moonlight",                true),
-            new CropDef("ruhk",                   CropTier.FIVE,  0xFFFFFF, "tensura:ruhk",                     true),
             new CropDef("zane_blood",             CropTier.FIVE,  0xFFFFFF, "tensura:zane_blood",               true),
 
             // Life Seeds: seeds are crafted from filled Hihi'Irokane bottles.
@@ -137,7 +135,12 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new MobCropDef("charybdis",       CropTier.FOUR,  0xFFFFFF, "soul:tensura:charybdis",                         35, 0x20B2AA, true),
             new MobCropDef("orc",             CropTier.FOUR,  0xFFFFFF, "soul:tensura:orc+tensura:orc_disaster+tensura:orc_lord", 35, 0x228B22, true),
 
-            new MobCropDef("daemon",          CropTier.FIVE,  0xFFFFFF, "soul:tensura:lesser_daemon+tensura:greater_daemon+tensura:arch_daemon", 60, 0x800080, true)
+            new MobCropDef("daemon",          CropTier.FIVE,  0xFFFFFF, "soul:tensura:lesser_daemon+tensura:greater_daemon+tensura:arch_daemon", 60, 0x800080, true),
+
+            // Hero gear crops: seeds are soul jars of the hero themselves.
+            // Essences craft their signature weapons/armor (see recipes).
+            new MobCropDef("moonlight",       CropTier.FIVE,  0xFFFFFF, "soul:tensura:hinata_sakaguchi",      4, 0xFFFFE0, true),
+            new MobCropDef("ruhk",            CropTier.FIVE,  0xFFFFFF, "soul:tensura:gazel_dwargo",          4, 0x8B4513, true)
     );
 
     /** Every crop definition (resource + mob) for config generation. */
