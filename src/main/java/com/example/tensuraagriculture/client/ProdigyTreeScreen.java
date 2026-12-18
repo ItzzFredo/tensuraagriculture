@@ -20,10 +20,9 @@ import net.neoforged.neoforge.network.PacketDistributor;
  * auto-layout; the camera transform is (screen - offset) * zoom.
  */
 public class ProdigyTreeScreen extends Screen {
-    private static final int WORLD_W = 1400;
-    private static final int WORLD_H = 800;
-    private static final int NODE_R = 14;
+    private static final int NODE_R = 16;
 
+    private int worldW = 1600, worldH = 700;
     private double camX = 0, camY = 0, zoom = 1.0;
     private boolean dragging;
     private double dragStartX, dragStartY, camStartX, camStartY;
@@ -35,10 +34,21 @@ public class ProdigyTreeScreen extends Screen {
 
     @Override
     protected void init() {
-        camX = (WORLD_W - width) / 2.0;
-        camY = (WORLD_H - height) / 2.0 + 20;
-        zoom = Math.min((double) width / WORLD_W, (double) height / WORLD_H) * 0.95;
-        zoom = Math.max(zoom, 0.4);
+        // Fit the actual node bounds (layout is server-computed).
+        int minX = Integer.MAX_VALUE, minY = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE, maxY = Integer.MIN_VALUE;
+        for (NodeView n : ProdigyTreeClient.nodes()) {
+            minX = Math.min(minX, n.x); minY = Math.min(minY, n.y);
+            maxX = Math.max(maxX, n.x); maxY = Math.max(maxY, n.y);
+        }
+        if (maxX > minX) {
+            worldW = maxX - minX + 160;
+            worldH = maxY - minY + 160;
+        }
+        camX = minX - 80;
+        camY = minY - 80;
+        zoom = Math.min((double) width / worldW, (double) height / worldH) * 0.95;
+        zoom = Math.max(zoom, 0.3);
     }
 
     // ---------- coordinate transforms ----------
@@ -192,16 +202,18 @@ public class ProdigyTreeScreen extends Screen {
         int color = lit ? 0xFF66FF66 : 0xFF444444;
         int x1 = (int) toScreenX(from.x), y1 = (int) toScreenY(from.y);
         int x2 = (int) toScreenX(to.x), y2 = (int) toScreenY(to.y);
-        // Simple line via filled rects (GuiGraphics has no line primitive pre-1.21.2 drawLine? use fillGradient trick)
-        drawLine(g, x1, y1, x2, y2, color);
+        int thickness = Math.max(1, Math.min(3, (int) Math.round(2 * zoom)));
+        drawLine(g, x1, y1, x2, y2, color, thickness);
     }
 
-    private static void drawLine(GuiGraphics g, int x1, int y1, int x2, int y2, int color) {
+    private static void drawLine(GuiGraphics g, int x1, int y1, int x2, int y2,
+            int color, int thickness) {
         int dx = Math.abs(x2 - x1), dy = Math.abs(y2 - y1);
         int sx = x1 < x2 ? 1 : -1, sy = y1 < y2 ? 1 : -1;
         int err = dx - dy, x = x1, y = y1;
+        int half = thickness / 2;
         while (true) {
-            g.fill(x, y, x + 1, y + 1, color);
+            g.fill(x - half, y - half, x - half + thickness, y - half + thickness, color);
             if (x == x2 && y == y2) {
                 break;
             }
@@ -211,30 +223,37 @@ public class ProdigyTreeScreen extends Screen {
         }
     }
 
+    /** Filled circle via horizontal scanlines — crisp at integer coords. */
+    private static void fillCircle(GuiGraphics g, int cx, int cy, int r, int color) {
+        for (int dy = -r; dy <= r; dy++) {
+            int half = (int) Math.sqrt(Math.max(0, r * r - dy * dy));
+            g.fill(cx - half, cy + dy, cx + half + 1, cy + dy + 1, color);
+        }
+    }
+
     private void drawNode(GuiGraphics g, NodeView n) {
         boolean unlocked = ProdigyTreeClient.unlocked().contains(n.id);
         boolean reqs = requirementsMet(n);
         boolean affordable = ProdigyTreeClient.pointsAvailable() >= n.cost;
         int cx = (int) toScreenX(n.x), cy = (int) toScreenY(n.y);
-        int r = (int) (NODE_R * zoom);
-        if (r < 4) r = 4;
+        int r = Math.max(5, (int) Math.round(NODE_R * zoom));
 
         int color;
         if (unlocked) {
             color = branchColor(n.branch, 0xFF);
         } else if (reqs && affordable) {
-            color = 0xFFFFFF; // purchasable: white
+            color = 0xFFFFFFFF; // purchasable: white
         } else if (reqs) {
             color = 0xFF888888; // met reqs, can't afford
         } else {
             color = 0xFF333333; // locked
         }
-        g.fill(cx - r, cy - r, cx + r, cy + r, color);
-        g.fill(cx - r + 2, cy - r + 2, cx + r - 2, cy + r - 2,
-                unlocked ? darken(color) : 0xFF101010);
+        // Hover ring behind the node.
         if (n == hover) {
-            g.fill(cx - r - 2, cy - r - 2, cx + r + 2, cy + r + 2, 0xFFFFFFFF);
+            fillCircle(g, cx, cy, r + 3, 0xFFFFFFFF);
         }
+        fillCircle(g, cx, cy, r, color);
+        fillCircle(g, cx, cy, Math.max(2, r - Math.max(1, r / 4)), 0xFF101010);
     }
 
     private static int branchColor(String branch, int alpha) {
@@ -247,13 +266,6 @@ public class ProdigyTreeScreen extends Screen {
             default -> 0xAAAAAA;
         };
         return (alpha << 24) | rgb;
-    }
-
-    private static int darken(int argb) {
-        int r = Math.max(0, ((argb >> 16) & 0xFF) * 2 / 3);
-        int g = Math.max(0, ((argb >> 8) & 0xFF) * 2 / 3);
-        int b = Math.max(0, (argb & 0xFF) * 2 / 3);
-        return 0xFF000000 | (r << 16) | (g << 8) | b;
     }
 
     private void renderTooltip(GuiGraphics g, NodeView n, int mx, int my) {

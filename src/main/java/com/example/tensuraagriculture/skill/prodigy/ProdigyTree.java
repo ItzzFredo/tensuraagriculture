@@ -99,6 +99,22 @@ public final class ProdigyTree {
             branchIndex.put(BRANCH_ORDER[i], i);
         }
         // Rebuild nodes with positions (record is immutable).
+        // Column spacing must fit the widest row: maxRowNodes * SPREAD + gap.
+        int maxRow = 1;
+        for (String branch : BRANCH_ORDER) {
+            Map<Integer, Integer> rowCounts = new HashMap<>();
+            for (ProdigyNode n : NODES.values()) {
+                if (n.branch().equals(branch)) {
+                    int d = depth.getOrDefault(n.id(), 0);
+                    rowCounts.merge(d, 1, Integer::sum);
+                }
+            }
+            maxRow = Math.max(maxRow, rowCounts.values().stream().mapToInt(Integer::intValue).max().orElse(1));
+        }
+        final int SPREAD = 52;
+        final int COL_GAP = 70;
+        final int colSpacing = maxRow * SPREAD + COL_GAP;
+        final int x0 = 80;
         Map<String, ProdigyNode> positioned = new LinkedHashMap<>();
         int bi = 0;
         for (String branch : BRANCH_ORDER) {
@@ -114,12 +130,11 @@ public final class ProdigyTree {
             for (ProdigyNode n : members) {
                 rows.computeIfAbsent(depth.getOrDefault(n.id(), 0), k -> new ArrayList<>()).add(n);
             }
-            int maxDepth = rows.keySet().stream().mapToInt(Integer::intValue).max().orElse(0);
             for (var row : rows.entrySet()) {
                 List<ProdigyNode> rowNodes = row.getValue();
                 for (int i = 0; i < rowNodes.size(); i++) {
                     ProdigyNode n = rowNodes.get(i);
-                    int x = 60 + bi * 260 + (int) ((i - (rowNodes.size() - 1) / 2.0) * 70);
+                    int x = x0 + bi * colSpacing + (int) ((i - (rowNodes.size() - 1) / 2.0) * SPREAD);
                     int y = 60 + row.getKey() * 110;
                     positioned.put(n.id(), new ProdigyNode(n.id(), n.branch(), n.cost(),
                             n.requires(), n.name(), n.desc(), n.effectType(), n.params(),
