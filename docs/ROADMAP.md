@@ -84,7 +84,34 @@ Tracked in `TEXTURES_NEEDED.md` — only two placeholders remain:
 
 ---
 
-## 3. Polish / possible follow-ups (not scheduled)
+## 3. Crop & recipe audit
+
+Full review of every crop's theme, seed material and crafting recipe —
+no lazy or illogical assignments.
+
+- [ ] **Audit all crops** (`TensuraCrops.CROPS` + `MOB_CROPS`): each
+      crop's material should match what it actually yields and what
+      it's used for. Seed ingredient should be thematically/logically
+      related to the crop (e.g. a metal crop shouldn't be seeded with
+      an unrelated mob drop, a monster crop should use that mob's
+      soul/drop, not a generic stand-in).
+- [ ] **Audit every recipe** the crops feed: seed crafting, essence
+      recipes, and downstream outputs (potions, bottles, gear materials,
+      sword/armor mats). Each output should pull from the crop that
+      logically produces it — no shortcuts like "crop A's essence works
+      for thing B because it was convenient."
+- [ ] **Known issue — Hinata's swords:** two different crops currently
+      feed materials for Hinata's swords, which isn't logical. Pick the
+      one correct crop and route both sword recipes through it (or
+      split them properly if two distinct materials are actually
+      intended).
+- [ ] Fixes land as edits to `TensuraCrops` defs and/or recipe JSONs;
+      remember crop `material`/`tier` are also config-overridable, so
+      audit the defaults *and* note which keys users may have changed.
+
+---
+
+## 4. Polish / possible follow-ups (not scheduled)
 
 - **GE enchant table** — `EvolutionEnchants` is a hardcoded map
   (paxels + MA/Agradditions gear). Easy to extend if more evolvable
