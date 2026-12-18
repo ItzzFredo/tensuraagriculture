@@ -68,13 +68,29 @@ public final class ProdigyTreeClient {
                             Component.translatable("tensuraagriculture.prodigy_tree.purchase_failed"), true);
                     case "respec_ok" -> mc.player.displayClientMessage(
                             Component.translatable("tensuraagriculture.prodigy_tree.respec_ok"), true);
-                    case "respec_failed" -> mc.player.displayClientMessage(
-                            Component.translatable("tensuraagriculture.prodigy_tree.respec_failed"), true);
+                    case "respec_nothing" -> mc.player.displayClientMessage(
+                            Component.translatable("tensuraagriculture.prodigy_tree.respec_nothing"), true);
+                    case "respec_no_item" -> mc.player.displayClientMessage(
+                            Component.translatable("tensuraagriculture.prodigy_tree.respec_no_item",
+                                    respecItemName(), com.example.tensuraagriculture.Config.prodigyRespecCount()), true);
                     default -> { }
                 }
             }
         }
         // If the tree screen is open, it reads state live each frame.
+    }
+
+    /** Display name of the configured respec item for messages. */
+    private static String respecItemName() {
+        net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation
+                .tryParse(com.example.tensuraagriculture.Config.prodigyRespecItem());
+        if (id == null) {
+            return com.example.tensuraagriculture.Config.prodigyRespecItem();
+        }
+        net.minecraft.world.item.Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+        return item == net.minecraft.world.item.Items.AIR
+                ? com.example.tensuraagriculture.Config.prodigyRespecItem()
+                : new net.minecraft.world.item.ItemStack(item).getHoverName().getString();
     }
 
     private static void applyState(double xp, int level, int pointsAvailable,

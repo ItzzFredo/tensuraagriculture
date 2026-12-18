@@ -108,13 +108,15 @@ public final class ProdigyData {
 
     public static void setLevel(Player player, int level) {
         CompoundTag data = data(player);
-        data.putInt("level", Math.max(0, level));
+        data.putInt("level", Math.min(com.example.tensuraagriculture.skill.prodigy.ProdigyTree.maxLevel(),
+                Math.max(0, level)));
         save(player, data);
     }
 
-    /** Level derived from total XP: 1 point per level, capped at 100. */
+    /** Level derived from total XP: 1 point per level, capped at the tree's max level. */
     public static int levelForXp(double xp) {
-        return (int) Math.min(100, xp / com.example.tensuraagriculture.Config.prodigyXpPerLevel());
+        return (int) Math.min(com.example.tensuraagriculture.skill.prodigy.ProdigyTree.maxLevel(),
+                xp / com.example.tensuraagriculture.Config.prodigyXpPerLevel());
     }
 
     // --- Talent tree: unlocked nodes & spent points ---

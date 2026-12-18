@@ -184,6 +184,20 @@ public final class ProdigyTree {
         return BY_BRANCH.getOrDefault(branch, List.of());
     }
 
+    /**
+     * Max Prodigy level = combined cost of every enabled node, so all
+     * nodes can eventually be unlocked. Recomputed on each call (cheap).
+     */
+    public static int maxLevel() {
+        int total = 0;
+        for (ProdigyNode n : NODES.values()) {
+            if (n.enabled()) {
+                total += n.cost();
+            }
+        }
+        return Math.max(1, total);
+    }
+
     public static boolean isEnabled(ProdigyNode node) {
         if (Config.isBranchDisabled(node.branch())) {
             return false;
@@ -220,19 +234,22 @@ public final class ProdigyTree {
         return true;
     }
 
-    /** Respec: consume configured items, refund all spent points, clear nodes. */
-    public static boolean respec(ServerPlayer player) {
+    /**
+     * Respec: consume configured items, refund all spent points, clear nodes.
+     * @return "ok", "nothing" (no points spent) or "no_item" (missing respec item)
+     */
+    public static String respec(ServerPlayer player) {
         if (ProdigyData.spentPoints(player) <= 0) {
-            return false;
+            return "nothing";
         }
         int cost = Config.prodigyRespecCount();
         ResourceLocation itemId = ResourceLocation.tryParse(Config.prodigyRespecItem());
         if (itemId == null) {
-            return false;
+            return "no_item";
         }
         Item respecItem = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(itemId);
         if (respecItem == net.minecraft.world.item.Items.AIR) {
-            return false;
+            return "no_item";
         }
         ItemStack needed = new ItemStack(respecItem, cost);
         // Count matching items.
@@ -244,7 +261,7 @@ public final class ProdigyTree {
             }
         }
         if (have < cost) {
-            return false;
+            return "no_item";
         }
         int remaining = cost;
         for (int i = 0; i < player.getInventory().getContainerSize() && remaining > 0; i++) {
@@ -257,7 +274,7 @@ public final class ProdigyTree {
         }
         ProdigyData.respec(player);
         ProdigyEffects.onNodeChanged(player);
-        return true;
+        return "ok";
     }
 
     public static ResourceLocation rl(String path) {

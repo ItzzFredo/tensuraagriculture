@@ -160,7 +160,11 @@ public final class ProdigyNetwork {
             context.enqueueWork(() -> {
                 if (context.player() instanceof ServerPlayer player) {
                     List<String> msgs = new ArrayList<>();
-                    msgs.add(ProdigyTree.respec(player) ? "respec_ok" : "respec_failed");
+                    msgs.add(switch (ProdigyTree.respec(player)) {
+                        case "ok" -> "respec_ok";
+                        case "nothing" -> "respec_nothing";
+                        default -> "respec_no_item";
+                    });
                     sendTreeState(player, msgs);
                 }
             });

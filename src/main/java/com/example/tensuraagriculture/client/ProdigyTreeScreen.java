@@ -410,33 +410,58 @@ public class ProdigyTreeScreen extends Screen {
     private void drawLegend(GuiGraphics g) {
         String[] keys = {"unlocked", "available", "poor", "locked"};
         int[] cols = {0xFFD700, COL_AVAILABLE, COL_POOR, COL_LOCKED};
+        List<Component> labels = new ArrayList<>();
+        int maxW = 0;
+        for (String k : keys) {
+            Component c = Component.translatable("tensuraagriculture.prodigy_tree.legend." + k);
+            labels.add(c);
+            maxW = Math.max(maxW, font.width(c));
+        }
         int x = 10, y = height - 14 - keys.length * 12;
-        g.fill(x - 4, y - 4, x + 92, y + keys.length * 12 + 2, 0xAA000000);
+        int panelW = maxW + 24;
+        g.fill(x - 4, y - 4, x + panelW, y + keys.length * 12 + 2, 0xAA000000);
+        g.renderOutline(x - 4, y - 4, panelW, keys.length * 12 + 6, 0xFF3A3A46);
         for (int i = 0; i < keys.length; i++) {
             int dy = y + i * 12;
             fillCircle(g, x + 4, dy + 5, 4, cols[i]);
-            g.drawString(font, Component.translatable(
-                    "tensuraagriculture.prodigy_tree.legend." + keys[i]),
-                    x + 14, dy, 0xFFCCCCCC, false);
+            g.drawString(font, labels.get(i), x + 14, dy, 0xFFCCCCCC, false);
         }
     }
 
     private boolean inRespecButton(double mx, double my) {
-        return mx > width - 130 && mx < width - 10 && my > height - 32 && my < height - 8;
+        return mx > width - 190 && mx < width - 10 && my > height - 32 && my < height - 8;
     }
 
     private void drawRespecButton(GuiGraphics g, int mx, int my) {
         boolean hoverBtn = inRespecButton(mx, my);
-        int x1 = width - 130, y1 = height - 32, x2 = width - 10, y2 = height - 8;
+        int x1 = width - 190, y1 = height - 32, x2 = width - 10, y2 = height - 8;
         g.fill(x1, y1, x2, y2, hoverBtn ? 0xE0383850 : 0xD0202028);
         g.renderOutline(x1, y1, x2 - x1, y2 - y1, hoverBtn ? 0xFFFFFFFF : 0xFF8A8A96);
+        // Respec item icon on the left.
+        int iconSize = 14;
+        float k = iconSize / 16f;
+        g.pose().pushPose();
+        g.pose().translate(x1 + 4, y1 + (y2 - y1 - iconSize) / 2f, 0f);
+        g.pose().scale(k, k, 1f);
+        g.renderFakeItem(respecItemStack(), 0, 0);
+        g.pose().popPose();
         int cost = Config.prodigyRespecCount();
         Component label = Component.translatable(
                 "tensuraagriculture.prodigy_tree.respec_cost", cost);
-        g.drawCenteredString(font, label, (x1 + x2) / 2, (y1 + y2) / 2 - 4,
-                hoverBtn ? 0xFFFFFFFF : 0xFFDDDDDD);
+        g.drawString(font, label, x1 + 24, (y1 + y2) / 2 - 4,
+                hoverBtn ? 0xFFFFFFFF : 0xFFDDDDDD, false);
         Component sub = Component.translatable("tensuraagriculture.prodigy_tree.respec_hint");
-        g.drawCenteredString(font, sub, (x1 + x2) / 2, (y1 + y2) / 2 + 6, 0xFF999999);
+        g.drawString(font, sub, x1 + 24, (y1 + y2) / 2 + 6, 0xFF999999, false);
+    }
+
+    private static ItemStack respecItemStack() {
+        net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation
+                .tryParse(Config.prodigyRespecItem());
+        if (id == null) {
+            return new ItemStack(Items.PAPER);
+        }
+        Item item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+        return new ItemStack(item == Items.AIR ? Items.PAPER : item);
     }
 
     private void renderTooltip(GuiGraphics g, NodeView n, int mx, int my) {
