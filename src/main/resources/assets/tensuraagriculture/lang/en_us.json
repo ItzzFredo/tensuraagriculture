@@ -296,5 +296,6 @@
   "tensuraagriculture.prodigy_node.warrior_duelist.name": "Duelist",
   "tensuraagriculture.prodigy_node.warrior_duelist.desc": "+10% attack speed, +5% crit chance",
   "tensuraagriculture.prodigy_node.warrior_tyrant.name": "Tyrant",
-  "tensuraagriculture.prodigy_node.warrior_tyrant.desc": "Battlewill mastery +40%, momentum cap 20, Spell Weave chains twice"
+  "tensuraagriculture.prodigy_node.warrior_tyrant.desc": "Battlewill mastery +40%, momentum cap 20, Spell Weave chains twice",
+  "tensuraagriculture.prodigy_tree.xp_gain": "+%s Prodigy XP (%s)"
 }

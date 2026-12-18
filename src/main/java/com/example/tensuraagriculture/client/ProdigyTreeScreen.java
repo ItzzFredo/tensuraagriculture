@@ -45,10 +45,12 @@ public class ProdigyTreeScreen extends Screen {
             worldW = maxX - minX + 160;
             worldH = maxY - minY + 160;
         }
-        camX = minX - 80;
-        camY = minY - 80;
-        zoom = Math.min((double) width / worldW, (double) height / worldH) * 0.95;
-        zoom = Math.max(zoom, 0.3);
+        // Open at a readable zoom centered on the tree, not fit-to-screen —
+        // fitting the whole ~1800-unit tree makes every node a smudge.
+        double fit = Math.min((double) width / worldW, (double) height / worldH) * 0.95;
+        zoom = Math.max(0.7, Math.min(1.1, fit * 2.2));
+        camX = (minX + maxX) / 2.0 - width / (2 * zoom);
+        camY = (minY + maxY) / 2.0 - height / (2 * zoom);
     }
 
     // ---------- coordinate transforms ----------
