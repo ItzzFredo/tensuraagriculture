@@ -97,14 +97,20 @@ no lazy or illogical assignments.
       soul/drop, not a generic stand-in).
 - [ ] **Audit every recipe** the crops feed: seed crafting, essence
       recipes, and downstream outputs (potions, bottles, gear materials,
-      sword/armor mats). Each output should pull from the crop that
-      logically produces it — no shortcuts like "crop A's essence works
-      for thing B because it was convenient."
+      sword/armor mats, spawn eggs, summoning items). Each output should
+      pull from the crop that logically produces it — no shortcuts like
+      "crop A's essence works for thing B because it was convenient."
+- [ ] **Mob crops should feed their own mob.** A crop grown from a
+      mob's soul should have a logical use tied to that mob — e.g. its
+      essence should be able to craft that mob's spawn egg / summoning
+      item. Known gap: Charybdis essence currently can't craft the
+      Charybdis egg — check every mob crop for the same problem.
 - [ ] **Known issue — Hinata's swords:** two different crops currently
-      feed materials for Hinata's swords, which isn't logical. Pick the
-      one correct crop and route both sword recipes through it (or
-      split them properly if two distinct materials are actually
-      intended).
+      feed materials for Hinata's swords, which isn't logical. (Hinata
+      is just one example — sweep for every case where unrelated crops
+      feed the same gear/material line.) Pick the one correct crop and
+      route the recipes through it, or split them properly if two
+      distinct materials are actually intended.
 - [ ] Fixes land as edits to `TensuraCrops` defs and/or recipe JSONs;
       remember crop `material`/`tier` are also config-overridable, so
       audit the defaults *and* note which keys users may have changed.
