@@ -205,10 +205,12 @@ public class ProdigyTreeScreen extends Screen {
         drawHeader(g);
         // Legend.
         drawLegend(g);
-        // Respec button.
+        // Respec button + its tooltip.
         drawRespecButton(g, mouseX, mouseY);
         // Hover tooltip.
-        if (hover != null) {
+        if (inRespecButton(mouseX, mouseY)) {
+            renderRespecTooltip(g, mouseX, mouseY);
+        } else if (hover != null) {
             renderTooltip(g, hover, mouseX, mouseY);
         }
     }
@@ -454,6 +456,30 @@ public class ProdigyTreeScreen extends Screen {
                 hoverBtn ? 0xFFFFFFFF : 0xFFDDDDDD, false);
         Component sub = Component.translatable("tensuraagriculture.prodigy_tree.respec_hint");
         g.drawString(font, sub, x1 + 24, (y1 + y2) / 2 + 6, 0xFF999999, false);
+    }
+
+    private void renderRespecTooltip(GuiGraphics g, int mx, int my) {
+        ItemStack respec = respecItemStack();
+        int have = 0;
+        if (minecraft.player != null) {
+            for (int i = 0; i < minecraft.player.getInventory().getContainerSize(); i++) {
+                ItemStack s = minecraft.player.getInventory().getItem(i);
+                if (s.is(respec.getItem())) {
+                    have += s.getCount();
+                }
+            }
+        }
+        int cost = Config.prodigyRespecCount();
+        List<Component> lines = List.of(
+                Component.literal("Respec").withColor(0xFFD700),
+                Component.translatable("tensuraagriculture.prodigy_tree.respec_tooltip.desc")
+                        .withColor(0xAAAAAA),
+                Component.translatable("tensuraagriculture.prodigy_tree.respec_tooltip.cost",
+                        cost, respec.getHoverName().getString())
+                        .withColor(have >= cost ? 0xFFAAAAAA : 0xFFFF6644),
+                Component.translatable("tensuraagriculture.prodigy_tree.respec_tooltip.have", have)
+                        .withColor(have >= cost ? 0xFF77DD77 : 0xFFFF6644));
+        g.renderComponentTooltip(font, lines, mx, my);
     }
 
     private static ItemStack respecItemStack() {
