@@ -175,7 +175,12 @@ public class ProdigyTreeScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
-        // Opaque backdrop — the vanilla blurred world must not show through.
+        // IMPORTANT: super.render() must run FIRST. Screen.render() calls
+        // renderBackground(), which runs the vanilla menu blur post-process.
+        // Calling it after our drawing (as before) blurred the whole screen.
+        super.render(g, mouseX, mouseY, partialTick);
+
+        // Opaque backdrop — covers the blurred/dimmed world behind us.
         g.fill(0, 0, width, height, 0xFF0B0B10);
         hover = nodeAt(mouseX, mouseY);
 
@@ -204,8 +209,6 @@ public class ProdigyTreeScreen extends Screen {
         if (hover != null) {
             renderTooltip(g, hover, mouseX, mouseY);
         }
-
-        super.render(g, mouseX, mouseY, partialTick);
     }
 
     private NodeView find(String id) {
