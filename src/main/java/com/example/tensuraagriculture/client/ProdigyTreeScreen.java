@@ -441,21 +441,29 @@ public class ProdigyTreeScreen extends Screen {
         int x1 = width - 190, y1 = height - 32, x2 = width - 10, y2 = height - 8;
         g.fill(x1, y1, x2, y2, hoverBtn ? 0xE0383850 : 0xD0202028);
         g.renderOutline(x1, y1, x2 - x1, y2 - y1, hoverBtn ? 0xFFFFFFFF : 0xFF8A8A96);
-        // Respec item icon on the left.
-        int iconSize = 14;
-        float k = iconSize / 16f;
-        g.pose().pushPose();
-        g.pose().translate(x1 + 4, y1 + (y2 - y1 - iconSize) / 2f, 0f);
-        g.pose().scale(k, k, 1f);
-        g.renderFakeItem(respecItemStack(), 0, 0);
-        g.pose().popPose();
+        int midY = (y1 + y2) / 2;
         int cost = Config.prodigyRespecCount();
-        Component label = Component.translatable(
-                "tensuraagriculture.prodigy_tree.respec_cost", cost);
-        g.drawString(font, label, x1 + 24, (y1 + y2) / 2 - 4,
-                hoverBtn ? 0xFFFFFFFF : 0xFFDDDDDD, false);
+        int textColor = hoverBtn ? 0xFFFFFFFF : 0xFFDDDDDD;
+        // Label: "Respec (8× [item])" with the sprite inline.
+        String prefix = "Respec (" + cost + "× ";
+        int tx = x1 + 8;
+        g.drawString(font, prefix, tx, midY - 4, textColor, false);
+        tx += font.width(prefix);
+        drawItemIcon(g, respecItemStack(), tx, midY - 5, 10);
+        tx += 12;
+        g.drawString(font, ")", tx, midY - 4, textColor, false);
         Component sub = Component.translatable("tensuraagriculture.prodigy_tree.respec_hint");
-        g.drawString(font, sub, x1 + 24, (y1 + y2) / 2 + 6, 0xFF999999, false);
+        g.drawString(font, sub, x1 + 8, midY + 6, 0xFF999999, false);
+    }
+
+    /** Draws an item sprite at an exact pixel size, top-left anchored. */
+    private static void drawItemIcon(GuiGraphics g, ItemStack stack, int x, int y, int size) {
+        float k = size / 16f;
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0f);
+        g.pose().scale(k, k, 1f);
+        g.renderFakeItem(stack, 0, 0);
+        g.pose().popPose();
     }
 
     private void renderRespecTooltip(GuiGraphics g, int mx, int my) {
