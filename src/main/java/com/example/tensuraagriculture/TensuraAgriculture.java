@@ -58,8 +58,11 @@ public class TensuraAgriculture {
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onPlayerLoggedIn);
             com.example.tensuraagriculture.network.ProdigyNetwork.register(modEventBus);
             // Talent-tree node definitions: datapack JSON, reloadable.
-            modEventBus.addListener(net.neoforged.neoforge.event.AddReloadListenerEvent.class,
-                    event -> event.addListener(
+            // AddReloadListenerEvent is a game event — it goes on the
+            // NeoForge bus, not the mod bus.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(net.neoforged.neoforge.event.AddReloadListenerEvent.class,
+                            event -> event.addListener(
                             new net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener(
                                     new com.google.gson.Gson(), "prodigy_tree") {
                                 @Override
