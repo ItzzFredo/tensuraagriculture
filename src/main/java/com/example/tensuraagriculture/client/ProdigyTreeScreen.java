@@ -154,7 +154,7 @@ public class ProdigyTreeScreen extends Screen {
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         // Opaque backdrop — without it the vanilla blurred world shows
         // through the sparse tree and the whole screen looks blurry.
-        g.fill(0, 0, width, height, 0xF00B0B10);
+        g.fill(0, 0, width, height, 0xFF0B0B10);
         hover = nodeAt(mouseX, mouseY);
 
         g.pose().pushPose();
