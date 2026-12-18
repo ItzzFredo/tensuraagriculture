@@ -48,8 +48,13 @@ public class TensuraAgriculture {
                             com.example.tensuraagriculture.skill.ProdigySkill::new);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onIncomingDamage);
-            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
-                    .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onDeath);
+            // LivingDeathEvent at LOWEST priority receiving canceled events:
+            // Tensura cancels death events for some of its entities, and a
+            // normal listener would never see those kills.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                    net.neoforged.bus.api.EventPriority.LOWEST, true,
+                    net.neoforged.neoforge.event.entity.living.LivingDeathEvent.class,
+                    com.example.tensuraagriculture.prodigy.ProdigyEvents::onDeath);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onLivingDamage);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS

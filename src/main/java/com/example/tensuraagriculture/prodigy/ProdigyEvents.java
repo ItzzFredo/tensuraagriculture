@@ -17,7 +17,6 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.CropBlock;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
@@ -174,23 +173,48 @@ public final class ProdigyEvents {
                 ProdigyData.recordKiller(player, ProdigyData.damageKey(source));
             }
         }
-        // Warrior XP: player kill credit.
-        if (victim instanceof Mob mob) {
-            if (event.getSource().getEntity() instanceof ServerPlayer killer
-                    && hasProdigy(killer)) {
+        // Warrior XP: player kill credit. Any non-player living victim counts
+        // (Tensura mobs are all Mob subclasses, but bosses/parts may differ).
+        if (!(victim instanceof Player)) {
+            ServerPlayer killer = resolveKiller(event.getSource());
+            if (killer != null) {
+                // Temporary diagnostic: confirms the death event fires and
+                // identifies the killer for Warrior XP debugging.
+                TensuraAgriculture.LOGGER.info("[prodigy] player kill: victim={} by={} prodigy={}",
+                        victim.getType(), killer.getGameProfile().getName(), hasProdigy(killer));
+            }
+            if (killer != null && hasProdigy(killer)) {
                 String mobId = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
-                        .getKey(mob.getType()).toString();
+                        .getKey(victim.getType()).toString();
                 boolean first = !ProdigyData.isMobSeen(killer, mobId);
                 ProdigyData.markMobSeen(killer, mobId);
                 ProdigyXp.addXp(killer, ProdigyXp.Source.WARRIOR,
                         first ? ProdigyXp.FIRST_KILL : ProdigyXp.KILL);
             }
             // Mentor XP: a nearby ally/subordinate got the kill.
-            if (event.getSource().getEntity() instanceof LivingEntity actor
-                    && actor != victim) {
+            LivingEntity actor = event.getSource().getEntity() instanceof LivingEntity le
+                    ? le : event.getSource().getDirectEntity() instanceof LivingEntity le2 ? le2 : null;
+            if (actor != null && actor != victim) {
                 creditMentorNearby(actor, ProdigyXp.ALLY_EVENT);
             }
         }
+    }
+
+    /** Resolves the responsible player for a killing damage source. */
+    private static ServerPlayer resolveKiller(DamageSource source) {
+        if (source == null) {
+            return null;
+        }
+        net.minecraft.world.entity.Entity e = source.getEntity();
+        if (e == null) {
+            e = source.getDirectEntity();
+        }
+        // Projectile/skill sources: walk to the owner.
+        if (e instanceof net.minecraft.world.entity.projectile.Projectile proj
+                && proj.getOwner() != null) {
+            e = proj.getOwner();
+        }
+        return e instanceof ServerPlayer sp ? sp : null;
     }
 
     /** LivingDamageEvent.Post: reflect damage (Unbreakable) etc. */
