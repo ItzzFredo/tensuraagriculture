@@ -23,6 +23,31 @@ import net.minecraft.resources.ResourceLocation;
 public class TensuraCrops implements IMysticalAgriculturePlugin {
     private static final String MOD_ID = "tensuraagriculture";
 
+    /**
+     * Magicium: our tier above Supremium (value 6). Crops moved here only grow
+     * on magicium_farmland; isEffectiveFarmland also accepts Supremium
+     * farmland so crops planted before the re-tier keep growing until broken.
+     */
+    public static final CropTier MAGICIUM = new CropTier(
+            ResourceLocation.fromNamespaceAndPath(MOD_ID, "magicium"), 6, 0xFFD700,
+            net.minecraft.ChatFormatting.GOLD) {
+        @Override
+        public boolean isEffectiveFarmland(net.minecraft.world.level.block.Block block) {
+            if (super.isEffectiveFarmland(block)) {
+                return true;
+            }
+            return block == net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
+                    ResourceLocation.parse("mysticalagriculture:supremium_farmland"));
+        }
+    };
+
+    static {
+        MAGICIUM.setFarmland(() -> ModBlocks.MAGICIUM_FARMLAND.get());
+        MAGICIUM.setEssence(() -> ModItems.MAGICIUM_ESSENCE.get());
+        MAGICIUM.setDisplayName(net.minecraft.network.chat.Component
+                .translatable("cropTier.tensuraagriculture.magicium"));
+    }
+
     /** Crops created during registration, keyed by crop name, so config can adjust them later. */
     private static final Map<String, Crop> REGISTERED = new LinkedHashMap<>();
 
@@ -52,25 +77,25 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new CropDef("magic_ore",      CropTier.TWO,   0xFFFFFF, "tensura:magic_ore_shard",       true),
             new CropDef("low_magisteel",  CropTier.THREE, 0xFFFFFF, "tensura:low_magisteel_ingot",   true),
             new CropDef("high_magisteel", CropTier.FOUR,  0xFFFFFF, "tensura:high_magisteel_ingot",  true),
-            new CropDef("pure_magisteel", CropTier.FIVE,  0xFFFFFF, "tensura:pure_magisteel_ingot",  true),
-            new CropDef("mithril",        CropTier.FIVE,  0xFFFFFF, "tensura:mithril_ingot",         true),
-            new CropDef("orichalcum",     CropTier.FIVE,  0xFFFFFF, "tensura:orichalcum_ingot",      true),
+            new CropDef("pure_magisteel", MAGICIUM, 0xFFFFFF, "tensura:pure_magisteel_ingot",  true),
+            new CropDef("mithril",        CropTier.FOUR,  0xFFFFFF, "tensura:mithril_ingot",         true),
+            new CropDef("orichalcum",     MAGICIUM, 0xFFFFFF, "tensura:orichalcum_ingot",      true),
 
-            new CropDef("adamantite",     CropTier.FIVE,  0xFFFFFF, "tensura:adamantite_ingot",      true),
-            new CropDef("hihiirokane",    CropTier.FIVE,  0xFFFFFF, "tensura:hihiirokane_ingot",     true),
+            new CropDef("adamantite",     MAGICIUM, 0xFFFFFF, "tensura:adamantite_ingot",      true),
+            new CropDef("hihiirokane",    MAGICIUM, 0xFFFFFF, "tensura:hihiirokane_ingot",     true),
 
             // --- Monster-drop / material crops ---
             // Seed materials are substitutes where the real drop is rare; all
             // can be overridden in the config.
-            new CropDef("slime_core",             CropTier.TWO,   0xFFFFFF, "tensura:slime_core",                     true),
-            new CropDef("low_magic_crystal",      CropTier.THREE, 0xFFFFFF, "tensura:low_quality_magic_crystal",              true),
-            new CropDef("medium_magic_crystal",   CropTier.FOUR,  0xFFFFFF, "tensura:medium_quality_magic_crystal",    true),
-            new CropDef("high_magic_crystal",     CropTier.FIVE,  0xFFFFFF, "tensura:high_quality_magic_crystal", true),
-            new CropDef("earth_elemental",        CropTier.FIVE,  0xFFFFFF, "tensura:earth_elemental_shard",                   true),
-            new CropDef("fire_elemental",         CropTier.FIVE,  0xFFFFFF, "tensura:fire_elemental_shard",                  true),
-            new CropDef("water_elemental",        CropTier.FIVE,  0xFFFFFF, "tensura:water_elemental_shard",            true),
-            new CropDef("wind_elemental",         CropTier.FIVE,  0xFFFFFF, "tensura:wind_elemental_shard",                     true),
-            new CropDef("space_elemental",        CropTier.FIVE,  0xFFFFFF, "tensura:space_elemental_shard",                true),
+            new CropDef("slime_core",             CropTier.THREE, 0xFFFFFF, "tensura:slime_core",                     true),
+            new CropDef("low_magic_crystal",      CropTier.TWO,   0xFFFFFF, "tensura:low_quality_magic_crystal",              true),
+            new CropDef("medium_magic_crystal",   CropTier.THREE, 0xFFFFFF, "tensura:medium_quality_magic_crystal",    true),
+            new CropDef("high_magic_crystal",     CropTier.FOUR,  0xFFFFFF, "tensura:high_quality_magic_crystal", true),
+            new CropDef("earth_elemental",        CropTier.THREE, 0xFFFFFF, "tensura:earth_elemental_shard",                   true),
+            new CropDef("fire_elemental",         CropTier.THREE, 0xFFFFFF, "tensura:fire_elemental_shard",                  true),
+            new CropDef("water_elemental",        CropTier.THREE, 0xFFFFFF, "tensura:water_elemental_shard",            true),
+            new CropDef("wind_elemental",         CropTier.THREE, 0xFFFFFF, "tensura:wind_elemental_shard",                     true),
+            new CropDef("space_elemental",        CropTier.FOUR,  0xFFFFFF, "tensura:space_elemental_shard",                true),
 
             // --- Shared monster-drop materials (not tied to one mob) ---
             // Material may be a single item ("tensura:spider_fang") or an
@@ -80,22 +105,22 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new CropDef("monster_leather_c",      CropTier.TWO,   0xFFFFFF, "tensura:monster_leather_c",        true),
             new CropDef("monster_leather_b",      CropTier.THREE, 0xFFFFFF, "tensura:monster_leather_b",        true),
             new CropDef("monster_leather_a",      CropTier.FOUR,  0xFFFFFF, "tensura:monster_leather_a",        true),
-            new CropDef("monster_leather_special_a", CropTier.FIVE, 0xFFFFFF, "tensura:monster_leather_special_a", true),
+            new CropDef("monster_leather_special_a", MAGICIUM, 0xFFFFFF, "tensura:monster_leather_special_a", true),
             new CropDef("beast_horn",             CropTier.TWO,   0xFFFFFF, "tensura:beast_horn",               true),
             new CropDef("copper_shell",           CropTier.TWO,   0xFFFFFF, "tensura:copper_shell",             true),
-            new CropDef("marionette_heart",       CropTier.THREE, 0xFFFFFF, "tensura:marionette_heart",         true),
+            new CropDef("marionette_heart",       CropTier.FOUR,  0xFFFFFF, "tensura:marionette_heart",         true),
             new CropDef("dragon_knuckle",         CropTier.FOUR,  0xFFFFFF, "tensura:dragon_knuckle",           true),
-            new CropDef("elemental_essence",      CropTier.FIVE,  0xFFFFFF, "tensura:elemental_essence",        true),
+            new CropDef("elemental_essence",      CropTier.FOUR,  0xFFFFFF, "tensura:elemental_essence",        true),
             new CropDef("zane_blood",             CropTier.FIVE,  0xFFFFFF, "tensura:zane_blood",               true),
 
             // Life Seeds: seeds are crafted from filled Hihi'Irokane bottles.
             // Disabled by default (see DEFAULT_DISABLED); its essence crafts
             // the EP/Magicule/Aura bottles.
-            new CropDef("life",                   CropTier.FIVE, 0xFFFFFF, "tensuraagriculture:hihiirokane_bottle_filled", true),
+            new CropDef("life",                   MAGICIUM, 0xFFFFFF, "tensuraagriculture:hihiirokane_bottle_filled", true),
 
             // Skill Seeds: seeds are crafted from magic tomes; its essence
             // brews the skill potion line. Disabled by default like Life.
-            new CropDef("skill",                  CropTier.FIVE, 0xFFFFFF, "tensura:magic_tome",        true)
+            new CropDef("skill",                  MAGICIUM, 0xFFFFFF, "tensura:magic_tome",        true)
     );
 
     /** Crops whose config "enabled" flag defaults to false for new installs. */
@@ -128,14 +153,14 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new MobCropDef("spear_toro",      CropTier.THREE, 0xFFFFFF, "soul:tensura:spear_toro",                        20, 0xCD853F, true),
             new MobCropDef("one_eyed_owl",    CropTier.THREE, 0xFFFFFF, "soul:tensura:one_eyed_owl",                      20, 0x9370DB, true),
             new MobCropDef("dragon_peacock",  CropTier.THREE, 0xFFFFFF, "soul:tensura:dragon_peacock",                    20, 0x228B22, true),
-            new MobCropDef("lizardman",       CropTier.FIVE,  0xFFFFFF, "soul:tensura:lizardman",                         20, 0x556B2F, true),
+            new MobCropDef("lizardman",       CropTier.FOUR,  0xFFFFFF, "soul:tensura:lizardman",                         20, 0x556B2F, true),
 
             new MobCropDef("pegacorn",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:pegacorn",                          35, 0xFFD700, true),
             new MobCropDef("basilisk",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:basilisk",                          35, 0x228B22, true),
-            new MobCropDef("charybdis",       CropTier.FOUR,  0xFFFFFF, "soul:tensura:charybdis",                         1, 0x20B2AA, true),
+            new MobCropDef("charybdis",       MAGICIUM, 0xFFFFFF, "soul:tensura:charybdis",                         1, 0x20B2AA, true),
             new MobCropDef("orc",             CropTier.FOUR,  0xFFFFFF, "soul:tensura:orc+tensura:orc_disaster+tensura:orc_lord", 35, 0x228B22, true),
 
-            new MobCropDef("daemon",          CropTier.FIVE,  0xFFFFFF, "soul:tensura:lesser_daemon+tensura:greater_daemon+tensura:arch_daemon", 60, 0x800080, true),
+            new MobCropDef("daemon",          MAGICIUM, 0xFFFFFF, "soul:tensura:lesser_daemon+tensura:greater_daemon+tensura:arch_daemon", 60, 0x800080, true),
 
             // Hero gear crops: seeds are soul jars of the hero themselves.
             // Essences craft their signature weapons/armor (see recipes).
@@ -215,6 +240,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
 
     @Override
     public void onRegisterCrops(ICropRegistry registry) {
+        registry.registerTier(MAGICIUM);
         for (CropDef def : CROPS) {
             registerCrop(registry, def.name(), def.tier(), CropType.RESOURCE,
                     textures(id(def.name()), def.customTextures()), def.color(),
@@ -297,6 +323,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             case "3", "three", "tertium" -> CropTier.THREE;
             case "4", "four", "imperium" -> CropTier.FOUR;
             case "5", "five", "supremium" -> CropTier.FIVE;
+            case "6", "six", "magicium" -> MAGICIUM;
             default -> null;
         };
     }

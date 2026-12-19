@@ -47,6 +47,8 @@ public class ModItems {
 
     public static DeferredItem<HihiirokaneBottleItem> HIHIIROKANE_BOTTLE;
     public static DeferredItem<HihiirokaneBottleItem> HIHIIROKANE_BOTTLE_FILLED;
+    /** Shared tier essence for Magicium seeds, like MA's supremium_essence. */
+    public static DeferredItem<Item> MAGICIUM_ESSENCE;
     public static DeferredItem<LifeBottleItem> EP_BOTTLE;
     public static DeferredItem<LifeBottleItem> MAGICULE_BOTTLE;
     public static DeferredItem<LifeBottleItem> AURA_BOTTLE;
@@ -66,6 +68,9 @@ public class ModItems {
                 () -> new LifeBottleItem(new Item.Properties(), LifeBottleItem.Type.MAGICULE));
         AURA_BOTTLE = ITEMS.register("aura_bottle",
                 () -> new LifeBottleItem(new Item.Properties(), LifeBottleItem.Type.AURA));
+        MAGICIUM_ESSENCE = ITEMS.register("magicium_essence", () -> new Item(new Item.Properties()));
+        ITEMS.register("magicium_farmland", () -> new net.minecraft.world.item.BlockItem(
+                ModBlocks.MAGICIUM_FARMLAND.get(), new Item.Properties()));
 
         for (SkillPotionItem.Kind kind : SkillPotionItem.Kind.values()) {
             SKILL_POTIONS.put(kind, ITEMS.register(kind.configName() + "_potion",
@@ -88,10 +93,13 @@ public class ModItems {
                 && ModList.get().isLoaded("mysticalagradditions")) {
             PAXEL_ITEMS.values().forEach(event::accept);
         }
-        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS
-                && Config.hihiirokaneBottleAvailable()) {
-            event.accept(HIHIIROKANE_BOTTLE);
-            event.accept(HIHIIROKANE_BOTTLE_FILLED);
+        if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(MAGICIUM_ESSENCE);
+            event.accept(ModBlocks.MAGICIUM_FARMLAND.get().asItem());
+            if (Config.hihiirokaneBottleAvailable()) {
+                event.accept(HIHIIROKANE_BOTTLE);
+                event.accept(HIHIIROKANE_BOTTLE_FILLED);
+            }
         }
         if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
             for (LifeBottleItem.Type type : LifeBottleItem.Type.values()) {

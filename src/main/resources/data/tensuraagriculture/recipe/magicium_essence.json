@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": {
+   "item": "mysticalagriculture:supremium_essence"
+  },
+  "X": {
+   "item": "tensura:high_quality_magic_crystal"
+  }
+ },
+ "pattern": [
+  " # ",
+  "#X#",
+  " # "
+ ],
+ "result": {
+  "id": "tensuraagriculture:magicium_essence",
+  "count": 1
+ }
+}

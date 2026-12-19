@@ -33,12 +33,24 @@ and rebuild; no code changes needed.
 - **Note:** the GUI also draws node icons using vanilla item sprites —
   no per-node art is needed.
 
+### 3. Magicium Essence icon (Phase D)
+
+- **Path:** `src/main/resources/assets/tensuraagriculture/textures/item/magicium_essence.png`
+- **Size:** 16×16 PNG (RGBA)
+- **Currently:** reuses MA's `awakened_supremium_essence` texture as a
+  stand-in (see `models/item/magicium_essence.json`).
+- **Style suggestion:** a tier essence above Supremium — gold/white gem
+  or ingot, matching MA's essence icons (`textures/item/*_essence.png`).
+- **If you add the PNG,** update the model's `layer0` to
+  `tensuraagriculture:item/magicium_essence`.
+
 ## Not needed
 
 - Node icons — reuse vanilla/Tensura item textures via JSON config.
 - Branch colors — configured in code, not textures.
-- Crop/item/potion textures — all complete (verified: every item model
-  resolves, all ~50 crops have flower/essence/seeds PNGs).
+- Crop/item/potion textures — all complete except magicium_essence above
+  (verified: every item model resolves, all ~50 crops have
+  flower/essence/seeds PNGs).
 
 ## If you make art elsewhere
 

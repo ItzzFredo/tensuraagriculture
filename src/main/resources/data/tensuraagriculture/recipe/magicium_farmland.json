@@ -1,0 +1,19 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "category": "misc",
+ "ingredients": [
+  {
+   "item": "minecraft:farmland"
+  },
+  {
+   "item": "tensuraagriculture:magicium_essence"
+  },
+  {
+   "item": "tensura:high_quality_magic_crystal"
+  }
+ ],
+ "result": {
+  "id": "tensuraagriculture:magicium_farmland",
+  "count": 1
+ }
+}
