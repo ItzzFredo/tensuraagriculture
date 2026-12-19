@@ -8,8 +8,8 @@
  },
  "pattern": [
   "###",
-  "#.#",
-  "#.#"
+  "# #",
+  "# #"
  ],
  "result": {
   "id": "tensura:holy_armaments_leggings",

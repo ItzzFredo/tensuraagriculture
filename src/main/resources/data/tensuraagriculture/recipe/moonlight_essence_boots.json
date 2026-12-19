@@ -7,8 +7,8 @@
   }
  },
  "pattern": [
-  "#.#",
-  "#.#"
+  "# #",
+  "# #"
  ],
  "result": {
   "id": "tensura:holy_armaments_boots",
