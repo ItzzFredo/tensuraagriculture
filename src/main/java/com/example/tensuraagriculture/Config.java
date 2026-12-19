@@ -98,6 +98,10 @@ public class Config {
         growthCoreFuelHigh = BUILDER
                 .comment("Magicule added per high-quality magic crystal.")
                 .defineInRange("fuel_high_magicule", 800.0, 0.0, 1.0E9);
+        growthCoreCropsOnly = BUILDER
+                .comment("When true, the core only boosts Mystical Agriculture crops;")
+                .comment("when false, any bonemealable block (grass, saplings, etc.) counts.")
+                .define("crops_only", true);
         BUILDER.pop();
 
         BUILDER.push("ore_sense");
@@ -405,6 +409,7 @@ public class Config {
     private static ModConfigSpec.DoubleValue growthCoreFuelLow;
     private static ModConfigSpec.DoubleValue growthCoreFuelMedium;
     private static ModConfigSpec.DoubleValue growthCoreFuelHigh;
+    private static ModConfigSpec.BooleanValue growthCoreCropsOnly;
     private static ModConfigSpec.ConfigValue<String> skillPotionDuplicateMode;
     private static ModConfigSpec.DoubleValue skillPotionMasteryPercent;
     private static ModConfigSpec.ConfigValue<java.util.List<? extends String>> skillPotionWeights;
@@ -463,6 +468,7 @@ public class Config {
     public static double growthCoreMagiculePerTick() { return growthCoreMagiculePerTick.get(); }
     public static double growthCoreBufferSize() { return growthCoreBufferSize.get(); }
     public static int growthCoreMaxStack() { return growthCoreMaxStack.get(); }
+    public static boolean growthCoreCropsOnly() { return growthCoreCropsOnly.get(); }
     /** Magicule a crystal item adds to the core buffer, or null if not fuel. */
     public static Double growthCoreFuelFor(net.minecraft.world.item.Item item) {
         net.minecraft.resources.ResourceLocation id =

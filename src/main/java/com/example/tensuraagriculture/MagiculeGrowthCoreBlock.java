@@ -69,12 +69,15 @@ public class MagiculeGrowthCoreBlock extends Block implements EntityBlock {
         level.scheduleTick(pos, this, Config.growthCoreTickTicks());
     }
 
-    /** First bonemealable block in the column above, or null. */
+    /** First growable block in the column above, or null. */
     private static BlockPos findBonemealable(ServerLevel level, BlockPos pos) {
         int range = Config.growthCoreVerticalRange();
+        boolean cropsOnly = Config.growthCoreCropsOnly();
         for (int dy = 2; dy <= range + 2; dy++) {
             BlockPos p = pos.above(dy);
-            if (level.getBlockState(p).getBlock() instanceof BonemealableBlock) {
+            Block block = level.getBlockState(p).getBlock();
+            if (block instanceof BonemealableBlock
+                    && (!cropsOnly || block instanceof com.blakebr0.mysticalagriculture.block.MysticalCropBlock)) {
                 return p;
             }
         }
