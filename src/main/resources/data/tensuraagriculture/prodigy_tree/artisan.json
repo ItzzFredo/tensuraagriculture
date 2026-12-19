@@ -52,7 +52,7 @@
         "artisan_strong_arm"
       ],
       "name": "Vein Miner",
-      "desc": "Chance to vein-mine matching blocks",
+      "desc": "Chance to vein-mine matching ore blocks",
       "effect": {
         "type": "vein_miner",
         "params": {
@@ -181,12 +181,11 @@
         "artisan_fortune"
       ],
       "name": "Master Hand",
-      "desc": "Muscle Memory cap 8, vein miner works on our crops, +1 fortune",
+      "desc": "Muscle Memory cap 8, +1 fortune",
       "effect": {
         "type": "capstone_artisan",
         "params": {
           "stack_cap": 8,
-          "vein_crops": true,
           "fortune": 1
         }
       }

@@ -354,11 +354,15 @@ public final class ProdigyEvents {
     }
 
     /**
-     * Vein Miner: on a successful chance roll, flood-fills the same block
-     * type (up to the cap) and breaks the vein. Level.destroyBlock does
-     * not fire BreakEvent, so there is no recursion.
+     * Vein Miner: ores only. On a successful chance roll, flood-fills
+     * the same ore block (up to the cap) and breaks the vein.
+     * Level.destroyBlock does not fire BreakEvent, so there is no
+     * recursion.
      */
     private static void tryVeinMine(ServerPlayer player, BlockEvent.BreakEvent event) {
+        if (!OreSenseData.isOreBlock(event.getState())) {
+            return;
+        }
         double chance = ProdigyEffects.sumParam(player, "vein_miner", "chance");
         int cap = (int) ProdigyEffects.sumParam(player, "vein_miner", "cap");
         if (chance <= 0 || cap <= 0) {
@@ -373,7 +377,6 @@ public final class ProdigyEvents {
         }
         BlockPos origin = event.getPos();
         Block originBlock = event.getState().getBlock();
-        boolean veinCrops = ProdigyEffects.sumParam(player, "capstone_artisan", "vein_crops") > 0;
 
         Set<BlockPos> visited = new HashSet<>();
         ArrayDeque<BlockPos> queue = new ArrayDeque<>();
@@ -393,7 +396,6 @@ public final class ProdigyEvents {
                 BlockState s = level.getBlockState(next);
                 if (s.isAir() || s.getBlock() != originBlock
                         || s.getDestroySpeed(level, next) < 0 || s.hasBlockEntity()
-                        || (!veinCrops && s.getBlock() instanceof CropBlock)
                         || level.isOutsideBuildHeight(next)) {
                     continue;
                 }
