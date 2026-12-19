@@ -7,8 +7,8 @@
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "###",
+  "## "
  ],
  "result": {
   "id": "tensura:monster_leather_b",

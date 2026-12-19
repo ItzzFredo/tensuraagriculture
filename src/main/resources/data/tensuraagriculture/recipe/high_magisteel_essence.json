@@ -7,8 +7,8 @@
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "###",
+  "## "
  ],
  "result": {
   "id": "tensura:high_magisteel_ingot",
