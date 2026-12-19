@@ -60,6 +60,10 @@ public class TensuraAgriculture {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onBlockBreak);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onBreakSpeed);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onAnvilUpdate);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onPlayerLoggedIn);
             com.example.tensuraagriculture.network.ProdigyNetwork.register(modEventBus);
             // Talent-tree node definitions: datapack JSON, reloadable.

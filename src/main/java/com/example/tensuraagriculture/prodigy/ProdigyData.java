@@ -195,6 +195,48 @@ public final class ProdigyData {
         save(player, d);
     }
 
+    // --- Muscle Memory: repeated-action stacks ---
+
+    /**
+     * Records an artisan action ("mine"/"harvest"). Repeating the same
+     * action within {@code windowTicks} increments the stack (capped);
+     * a different action or an expired window resets it to 1.
+     * Returns the stack count after the update.
+     */
+    public static int recordArtisanAction(Player player, String action,
+            int windowTicks, int cap) {
+        CompoundTag d = data(player);
+        long now = player.level().getGameTime();
+        int stacks;
+        if (now - d.getLong("mm_time") <= windowTicks
+                && d.getString("mm_action").equals(action)) {
+            stacks = Math.min(Math.max(1, cap), d.getInt("mm_stacks") + 1);
+        } else {
+            stacks = 1;
+        }
+        d.putString("mm_action", action);
+        d.putLong("mm_time", now);
+        d.putInt("mm_stacks", stacks);
+        save(player, d);
+        return stacks;
+    }
+
+    public static int artisanStacks(Player player) {
+        return data(player).getInt("mm_stacks");
+    }
+
+    // --- Prospector reveal cooldown ---
+
+    public static long prospectorReadyAt(Player player) {
+        return data(player).getLong("prospector_ready");
+    }
+
+    public static void markProspectorUsed(Player player, long gameTime, int cooldownTicks) {
+        CompoundTag d = data(player);
+        d.putLong("prospector_ready", gameTime + cooldownTicks);
+        save(player, d);
+    }
+
     // --- Warrior XP: mob types already killed ---
 
     public static boolean isMobSeen(Player player, String mobId) {

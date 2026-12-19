@@ -176,6 +176,8 @@ public class ProdigySkill extends Skill {
                 com.example.tensuraagriculture.prodigy.ProdigyXp.addXp(sp,
                         com.example.tensuraagriculture.prodigy.ProdigyXp.Source.TRICKLE, trickle);
             }
+            // Artisan auras (crop growth, furnace fuel) tick ~once per second.
+            ProdigyEffects.tickArtisanAuras(sp);
         }
         ProdigyEffects.refreshAttributes(player);
     }

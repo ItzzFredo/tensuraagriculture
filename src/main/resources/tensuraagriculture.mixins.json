@@ -3,7 +3,9 @@
   "package": "com.example.tensuraagriculture.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "ge.GearEvolutionEnchantMixin"
+    "ge.GearEvolutionEnchantMixin",
+    "prodigy.ItemStackDurabilityMixin",
+    "prodigy.AbstractFurnaceBlockEntityAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

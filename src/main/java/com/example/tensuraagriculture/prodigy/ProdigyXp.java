@@ -49,6 +49,10 @@ public final class ProdigyXp {
         if (amount <= 0 || !hasProdigy(player)) {
             return 0;
         }
+        // Harvester node: +% XP from farming/mining.
+        if (source == Source.ARTISAN) {
+            amount *= 1.0 + ProdigyEffects.artisanXpBonusPercent(player) / 100.0;
+        }
         double cap = Config.prodigyXpCap(source.configKey());
         if (cap > 0) {
             long now = System.currentTimeMillis();

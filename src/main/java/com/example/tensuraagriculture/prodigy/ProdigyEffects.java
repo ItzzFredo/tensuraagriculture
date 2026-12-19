@@ -392,6 +392,161 @@ public final class ProdigyEffects {
         }
     }
 
+    // ---------- Artisan ----------
+
+    /**
+     * Muscle Memory: records an artisan action ("mine"/"harvest") and
+     * returns the stack count after the update. Returns 0 when the
+     * player has no action_stacks node.
+     */
+    public static int recordArtisanAction(Player player, String action) {
+        if (sumParam(player, "action_stacks", "percent") <= 0) {
+            return 0;
+        }
+        int cap = (int) sumParam(player, "action_stacks", "cap");
+        int capOverride = (int) sumParam(player, "capstone_artisan", "stack_cap");
+        if (capOverride > 0) {
+            cap = capOverride;
+        }
+        int window = (int) sumParam(player, "action_stacks", "window");
+        return ProdigyData.recordArtisanAction(player, action,
+                window > 0 ? window : 200, cap > 0 ? cap : 4);
+    }
+
+    /**
+     * Multiplier from Muscle Memory stacks applied to artisan effect
+     * magnitudes: 1 + stacks * percent / 100 (e.g. 4 stacks of +5% = 1.20).
+     */
+    public static double artisanStackMult(Player player) {
+        double pct = sumParam(player, "action_stacks", "percent");
+        if (pct <= 0) {
+            return 1.0;
+        }
+        int cap = (int) sumParam(player, "action_stacks", "cap");
+        int capOverride = (int) sumParam(player, "capstone_artisan", "stack_cap");
+        if (capOverride > 0) {
+            cap = capOverride;
+        }
+        int stacks = ProdigyData.artisanStacks(player);
+        if (cap > 0) {
+            stacks = Math.min(stacks, cap);
+        }
+        return 1.0 + stacks * pct / 100.0;
+    }
+
+    /** Harvester node: +% Prodigy XP from the artisan (farming/mining) source. */
+    public static double artisanXpBonusPercent(Player player) {
+        double pct = 0;
+        for (ProdigyNode n : nodesOfType(player, "xp_bonus")) {
+            String src = n.params().has("source")
+                    ? n.params().get("source").getAsString() : "artisan";
+            if (src.equals("artisan") && n.params().has("percent")) {
+                pct += n.params().get("percent").getAsDouble();
+            }
+        }
+        return pct;
+    }
+
+    /** Effective fortune levels: Fortune's Touch + Master Hand bonus. */
+    public static int fortuneLevels(Player player) {
+        return (int) sumParam(player, "fortune", "amount")
+                + (int) sumParam(player, "capstone_artisan", "fortune");
+    }
+
+    /** All ore block ids (normalized), for the Prospector reveal pulse. */
+    public static List<String> allOreIds() {
+        if (oreIds == null) {
+            java.util.Set<String> ids = new java.util.LinkedHashSet<>();
+            for (var holder : net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                    .holders().toList()) {
+                if (com.example.tensuraagriculture.ore.OreSenseData
+                        .isOreBlock(holder.value().defaultBlockState())) {
+                    ids.add(com.example.tensuraagriculture.ore.OreSenseData.normalizeOreId(
+                            holder.key().location().toString()));
+                }
+            }
+            oreIds = List.copyOf(ids);
+        }
+        return oreIds;
+    }
+
+    private static List<String> oreIds;
+
+    /**
+     * ~1/second artisan aura ticks: Green Thumb crop growth and
+     * Artificer's furnace fuel efficiency. Called from ProdigySkill.onTick.
+     */
+    public static void tickArtisanAuras(net.minecraft.server.level.ServerPlayer player) {
+        var level = player.serverLevel();
+
+        double growthPct = sumParam(player, "crop_growth_speed", "percent");
+        if (growthPct > 0) {
+            int radius = (int) sumParam(player, "crop_growth_speed", "radius");
+            tickCropGrowth(level, player.blockPosition(), radius, growthPct);
+        }
+
+        double fuelPct = sumParam(player, "fuel_efficiency", "percent");
+        if (fuelPct > 0) {
+            int radius = (int) sumParam(player, "fuel_efficiency", "radius");
+            tickFurnaceFuel(level, player.blockPosition(), radius, fuelPct);
+        }
+    }
+
+    /**
+     * Green Thumb: each crop in radius gets extra growth ticks at
+     * +pct% of the vanilla random-tick rate (randomTickSpeed blocks per
+     * section per tick -> ~rts*20/4096 ticks per crop per second).
+     */
+    private static void tickCropGrowth(net.minecraft.server.level.ServerLevel level,
+            net.minecraft.core.BlockPos center, int radius, double pct) {
+        if (radius <= 0) {
+            return;
+        }
+        int rts = Math.max(0, level.getGameRules()
+                .getInt(net.minecraft.world.level.GameRules.RULE_RANDOMTICKING));
+        double chance = pct / 100.0 * (rts * 20.0 / 4096.0);
+        if (chance <= 0) {
+            return;
+        }
+        var random = level.getRandom();
+        for (var pos : net.minecraft.core.BlockPos.betweenClosed(
+                center.offset(-radius, -radius, -radius),
+                center.offset(radius, radius, radius))) {
+            var state = level.getBlockState(pos);
+            if (state.getBlock() instanceof net.minecraft.world.level.block.CropBlock) {
+                if (random.nextDouble() < chance) {
+                    state.randomTick(level, pos.immutable(), random);
+                }
+            }
+        }
+    }
+
+    /**
+     * Artificer: furnaces in radius get extra burn ticks once per second.
+     * Adding {@code 20*pct/(100+pct)} ticks/sec slows consumption by pct%.
+     */
+    private static void tickFurnaceFuel(net.minecraft.server.level.ServerLevel level,
+            net.minecraft.core.BlockPos center, int radius, double pct) {
+        int add = (int) Math.round(20.0 * pct / (100.0 + pct));
+        if (add <= 0 || radius <= 0) {
+            return;
+        }
+        for (var pos : net.minecraft.core.BlockPos.betweenClosed(
+                center.offset(-radius, -radius, -radius),
+                center.offset(radius, radius, radius))) {
+            if (level.getBlockEntity(pos)
+                    instanceof net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity f) {
+                var acc = (com.example.tensuraagriculture.mixin.prodigy
+                        .AbstractFurnaceBlockEntityAccessor) f;
+                int lit = acc.prodigy$getLitTime();
+                int dur = acc.prodigy$getLitDuration();
+                if (lit > 0 && dur > 0) {
+                    acc.prodigy$setLitTime(Math.min(dur, lit + add));
+                }
+            }
+        }
+    }
+
     // ---------- lifecycle ----------
 
     /** Called when a node is purchased or respec happens. */

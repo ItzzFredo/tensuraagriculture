@@ -1,7 +1,16 @@
 package com.example.tensuraagriculture.prodigy;
 
+import java.util.ArrayDeque;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+import com.blakebr0.mysticalagriculture.block.MysticalCropBlock;
 import com.example.tensuraagriculture.Config;
 import com.example.tensuraagriculture.TensuraAgriculture;
+import com.example.tensuraagriculture.TensuraPaxelItem;
+import com.example.tensuraagriculture.network.OreSenseNetwork;
+import com.example.tensuraagriculture.ore.OreSenseData;
 import com.example.tensuraagriculture.skill.ProdigySkill;
 
 import io.github.manasmods.manascore.network.api.util.Changeable;
@@ -12,18 +21,26 @@ import io.github.manasmods.manascore.skill.api.Skills;
 import io.github.manasmods.tensura.ability.TensuraSkill;
 import io.github.manasmods.tensura.ability.skill.resist.ResistSkill;
 import io.github.manasmods.tensura.util.SubordinateHelper;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 /**
  * Server-side Prodigy hooks. Hard Lessons: repeated hits of the same
@@ -239,9 +256,175 @@ public final class ProdigyEvents {
         if (!(event.getPlayer() instanceof ServerPlayer player) || !hasProdigy(player)) {
             return;
         }
-        boolean crop = event.getState().getBlock() instanceof CropBlock;
+        BlockState state = event.getState();
+        boolean crop = state.getBlock() instanceof CropBlock;
         ProdigyXp.addXp(player, ProdigyXp.Source.ARTISAN,
                 crop ? ProdigyXp.CROP_HARVEST : ProdigyXp.BLOCK_BREAK);
+
+        if (player.isCreative()) {
+            return; // no bonus drops or vein mining in creative
+        }
+
+        // Muscle Memory: record the action, then scale artisan magnitudes.
+        ProdigyEffects.recordArtisanAction(player, crop ? "harvest" : "mine");
+        double stackMult = ProdigyEffects.artisanStackMult(player);
+
+        // Dexterous: +% harvest yield on mature crops.
+        if (crop && ((CropBlock) state.getBlock()).isMaxAge(state)) {
+            bonusDrop(player, event,
+                    ProdigyEffects.sumParam(player, "harvest_yield", "percent") * stackMult);
+        }
+        // Salvager: % chance of one extra normal drop on any break.
+        bonusDrop(player, event,
+                ProdigyEffects.sumParam(player, "extra_drop", "percent") * stackMult);
+
+        // Fortune's Touch / Master Hand: bonus drops on our crops or
+        // whenever a Tensura paxel is doing the mining.
+        int fortune = ProdigyEffects.fortuneLevels(player);
+        if (fortune > 0 && (isOurCrop(state)
+                || player.getMainHandItem().getItem() instanceof TensuraPaxelItem)) {
+            for (int i = 0; i < fortune; i++) {
+                bonusDrop(player, event, 10.0 * stackMult);
+            }
+        }
+
+        tryVeinMine(player, event);
+        tryProspectorPulse(player);
+    }
+
+    /** Strong Arm: +% block breaking speed. */
+    public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !hasProdigy(player)) {
+            return;
+        }
+        double pct = ProdigyEffects.sumParam(player, "mining_speed", "percent");
+        if (pct <= 0) {
+            return;
+        }
+        float mult = (float) (1.0
+                + pct / 100.0 * ProdigyEffects.artisanStackMult(player));
+        event.setNewSpeed(event.getNewSpeed() * mult);
+    }
+
+    /** Tinkerer: our paxels cost less XP levels and material to repair. */
+    public static void onAnvilUpdate(AnvilUpdateEvent event) {
+        if (!(event.getPlayer() instanceof ServerPlayer player) || !hasProdigy(player)) {
+            return;
+        }
+        if (!(event.getLeft().getItem() instanceof TensuraPaxelItem)
+                || event.getRight().isEmpty()) {
+            return;
+        }
+        double pct = ProdigyEffects.sumParam(player, "tool_durability", "repair");
+        if (pct <= 0) {
+            return;
+        }
+        double keep = 1.0 - Math.min(95.0, pct) / 100.0;
+        event.setMaterialCost(Math.max(1,
+                (int) Math.ceil(event.getMaterialCost() * keep)));
+        event.setCost(Math.max(1L, (long) Math.ceil(event.getCost() * keep)));
+    }
+
+    /** Rolls a chance and spawns one item from the block's real drop table. */
+    private static void bonusDrop(ServerPlayer player, BlockEvent.BreakEvent event,
+            double chancePercent) {
+        if (chancePercent <= 0
+                || player.getRandom().nextDouble() >= Math.min(100.0, chancePercent) / 100.0) {
+            return;
+        }
+        BlockState state = event.getState();
+        if (state.isAir() || !(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        List<ItemStack> drops = Block.getDrops(state, level, event.getPos(),
+                level.getBlockEntity(event.getPos()), player, player.getMainHandItem());
+        List<ItemStack> nonEmpty = drops.stream().filter(s -> !s.isEmpty()).toList();
+        if (nonEmpty.isEmpty()) {
+            return;
+        }
+        ItemStack drop = nonEmpty.get(player.getRandom().nextInt(nonEmpty.size())).copy();
+        drop.setCount(1);
+        Block.popResource(level, event.getPos(), drop);
+    }
+
+    /** True for Mystical Agriculture crops registered by this mod. */
+    private static boolean isOurCrop(BlockState state) {
+        return state.getBlock() instanceof MysticalCropBlock crop
+                && TensuraAgriculture.MODID.equals(crop.getCrop().getId().getNamespace());
+    }
+
+    /**
+     * Vein Miner: on a successful chance roll, flood-fills the same block
+     * type (up to the cap) and breaks the vein. Level.destroyBlock does
+     * not fire BreakEvent, so there is no recursion.
+     */
+    private static void tryVeinMine(ServerPlayer player, BlockEvent.BreakEvent event) {
+        double chance = ProdigyEffects.sumParam(player, "vein_miner", "chance");
+        int cap = (int) ProdigyEffects.sumParam(player, "vein_miner", "cap");
+        if (chance <= 0 || cap <= 0) {
+            return;
+        }
+        chance = Math.min(100.0, chance * ProdigyEffects.artisanStackMult(player));
+        if (player.getRandom().nextDouble() >= chance / 100.0) {
+            return;
+        }
+        if (!(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        BlockPos origin = event.getPos();
+        Block originBlock = event.getState().getBlock();
+        boolean veinCrops = ProdigyEffects.sumParam(player, "capstone_artisan", "vein_crops") > 0;
+
+        Set<BlockPos> visited = new HashSet<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        visited.add(origin);
+        queue.add(origin);
+        int broken = 0;
+        while (!queue.isEmpty() && broken < cap) {
+            BlockPos current = queue.poll();
+            for (Direction dir : Direction.values()) {
+                if (broken >= cap) {
+                    break;
+                }
+                BlockPos next = current.relative(dir);
+                if (!visited.add(next) || next.distSqr(origin) > 64) {
+                    continue;
+                }
+                BlockState s = level.getBlockState(next);
+                if (s.isAir() || s.getBlock() != originBlock
+                        || s.getDestroySpeed(level, next) < 0 || s.hasBlockEntity()
+                        || (!veinCrops && s.getBlock() instanceof CropBlock)
+                        || level.isOutsideBuildHeight(next)) {
+                    continue;
+                }
+                if (level.destroyBlock(next, true, player)) {
+                    broken++;
+                    queue.add(next);
+                }
+            }
+        }
+    }
+
+    /** Prospector: brief ore reveal pulse, on a cooldown, unless Ore Sense is active. */
+    private static void tryProspectorPulse(ServerPlayer player) {
+        if (ProdigyEffects.sumParam(player, "ore_reveal", "radius") <= 0) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        if (now < ProdigyData.prospectorReadyAt(player)) {
+            return;
+        }
+        // Don't stomp an active Ore Sense persistent view.
+        var inst = SkillAPI.getSkillsFrom(player).getSkill(OreSenseData.SKILL_ID).orElse(null);
+        if (inst != null && inst.isToggled()) {
+            return;
+        }
+        int ticks = (int) ProdigyEffects.sumParam(player, "ore_reveal", "ticks");
+        int radius = (int) ProdigyEffects.sumParam(player, "ore_reveal", "radius");
+        ProdigyData.markProspectorUsed(player, now, 200);
+        PacketDistributor.sendToPlayer(player, new OreSenseNetwork.StatePayload(
+                OreSenseNetwork.MODE_PULSE, Math.max(20, ticks), Math.max(4, radius),
+                List.copyOf(ProdigyEffects.allOreIds())));
     }
 
     /** Login: refresh attribute effects and push tree state to the client. */
