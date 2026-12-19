@@ -66,3 +66,15 @@ dated file; this index links them all.
   copyOnDeath; creative bypasses.
 - In-game check pending: 7 reshaped recipes + pure magisteel, crop
   toggle reload, inferium shears EP, fishing rod EP + evolution.
+
+## Phase D1-D3 (commit 9bc15bc)
+- MAGICIUM CropTier (value 6, gold) via MA plugin registerTier;
+  anonymous subclass makes Supremium farmland still valid (migration).
+- 9 crops moved to Magicium + audit re-tier (mithril 4, elementals
+  3/4, crystals 2/3/4, slime_core 3, lizardman/marionette 4).
+- magicium_essence (4 supremium + high crystal) feeds seed infusion
+  via CropTier.setEssence; magicium_farmland = InfusedFarmlandBlock,
+  crafted farmland+essence+high crystal.
+- Deferred: D4 Growth Core (needs Awakened Supremium accelerator
+  range/growth from tooltip), B1/B3 (need tiers, now unblocked),
+  B2 cost ladder.
