@@ -140,6 +140,24 @@ public final class MentorAuras {
             }
         }
 
+        // Legend: subordinates inherit the mentor's top resistance at %.
+        double inherit = ProdigyEffects.sumParam(mentor, "capstone_mentor", "resist_inherit");
+        if (inherit > 0) {
+            Holder<Attribute> top = null;
+            double topVal = 0;
+            for (Holder<Attribute> attr : ProdigyEffects.RESISTANCE_ATTRIBUTES) {
+                double v = mentor.getAttributeValue(attr);
+                if (v > topVal) {
+                    topVal = v;
+                    top = attr;
+                }
+            }
+            if (top != null) {
+                mods.add(new AuraMod(top, topVal * inherit / 100.0,
+                        AttributeModifier.Operation.ADD_VALUE, "resist_inherit"));
+            }
+        }
+
         // Command Aura regen: heal 1% max HP per second, applied directly.
         for (ProdigyNode n : ProdigyEffects.nodesOfType(mentor, "ally_regen")) {
             double hpPerSec = param(n, "hp_per_sec", 0);
@@ -301,6 +319,36 @@ public final class MentorAuras {
             }
         }
         return 1.0;
+    }
+
+    /**
+     * Symbiosis: allies near a mentor with shared_resistance get a
+     * share of the mentor's own resistance-effectiveness bonus.
+     * Returns the bonus percent to add to the victim's effectiveness.
+     */
+    public static double sharedEffectivenessPercent(LivingEntity victim) {
+        double best = 0;
+        for (ServerPlayer mentor : mentorsNear(victim, 20)) {
+            if (mentor == victim || !ProdigyEvents.hasProdigy(mentor)
+                    || !ProdigyEffects.hasNodeType(mentor, "shared_resistance")) {
+                continue;
+            }
+            if (!(SubordinateHelper.isAlly(mentor, victim)
+                    || SubordinateHelper.isSubordinate(mentor, victim)
+                    || victim instanceof net.minecraft.world.entity.player.Player)) {
+                continue;
+            }
+            for (ProdigyNode n : ProdigyEffects.nodesOfType(mentor, "shared_resistance")) {
+                double radius = param(n, "radius", 16);
+                double pct = param(n, "percent", 0);
+                if (pct > 0 && victim.distanceTo(mentor) <= radius) {
+                    best = Math.max(best,
+                            ProdigyEffects.resistanceEffectivenessPercent(mentor)
+                                    * pct / 100.0);
+                }
+            }
+        }
+        return best;
     }
 
     /**

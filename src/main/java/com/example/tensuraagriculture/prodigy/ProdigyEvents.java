@@ -95,6 +95,21 @@ public final class ProdigyEvents {
                 takenMult *= 1.0 - Math.min(0.9, lfd / 100.0);
             }
         }
+        // Second Nature: mastered resistances can fully nullify a hit.
+        // Thick Skin (+ Symbiosis share): resisted hits take extra
+        // % reduction — the ResistSkill multiplier itself is a global
+        // config constant, so effectiveness is applied here instead.
+        double nullPct = ProdigyEffects.nullificationChancePercent(player);
+        double effPct = ProdigyEffects.resistanceEffectivenessPercent(player)
+                + MentorAuras.sharedEffectivenessPercent(player);
+        boolean resisted = (nullPct > 0 || effPct > 0)
+                && ProdigyEffects.isResistedByMastered(player, source);
+        if (resisted && nullPct > 0
+                && player.getRandom().nextDouble() < nullPct / 100.0) {
+            event.setAmount(0.0f);
+        } else if (resisted && effPct > 0) {
+            takenMult *= 1.0 - Math.min(0.9, effPct / 100.0);
+        }
         if (takenMult < 1.0) {
             event.setAmount((float) (event.getAmount() * takenMult));
         }

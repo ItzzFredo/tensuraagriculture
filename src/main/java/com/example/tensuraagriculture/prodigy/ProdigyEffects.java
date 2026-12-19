@@ -19,6 +19,7 @@ import io.github.manasmods.tensura.ability.skill.resist.ResistSkill;
 import io.github.manasmods.tensura.registry.attribute.TensuraAttributes;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -36,6 +37,22 @@ import net.minecraft.world.entity.player.Player;
  */
 public final class ProdigyEffects {
     private static final String MOD_PREFIX = TensuraAgriculture.MODID + ":prodigy_node_";
+
+    /**
+     * Tensura resistance attributes. Their value is a damage-taken
+     * multiplier subtracted as {@code damage -= damage * value}
+     * (1.0 = immune, base 0), so bonuses must be flat ADD_VALUE
+     * amounts, not percent multipliers.
+     */
+    public static final List<Holder<Attribute>> RESISTANCE_ATTRIBUTES = List.of(
+            TensuraAttributes.MAGIC_RESISTANCE,
+            TensuraAttributes.EARTH_RESISTANCE,
+            TensuraAttributes.DARKNESS_RESISTANCE,
+            TensuraAttributes.FLAME_RESISTANCE,
+            TensuraAttributes.LIGHT_RESISTANCE,
+            TensuraAttributes.SPACE_RESISTANCE,
+            TensuraAttributes.WATER_RESISTANCE,
+            TensuraAttributes.WIND_RESISTANCE);
 
     private ProdigyEffects() {}
 
@@ -318,10 +335,24 @@ public final class ProdigyEffects {
         applyPercent(player, Attributes.ATTACK_SPEED, "attack_speed",
                 sumParam(player, "attack_speed_crit", "speed"));
 
-        // Magic resistance (warrior_arcane_armor) + all-resistance nodes map to
-        // TensuraAttributes.MAGIC_RESISTANCE where applicable.
-        applyPercent(player, TensuraAttributes.MAGIC_RESISTANCE, "magic_resistance",
-                sumParam(player, "magic_resistance", "percent"));
+        // Resistance attributes are damage multipliers (base 0, value
+        // 1.0 = immune), so all-resistance bonuses are flat additions:
+        // Iron Will +8%, Unbreakable +25%, Scar Tissue +2% per mastered
+        // resistance, arcane armor's magic_resistance node.
+        int resistCount = countMasteredResistances(player);
+        double allResist = (sumParam(player, "resistance_bonus", "percent")
+                + sumParam(player, "capstone_survivor", "resistance")
+                + resistCount * sumParam(player, "hp_per_resistance", "resistance")) / 100.0;
+        double magicResist = sumParam(player, "magic_resistance", "percent") / 100.0 + allResist;
+        for (Holder<Attribute> attr : RESISTANCE_ATTRIBUTES) {
+            applyFlat(player, attr, "all_resist",
+                    attr == TensuraAttributes.MAGIC_RESISTANCE ? magicResist : allResist);
+        }
+
+        // Bulwark: -% resistance degradation (the player's own
+        // degradation stat, which bypasses enemy magic interference).
+        applyPercent(player, TensuraAttributes.RESISTANCE_DEGRADATION,
+                "resist_degradation", -sumParam(player, "resistance_degradation", "percent"));
 
         // Aura flow: max aura + aura gain.
         applyPercent(player, TensuraAttributes.MAX_AURA, "max_aura",
@@ -365,6 +396,44 @@ public final class ProdigyEffects {
         return probe.count(player);
     }
 
+    // ---------- Survivor: resistance effectiveness / nullification ----------
+
+    /** Thick Skin etc.: bonus % effectiveness of the player's resistances. */
+    public static double resistanceEffectivenessPercent(Player player) {
+        return sumParam(player, "resistance_effectiveness", "percent");
+    }
+
+    /** Second Nature: % chance a resisted hit is fully nullified. */
+    public static double nullificationChancePercent(Player player) {
+        return sumParam(player, "nullification_chance", "percent");
+    }
+
+    /**
+     * True when a MASTERED ResistSkill covers this damage source —
+     * i.e. the hit is the kind the player's resistances reduce.
+     */
+    public static boolean isResistedByMastered(Player player, DamageSource source) {
+        var storage = SkillAPI.getSkillsFrom(player);
+        for (ManasSkill skill : SkillAPI.getSkillRegistry()) {
+            if (!(skill instanceof ResistSkill resist)
+                    || resist.getResistType() != ResistSkill.ResistType.RESISTANCE) {
+                continue;
+            }
+            var inst = storage.getSkill(skill.getRegistryName());
+            if (inst.isEmpty() || !inst.get().isMastered(player)) {
+                continue;
+            }
+            try {
+                if (resist.isDamageResisted(player, source, inst.get())) {
+                    return true;
+                }
+            } catch (RuntimeException ignored) {
+                // Same guard as findMatchingResistance.
+            }
+        }
+        return false;
+    }
+
     /** Tiny helper kept separate so the skill-API calls stay in one place. */
     private static final class SkillsProbe {
         int count(Player player) {
@@ -398,15 +467,34 @@ public final class ProdigyEffects {
                 AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
     }
 
+    private static void applyFlat(LivingEntity entity, Holder<Attribute> attribute,
+            String tag, double value) {
+        AttributeInstance inst = entity.getAttribute(attribute);
+        if (inst == null) {
+            return;
+        }
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
+                TensuraAgriculture.MODID, "prodigy_node_" + tag);
+        if (value <= 0.0001) {
+            inst.removeModifier(id);
+            return;
+        }
+        inst.addOrReplacePermanentModifier(new AttributeModifier(id, value,
+                AttributeModifier.Operation.ADD_VALUE));
+    }
+
     private static void clearAttributes(Player player) {
         for (String tag : new String[]{"max_hp", "melee_damage", "attack_speed", "crit",
-                "magic_resistance", "max_aura", "aura_gain", "aura_regen", "magicule_regen"}) {
+                "max_aura", "aura_gain", "aura_regen", "magicule_regen"}) {
             removeTag(player, Attributes.MAX_HEALTH, tag);
         }
         removeTag(player, Attributes.ATTACK_DAMAGE, "melee_damage");
         removeTag(player, Attributes.ATTACK_DAMAGE, "crit");
         removeTag(player, Attributes.ATTACK_SPEED, "attack_speed");
-        removeTag(player, TensuraAttributes.MAGIC_RESISTANCE, "magic_resistance");
+        for (Holder<Attribute> attr : RESISTANCE_ATTRIBUTES) {
+            removeTag(player, attr, "all_resist");
+        }
+        removeTag(player, TensuraAttributes.RESISTANCE_DEGRADATION, "resist_degradation");
         removeTag(player, TensuraAttributes.MAX_AURA, "max_aura");
         removeTag(player, TensuraAttributes.AURA_GAIN, "aura_gain");
         removeTag(player, TensuraAttributes.AURA_REGENERATION_MULTIPLIER, "aura_regen");
