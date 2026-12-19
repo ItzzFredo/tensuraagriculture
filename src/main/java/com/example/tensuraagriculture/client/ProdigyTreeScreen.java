@@ -13,6 +13,7 @@ import com.example.tensuraagriculture.network.ProdigyNetwork;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,6 +27,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
  */
 public class ProdigyTreeScreen extends Screen {
     private static final int NODE_R = 16;
+    private static final ResourceLocation BG_TEXTURE = ResourceLocation
+            .fromNamespaceAndPath("tensuraagriculture", "textures/gui/prodigy_tree.png");
 
     // World-space padding around the node bounds (room for branch labels).
     private static final int PAD_LEFT = 70, PAD_RIGHT = 70;
@@ -181,7 +184,10 @@ public class ProdigyTreeScreen extends Screen {
         super.render(g, mouseX, mouseY, partialTick);
 
         // Opaque backdrop — covers the blurred/dimmed world behind us.
-        g.fill(0, 0, width, height, 0xFF0B0B10);
+        // The tree texture is stretched to the viewport; a light dark
+        // tint keeps node lines and text readable over busy art.
+        g.blit(BG_TEXTURE, 0, 0, width, height, 0.0f, 0.0f, 512, 320, 512, 320);
+        g.fill(0, 0, width, height, 0x59000000);
         hover = nodeAt(mouseX, mouseY);
 
         // Links (world space, snapped to pixels).

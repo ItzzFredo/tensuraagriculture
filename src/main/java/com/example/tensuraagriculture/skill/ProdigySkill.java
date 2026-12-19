@@ -44,6 +44,16 @@ public class ProdigySkill extends Skill {
         super(SkillType.UNIQUE);
     }
 
+    /**
+     * Skill.getSkillIcon() hardcodes the "tensura" namespace, which would
+     * look for the icon inside Tensura's jar. Point it at our own texture.
+     */
+    @Override
+    public ResourceLocation getSkillIcon() {
+        return ResourceLocation.fromNamespaceAndPath(
+                TensuraAgriculture.MODID, "textures/skill/unique/prodigy.png");
+    }
+
     // --- Acquisition ---
 
     @Override
