@@ -45,6 +45,23 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] Buffer persists across save/reload; comparator output shows fill level.
 - [ ] Config: `vertical_range` 64, `growth_multiplier` 5, `tick_seconds` 10, `magicule_per_tick` 1.0, `buffer_size` 5000, `max_stack` 4.
 
+## Multi-essence recipes (Phase B3)
+
+- [ ] Craft a sample of the 23 multi-crop recipes (e.g. `steel_thread` = 4 spider + 2 magic ore, `charybdis_core` = 5 charybdis + 2 daemon + 2 sissie, `magic_tome` = 6 skill + 2 medium crystal). Each needs essences of **every** listed crop and all `crop:` conditions enabled.
+- [ ] Toggle one contributing crop off in config: the whole recipe should disable.
+- [ ] No recipe may be shapeless-confused: every pattern is ≤3×3 (validator enforces).
+
+## Gear Evolution chains (Phase A4)
+
+- [ ] 36 new chains exist for all 6 tiers × shears/bow/crossbow/fishing_rod/scythe/sickle; shears/scythe/sickle are in `minecraft:mineable/*` EP tags (62 entries).
+- [ ] With Agradditions absent: chains still load (they only reference `mysticalagriculture:` items).
+
+## Magicium extras
+
+- [ ] `magicium_essence` has its own texture (no longer the Awakened Supremium icon).
+- [ ] Growth Core: `growth_core.crops_only = true` (default) — core does NOT speed up grass/saplings/flowers; set false to allow any bonemealable.
+
 ## Still open
 
-- [ ] Tempest Serpent tier decision (currently T2, open decision #5).
+- [ ] Tempest Serpent stays at T2 (decision made — no action).
+- [ ] Phase E crops pending approval (magic stone, hipokute grass, coins, daemon core, element cores, megalodon, cattledeer).
