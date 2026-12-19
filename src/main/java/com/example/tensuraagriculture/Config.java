@@ -48,6 +48,14 @@ public class Config {
         }
         BUILDER.pop();
 
+        BUILDER.push("farming");
+        BUILDER.comment("Farmland and growth tuning.");
+        magiciumStrictFarmland = BUILDER
+                .comment("When true, Magicium-tier crops only grow on magicium_farmland.")
+                .comment("When false, Supremium farmland also works (migration-friendly).")
+                .define("magicium_strict_farmland", true);
+        BUILDER.pop();
+
         BUILDER.push("ore_sense");
         BUILDER.comment("Ore Sense ability tuning.").push("general");
         oreSensePulseTicks = BUILDER
@@ -99,9 +107,13 @@ public class Config {
                 .comment("stored in player data and survives death. Creative mode bypasses it.")
                 .defineInRange("max_per_type", 0, 0, 1000000);
         lifeBottleDiminishing = BUILDER
-                .comment("When true, each extra drink of the same bottle type halves the")
-                .comment("boost increment, so repeated drinks stop compounding.")
+                .comment("When true, each extra drink of the same bottle type shrinks the")
+                .comment("boost increment by diminishing_factor, so repeated drinks stop compounding.")
                 .define("diminishing_returns", false);
+        lifeBottleDiminishingFactor = BUILDER
+                .comment("Per-drink multiplier applied to the boost increment when")
+                .comment("diminishing_returns is on (0.5 = halving, 0.9 = gentle decay).")
+                .defineInRange("diminishing_factor", 0.5, 0.0, 1.0);
         BUILDER.pop();
         BUILDER.pop();
 
@@ -333,6 +345,8 @@ public class Config {
     private static ModConfigSpec.DoubleValue lifeBottleBoost;
     private static ModConfigSpec.IntValue lifeBottleMaxPerType;
     private static ModConfigSpec.BooleanValue lifeBottleDiminishing;
+    private static ModConfigSpec.DoubleValue lifeBottleDiminishingFactor;
+    private static ModConfigSpec.BooleanValue magiciumStrictFarmland;
     private static ModConfigSpec.ConfigValue<String> skillPotionDuplicateMode;
     private static ModConfigSpec.DoubleValue skillPotionMasteryPercent;
     private static ModConfigSpec.ConfigValue<java.util.List<? extends String>> skillPotionWeights;
@@ -382,6 +396,8 @@ public class Config {
     public static double lifeBottleBoost() { return lifeBottleBoost.get(); }
     public static int lifeBottleMaxPerType() { return lifeBottleMaxPerType.get(); }
     public static boolean lifeBottleDiminishingReturns() { return lifeBottleDiminishing.get(); }
+    public static double lifeBottleDiminishingFactor() { return lifeBottleDiminishingFactor.get(); }
+    public static boolean magiciumStrictFarmland() { return magiciumStrictFarmland.get(); }
     public static String skillPotionDuplicateMode() { return skillPotionDuplicateMode.get(); }
     public static boolean skillPotionLevelUpMode() { return "levelup".equalsIgnoreCase(skillPotionDuplicateMode.get()); }
     public static double skillPotionMasteryPercent() { return skillPotionMasteryPercent.get(); }

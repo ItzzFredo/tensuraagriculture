@@ -76,7 +76,7 @@ public class LifeBottleItem extends Item {
         if (!Config.lifeBottleDiminishingReturns() || player.isCreative()) {
             return boost;
         }
-        return 1.0 + (boost - 1.0) * Math.pow(0.5, LifeBottleData.drinks(player, type));
+        return 1.0 + (boost - 1.0) * Math.pow(Config.lifeBottleDiminishingFactor(), LifeBottleData.drinks(player, type));
     }
 
     /** Applies the boost and records the drink; returns the boost used. */

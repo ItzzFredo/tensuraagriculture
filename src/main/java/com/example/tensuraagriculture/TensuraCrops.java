@@ -25,8 +25,8 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
 
     /**
      * Magicium: our tier above Supremium (value 6). Crops moved here only grow
-     * on magicium_farmland; isEffectiveFarmland also accepts Supremium
-     * farmland so crops planted before the re-tier keep growing until broken.
+     * on magicium_farmland; when farming.magicium_strict_farmland is false,
+     * Supremium farmland also works so pre-existing plantings keep growing.
      */
     public static final CropTier MAGICIUM = new CropTier(
             ResourceLocation.fromNamespaceAndPath(MOD_ID, "magicium"), 6, 0xFFD700,
@@ -36,7 +36,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             if (super.isEffectiveFarmland(block)) {
                 return true;
             }
-            return block == net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
+            return !Config.magiciumStrictFarmland() && block == net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
                     ResourceLocation.parse("mysticalagriculture:supremium_farmland"));
         }
     };
