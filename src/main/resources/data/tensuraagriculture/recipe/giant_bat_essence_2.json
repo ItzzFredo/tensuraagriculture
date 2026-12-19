@@ -4,17 +4,24 @@
  "key": {
   "#": {
    "item": "mysticalagriculture:giant_bat_essence"
+  },
+  "a": {
+   "item": "mysticalagriculture:giant_ant_essence"
   }
  },
  "pattern": [
-  "##",
-  "# "
+  "##a",
+  "#  "
  ],
  "result": {
   "id": "tensura:raw_giant_bat_meat",
   "count": 1
  },
  "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:giant_ant"
+  },
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:giant_bat"

@@ -2,19 +2,26 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "r": {
    "item": "mysticalagriculture:ruhk_essence"
+  },
+  "h": {
+   "item": "mysticalagriculture:beast_horn_essence"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "rrh",
+  "hrr"
  ],
  "result": {
   "id": "tensura:battlewill_manual",
   "count": 1
  },
  "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:beast_horn"
+  },
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:ruhk"

@@ -2,14 +2,20 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "m": {
    "item": "mysticalagriculture:moonlight_essence"
+  },
+  "z": {
+   "item": "mysticalagriculture:zane_blood_essence"
+  },
+  "h": {
+   "item": "mysticalagriculture:hell_moth_essence"
   }
  },
  "pattern": [
-  "###",
-  "###",
-  "###"
+  "mmm",
+  "zzh",
+  "mhm"
  ],
  "result": {
   "id": "tensura:dead_end_rainbow",
@@ -18,7 +24,15 @@
  "neoforge:conditions": [
   {
    "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:hell_moth"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:moonlight"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:zane_blood"
   }
  ]
 }

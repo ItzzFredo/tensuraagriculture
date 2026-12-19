@@ -4,11 +4,14 @@
  "key": {
   "#": {
    "item": "mysticalagriculture:black_spider_essence"
+  },
+  "o": {
+   "item": "mysticalagriculture:magic_ore_essence"
   }
  },
  "pattern": [
-  "###",
-  "###"
+  "#o#",
+  "##o"
  ],
  "result": {
   "id": "tensura:steel_thread",
@@ -18,6 +21,10 @@
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:black_spider"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:magic_ore"
   }
  ]
 }

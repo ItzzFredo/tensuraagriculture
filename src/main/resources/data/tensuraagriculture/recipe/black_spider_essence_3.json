@@ -4,12 +4,14 @@
  "key": {
   "#": {
    "item": "mysticalagriculture:black_spider_essence"
+  },
+  "a": {
+   "item": "mysticalagriculture:giant_ant_essence"
   }
  },
  "pattern": [
-  "###",
-  "# #",
-  "###"
+  "##a",
+  "a##"
  ],
  "result": {
   "id": "tensura:sticky_thread",
@@ -19,6 +21,10 @@
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:black_spider"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:giant_ant"
   }
  ]
 }

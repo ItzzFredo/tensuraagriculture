@@ -3,7 +3,7 @@
 
 Checks (run from the repo root:  python tools/validate_recipes.py):
 
-- duplicate (essence set, normalized shape) crafting recipes
+- duplicate (essence multiset, normalized shape) crafting recipes
 - every registered crop has at least one recipe consuming its essence
 - every essence-consuming recipe and soul-extraction file carries a
   crop: feature_enabled condition, except an explicit exemption list
@@ -68,6 +68,22 @@ def essence_crops(recipe: dict, crops: dict) -> set:
     return found
 
 
+def essence_multiset(recipe: dict, crops: dict) -> tuple:
+    """Sorted ((crop, count), ...) multiset of our crop essences in the pattern."""
+    counts = {}
+    pattern = recipe.get("pattern", [])
+    for sym, entry in recipe.get("key", {}).items():
+        if not isinstance(entry, dict):
+            continue
+        item = entry.get("item", "")
+        if item.startswith("mysticalagriculture:") and item.endswith("_essence"):
+            name = item[len("mysticalagriculture:"):-len("_essence")]
+            if name in crops:
+                n = sum(row.count(sym) for row in pattern)
+                counts[name] = counts.get(name, 0) + n
+    return tuple(sorted(counts.items()))
+
+
 def crop_conditions(recipe: dict) -> set:
     out = set()
     for cond in recipe.get("neoforge:conditions", []):
@@ -80,6 +96,33 @@ def crop_conditions(recipe: dict) -> set:
 
 def normalized_pattern(recipe: dict):
     return tuple(row.rstrip() for row in recipe.get("pattern", []))
+
+
+def check_pattern(recipe: dict, fname: str) -> list:
+    """Shaped-pattern sanity: <=3x3, equal row lengths, symbols defined/used."""
+    errs = []
+    pattern = recipe.get("pattern")
+    if not isinstance(pattern, list) or not pattern:
+        return errs
+    if len(pattern) > 3:
+        errs.append(f"{fname}: pattern has {len(pattern)} rows (>3)")
+    lengths = {len(r) for r in pattern}
+    if len(lengths) > 1:
+        errs.append(f"{fname}: ragged pattern row lengths {sorted(lengths)}")
+    if max(lengths, default=0) > 3:
+        errs.append(f"{fname}: pattern wider than 3 columns")
+    key_syms = set(recipe.get("key", {}).keys())
+    used = {ch for row in pattern for ch in row if ch != " "}
+    undef = used - key_syms
+    if undef:
+        errs.append(f"{fname}: pattern symbols not in key: {sorted(undef)}")
+    unused = key_syms - used
+    if unused:
+        errs.append(f"{fname}: key symbols never used in pattern: {sorted(unused)}")
+    cells = sum(1 for row in pattern for ch in row if ch != " ")
+    if cells == 0:
+        errs.append(f"{fname}: pattern has no ingredient cells")
+    return errs
 
 
 def owner_crop(stem: str, crops: dict, cond_crops: set):
@@ -119,6 +162,10 @@ def main():
         rtype = recipe.get("type", "")
         cond_crops = crop_conditions(recipe)
 
+        # --- shaped-pattern sanity (all crafting recipes) ---
+        if rtype.startswith("minecraft:crafting"):
+            failures.extend(check_pattern(recipe, path.name))
+
         # --- essence usage / per-crop coverage ---
         used = essence_crops(recipe, crops)
         # skill potions consume skill essence in code, not in JSON
@@ -145,10 +192,10 @@ def main():
 
         # --- duplicate (essence set, shape) check ---
         if rtype.startswith("minecraft:crafting"):
-            key = (frozenset(used), normalized_pattern(recipe))
+            key = (essence_multiset(recipe, crops), normalized_pattern(recipe))
             if key in seen_keys:
                 failures.append(
-                    f"{path.name}: duplicate essence-set+shape with {seen_keys[key]}")
+                    f"{path.name}: duplicate essence-multiset+shape with {seen_keys[key]}")
             else:
                 seen_keys[key] = path.name
 

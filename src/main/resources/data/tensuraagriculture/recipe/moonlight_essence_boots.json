@@ -2,13 +2,16 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "m": {
    "item": "mysticalagriculture:moonlight_essence"
+  },
+  "u": {
+   "item": "mysticalagriculture:unicorn_essence"
   }
  },
  "pattern": [
-  "# #",
-  "# #"
+  "mu",
+  "mm"
  ],
  "result": {
   "id": "tensura:holy_armaments_boots",
@@ -18,6 +21,10 @@
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:moonlight"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:unicorn"
   }
  ]
 }

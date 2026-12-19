@@ -2,20 +2,27 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "r": {
    "item": "mysticalagriculture:ruhk_essence"
+  },
+  "k": {
+   "item": "mysticalagriculture:dragon_knuckle_essence"
   }
  },
  "pattern": [
-  "###",
-  "# #",
-  "###"
+  "rrr",
+  "rrk",
+  "kr "
  ],
  "result": {
   "id": "tensura:ruhk",
   "count": 1
  },
  "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:dragon_knuckle"
+  },
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:ruhk"

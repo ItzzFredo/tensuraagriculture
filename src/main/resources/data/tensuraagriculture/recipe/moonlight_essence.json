@@ -2,14 +2,17 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "m": {
    "item": "mysticalagriculture:moonlight_essence"
+  },
+  "u": {
+   "item": "mysticalagriculture:unicorn_essence"
   }
  },
  "pattern": [
-  "###",
-  "# #",
-  "###"
+  "mmm",
+  "mmu",
+  "mu "
  ],
  "result": {
   "id": "tensura:moonlight",
@@ -19,6 +22,10 @@
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:moonlight"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:unicorn"
   }
  ]
 }

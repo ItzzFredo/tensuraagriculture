@@ -2,20 +2,27 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "z": {
    "item": "mysticalagriculture:zane_blood_essence"
+  },
+  "o": {
+   "item": "mysticalagriculture:orc_essence"
   }
  },
  "pattern": [
-  "###",
-  "# #",
-  "###"
+  "zzz",
+  "zzo",
+  "zo "
  ],
  "result": {
   "id": "tensura:zane_blood",
   "count": 1
  },
  "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:orc"
+  },
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:zane_blood"

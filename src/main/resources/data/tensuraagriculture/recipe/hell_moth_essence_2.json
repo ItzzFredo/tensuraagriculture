@@ -4,17 +4,24 @@
  "key": {
   "#": {
    "item": "mysticalagriculture:hell_moth_essence"
+  },
+  "p": {
+   "item": "mysticalagriculture:dragon_peacock_essence"
   }
  },
  "pattern": [
-  "###",
-  "###"
+  "##p",
+  "p##"
  ],
  "result": {
   "id": "tensura:gehenna_moth_silk",
   "count": 1
  },
  "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:dragon_peacock"
+  },
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:hell_moth"

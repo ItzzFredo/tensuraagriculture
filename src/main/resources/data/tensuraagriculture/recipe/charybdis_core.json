@@ -2,14 +2,20 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "c": {
    "item": "mysticalagriculture:charybdis_essence"
+  },
+  "d": {
+   "item": "mysticalagriculture:daemon_essence"
+  },
+  "s": {
+   "item": "mysticalagriculture:sissie_essence"
   }
  },
  "pattern": [
-  "###",
-  "###",
-  "###"
+  "ccd",
+  "dcs",
+  "scc"
  ],
  "result": {
   "id": "tensura:charybdis_core",
@@ -19,6 +25,14 @@
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:charybdis"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:daemon"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:sissie"
   }
  ]
 }

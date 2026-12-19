@@ -4,11 +4,14 @@
  "key": {
   "#": {
    "item": "mysticalagriculture:armorsaurus_essence"
+  },
+  "c": {
+   "item": "mysticalagriculture:copper_shell_essence"
   }
  },
  "pattern": [
-  "###",
-  "###"
+  "##c",
+  "c##"
  ],
  "result": {
   "id": "tensura:armorsaurus_shell",
@@ -18,6 +21,10 @@
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:armorsaurus"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:copper_shell"
   }
  ]
 }

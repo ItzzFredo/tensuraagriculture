@@ -2,14 +2,20 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "m": {
    "item": "mysticalagriculture:moonlight_essence"
+  },
+  "u": {
+   "item": "mysticalagriculture:unicorn_essence"
+  },
+  "p": {
+   "item": "mysticalagriculture:pegacorn_essence"
   }
  },
  "pattern": [
-  "# #",
-  "###",
-  "# #"
+  "ump",
+  "mmm",
+  "m  "
  ],
  "result": {
   "id": "tensura:holy_armaments_chestplate",
@@ -19,6 +25,14 @@
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:moonlight"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:pegacorn"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:unicorn"
   }
  ]
 }

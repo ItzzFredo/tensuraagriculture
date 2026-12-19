@@ -2,20 +2,27 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "s": {
    "item": "mysticalagriculture:skill_essence"
+  },
+  "m": {
+   "item": "mysticalagriculture:medium_magic_crystal_essence"
   }
  },
  "pattern": [
-  "###",
-  "# #",
-  "###"
+  "sss",
+  "ssm",
+  "ms "
  ],
  "result": {
   "id": "tensura:magic_tome",
   "count": 1
  },
  "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:medium_magic_crystal"
+  },
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:skill"

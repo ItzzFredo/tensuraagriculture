@@ -4,17 +4,24 @@
  "key": {
   "#": {
    "item": "mysticalagriculture:slime_core_essence"
+  },
+  "l": {
+   "item": "mysticalagriculture:low_magic_crystal_essence"
   }
  },
  "pattern": [
-  "##",
-  "##"
+  "##l",
+  "l##"
  ],
  "result": {
   "id": "tensura:slime_core",
   "count": 1
  },
  "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:low_magic_crystal"
+  },
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:slime_core"

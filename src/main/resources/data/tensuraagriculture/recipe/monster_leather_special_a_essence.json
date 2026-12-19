@@ -2,20 +2,34 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "s": {
    "item": "mysticalagriculture:monster_leather_special_a_essence"
+  },
+  "b": {
+   "item": "mysticalagriculture:basilisk_essence"
+  },
+  "c": {
+   "item": "mysticalagriculture:charybdis_essence"
   }
  },
  "pattern": [
-  "###",
-  "# #",
-  "###"
+  "sss",
+  "sbc",
+  "ss "
  ],
  "result": {
   "id": "tensura:monster_leather_special_a",
   "count": 1
  },
  "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:basilisk"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:charybdis"
+  },
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:monster_leather_special_a"

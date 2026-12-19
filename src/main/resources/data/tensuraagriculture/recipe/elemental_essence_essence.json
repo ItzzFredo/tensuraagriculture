@@ -2,14 +2,29 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "e": {
    "item": "mysticalagriculture:elemental_essence_essence"
+  },
+  "a": {
+   "item": "mysticalagriculture:earth_elemental_essence"
+  },
+  "b": {
+   "item": "mysticalagriculture:fire_elemental_essence"
+  },
+  "c": {
+   "item": "mysticalagriculture:water_elemental_essence"
+  },
+  "d": {
+   "item": "mysticalagriculture:wind_elemental_essence"
+  },
+  "f": {
+   "item": "mysticalagriculture:space_elemental_essence"
   }
  },
  "pattern": [
-  "###",
-  "# #",
-  "###"
+  "eee",
+  "abc",
+  "df "
  ],
  "result": {
   "id": "tensura:elemental_essence",
@@ -18,7 +33,27 @@
  "neoforge:conditions": [
   {
    "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:earth_elemental"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:elemental_essence"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:fire_elemental"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:space_elemental"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:water_elemental"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:wind_elemental"
   }
  ]
 }

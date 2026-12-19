@@ -2,20 +2,27 @@
  "type": "minecraft:crafting_shaped",
  "category": "misc",
  "key": {
-  "#": {
+  "o": {
    "item": "mysticalagriculture:orc_essence"
+  },
+  "b": {
+   "item": "mysticalagriculture:basilisk_essence"
   }
  },
  "pattern": [
-  "###",
-  "# #",
-  "###"
+  "ooo",
+  "obb",
+  "bo "
  ],
  "result": {
   "id": "tensura:orc_disaster_head",
   "count": 1
  },
  "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:basilisk"
+  },
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:orc"
