@@ -10,12 +10,13 @@ Tensura Agriculture bridges the gap between Tensura's progression and Mystical A
 
 ### Tensura Crops (Mystical Agriculture integration)
 
-**35 crops** growable through standard Mystical Agriculture farming: plant seeds, harvest produce, and compress the harvest into essences for crafting. Fully compatible with MA's mechanics — growth speed, fertilizer, and essence compression all work as usual.
+**53 crops** growable through standard Mystical Agriculture farming: plant seeds, harvest produce, and compress the harvest into essences for crafting. Fully compatible with MA's mechanics — growth speed, fertilizer, and essence compression all work as usual.
 
-- **13 resource crops** — farm shared Tensura materials (monster leathers, magisteel, mithril, orichalcum, adamantite, hihiirokane, elementals, and more). Seeds are crafted in the Infusion Altar from the material + tier essence.
-- **21 mob crops** — one seed per monster, crafted from a **soul jar** of that mob (filled with a Soulium Dagger) + tier essence, exactly like MA's own chicken/cow crops. Multi-entity families share one crop (e.g. all three daemon types → one Daemon crop).
-- **1 special crop — Life Seeds** *(disabled by default, enable in config)* — seeds are crafted from filled Hihi'Irokane Bottles; its essence brews the stat bottles below.
-- **Soul Extractor support** — data-driven recipes let every mob drop convert into the matching mob's souls, so jars can be filled without the dagger.
+- **30 resource crops** — farm shared Tensura materials (monster leathers, magisteel, mithril, orichalcum, adamantite, hihiirokane, elementals, and more). Seeds are crafted in the Infusion Altar from the material + tier essence.
+- **23 mob crops** — one seed per monster, crafted from **4 full soul jars** of that mob + 4 tier essence (either the crafting grid or the Infusion Altar). Multi-entity families share one crop (e.g. all three daemon types → one Daemon crop).
+- **Magicium tier** — the top crops (pure magisteel, orichalcum, adamantite, hihiirokane, monster leather special A, life, skill, charybdis, daemon) sit on a custom tier above Supremium, needing **Magicium Essence** (4 Supremium essence + high magic crystal) and **Magicium Farmland**.
+- **2 special crops — Life and Skill Seeds** *(disabled by default, enable in config)* — Life seeds come from filled Hihi'Irokane Bottles (essence brews the stat bottles below); Skill seeds come from magic tomes (essence brews the skill potions).
+- **Soul economy** — a mob seed needs **4 completely full soul jars** (4 × the jar's soul requirement). Jars fill passively only while holding a **Soulium Dagger** (~1 soul per kill, more with the Soul Siphoner enchant), or via **soul_extraction recipes** that convert mob drops into souls. Per-crop jar sizes are configurable (`crops.<name>.souls`); boss crops cost 4 boss kills per seed by design.
 - Each crop's essence uncrafts back into its Tensura material(s); rarer secondary drops cost more essence.
 
 ### Life Seed Bottles

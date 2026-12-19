@@ -17,6 +17,8 @@ public class Config {
             ModConfigSpec.ConfigValue<String> material) {}
 
     public static final Map<String, CropSettings> crops = new LinkedHashMap<>();
+    /** Souls required to fill one soul jar, per mob crop (mob crops only). */
+    public static final Map<String, ModConfigSpec.DoubleValue> mobCropSouls = new LinkedHashMap<>();
     private static final Map<String, ModConfigSpec.ConfigValue<String>> skillPotionCatalysts = new LinkedHashMap<>();
     private static final Map<String, ModConfigSpec.IntValue> skillPotionEssenceCounts = new LinkedHashMap<>();
     private static final Map<String, ModConfigSpec.ConfigValue<java.util.List<? extends String>>> skillPotionBlacklists = new LinkedHashMap<>();
@@ -44,6 +46,13 @@ public class Config {
                     .comment("Seed ingredient: item id, '#tag' for an item tag, or 'soul:' + entity id(s joined by '+') for mob crops.")
                     .define("material", def.material());
             crops.put(def.name(), new CropSettings(enabled, tier, material));
+            if (def instanceof TensuraCrops.MobCropDef mob) {
+                mobCropSouls.put(def.name(), BUILDER
+                        .comment("Souls needed to fill one soul jar for '" + def.name()
+                                + "'. A seed needs 4 full jars. Souls come from")
+                        .comment("Soulium Dagger kills or soul_extraction recipes.")
+                        .defineInRange("souls", mob.souls(), 0.0, 100000.0));
+            }
             BUILDER.pop();
         }
         BUILDER.pop();

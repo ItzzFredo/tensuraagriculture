@@ -29,6 +29,13 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] Plant on supremium farmland: should FAIL while `farming.magicium_strict_farmland = true` (default); set false and confirm it works (migration fallback).
 - [ ] Re-tiered seeds: mithril/crystals need the lower-tier essences in seed crafting.
 
+## Soul economy (Phase B1)
+
+- [ ] Mob seed = **4 full soul jars** + 4 tier essence. Jars only fill while holding a **Soulium Dagger** (~1 soul/kill) or via soul_extraction recipes.
+- [ ] New jar sizes: T2 = 8, T3 = 12, orc = 20, lizardman = 16, daemon = 40, bosses = 1, pegacorn/basilisk = 35 (kill-only). Per-crop `crops.<name>.souls` in config.
+- [ ] T2 extraction yields raised 0.5 → 1.0 soul per item.
+- [ ] Cost should rise with tier: ~32 souls/seed (T2) < 48 (T3) < 64–140 (T4) < 160 (daemon). Bosses = 4 souls/seed but hard kills (intended).
+
 ## Still open
 
 - [ ] D4 Magicule Growth Core: needs in-game verification once implemented (Awakened Supremium accelerator range/growth now known from source: range 54, ~1 randomTick per 10 s).
