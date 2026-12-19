@@ -81,8 +81,6 @@ public class ProdigyTreeScreen extends Screen {
     public boolean mouseClicked(double mx, double my, int button) {
         if (button == 0) {
             if (inRespecButton(mx, my)) {
-                com.example.tensuraagriculture.TensuraAgriculture.LOGGER.info(
-                        "[prodigy] respec button clicked (client)");
                 PacketDistributor.sendToServer(new ProdigyNetwork.RespecPayload());
                 return true;
             }

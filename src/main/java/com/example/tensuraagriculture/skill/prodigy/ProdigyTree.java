@@ -241,8 +241,6 @@ public final class ProdigyTree {
     public static String respec(ServerPlayer player) {
         int spent = ProdigyData.spentPoints(player);
         if (spent <= 0) {
-            TensuraAgriculture.LOGGER.info("[prodigy] respec by {}: nothing spent",
-                    player.getGameProfile().getName());
             return "nothing";
         }
         int cost = Config.prodigyRespecCount();
@@ -268,8 +266,6 @@ public final class ProdigyTree {
             }
         }
         if (have < cost) {
-            TensuraAgriculture.LOGGER.info("[prodigy] respec by {}: has {}/{} {}",
-                    player.getGameProfile().getName(), have, cost, itemId);
             return "no_item";
         }
         int remaining = cost;
@@ -283,8 +279,6 @@ public final class ProdigyTree {
         }
         ProdigyData.respec(player);
         ProdigyEffects.onNodeChanged(player);
-        TensuraAgriculture.LOGGER.info("[prodigy] respec by {}: ok, {} points refunded",
-                player.getGameProfile().getName(), spent);
         return "ok";
     }
 

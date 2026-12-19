@@ -194,12 +194,6 @@ public final class ProdigyEvents {
         // (Tensura mobs are all Mob subclasses, but bosses/parts may differ).
         if (!(victim instanceof Player)) {
             ServerPlayer killer = resolveKiller(event.getSource());
-            if (killer != null) {
-                // Temporary diagnostic: confirms the death event fires and
-                // identifies the killer for Warrior XP debugging.
-                TensuraAgriculture.LOGGER.info("[prodigy] player kill: victim={} by={} prodigy={}",
-                        victim.getType(), killer.getGameProfile().getName(), hasProdigy(killer));
-            }
             if (killer != null && hasProdigy(killer)) {
                 String mobId = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE
                         .getKey(victim.getType()).toString();

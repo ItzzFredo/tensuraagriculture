@@ -13,7 +13,8 @@ Head Start, Hard Lessons, toggle). The talent tree is the last stub.
 ### Status of the pieces already in place
 
 - `ProdigyData` — per-player persistence (persistent NBT): XP, level
-  (derived: `xp / xp_per_level`, cap 100), spent points, unlocked-node
+  (derived: `xp / xp_per_level`, capped at `ProdigyTree.maxLevel()` =
+  combined cost of all enabled nodes), spent points, unlocked-node
   set, Hard Lessons counters, last-killer damage type, Second Wind
   cooldown, seen-mob set for first-kill bonuses.
 - `ProdigyEffects` — real node aggregation: attribute-mapped effects
@@ -71,15 +72,16 @@ Head Start, Hard Lessons, toggle). The talent tree is the last stub.
 - [x] **Mentor partial** — Shared Lessons (mastery sharing implemented),
       Natural Leader/Pack Tactics damage math. Still inert: most ally
       auras/buffs, cooldown reduction, Iron Legion, Teacher, Legend.
-- [x] **Artisan partial** — XP on break/harvest only. All node effects
-      (yield, growth, mining, vein miner, fortune, etc.) still inert.
+- [x] **Artisan complete** — all 12 nodes live: yield bonus drops,
+      crop-growth aura (randomTick rate), mining speed (BreakSpeed),
+      ore/crop vein miner (cap 16), salvager extra drops, tinkerer
+      durability mixin + anvil repair discount, fortune-like bonus
+      drops, artisan XP bonus, prospector ore X-ray pulse (reuses
+      Ore Sense client state), artificer furnace-fuel aura (accessor
+      mixin), Muscle Memory action stacks + Master Hand capstone.
 
 ### Still to build (branch-by-branch effect handlers)
 
-- [ ] Artisan node effects: harvest yield, crop growth aura, mining
-      speed, vein miner, salvager extra drop, tinkerer durability,
-      fortune, harvester XP bonus, prospector ore reveal, artificer
-      fuel, muscle memory stacks, Master Hand capstone.
 - [ ] Warrior node effects: Bloodlust, Spell Weave, Battle Momentum,
       Berserker, Executioner, Duelist crit, Tyrant capstone.
 - [ ] Survivor node effects: resistance effectiveness/degradation
@@ -117,35 +119,36 @@ Tracked in `TEXTURES_NEEDED.md` — only two placeholders remain:
 
 ---
 
-## 3. Crop & recipe audit
+## 3. Crop & recipe audit — DONE (commit 23c6451, spawn eggs later removed in 59a6844)
 
 Full review of every crop's theme, seed material and crafting recipe —
 no lazy or illogical assignments.
 
-- [ ] **Audit all crops** (`TensuraCrops.CROPS` + `MOB_CROPS`): each
+- [x] **Audit all crops** (`TensuraCrops.CROPS` + `MOB_CROPS`): each
       crop's material should match what it actually yields and what
       it's used for. Seed ingredient should be thematically/logically
       related to the crop (e.g. a metal crop shouldn't be seeded with
       an unrelated mob drop, a monster crop should use that mob's
       soul/drop, not a generic stand-in).
-- [ ] **Audit every recipe** the crops feed: seed crafting, essence
+- [x] **Audit every recipe** the crops feed: seed crafting, essence
       recipes, and downstream outputs (potions, bottles, gear materials,
-      sword/armor mats, spawn eggs, summoning items). Each output should
+      sword/armor mats, summoning items). Each output should
       pull from the crop that logically produces it — no shortcuts like
       "crop A's essence works for thing B because it was convenient."
 - [x] ~~Mob crops should feed their own mob~~ — **decided against:**
       spawn egg recipes were prototyped then removed. Principle: crops
       mirror what mobs actually drop; mobs don't drop their own eggs,
       so essences never craft spawn eggs or other non-drop items.
-- [ ] **Known issue — Hinata's swords:** two different crops currently
-      feed materials for Hinata's swords, which isn't logical. (Hinata
-      is just one example — sweep for every case where unrelated crops
-      feed the same gear/material line.) Pick the one correct crop and
-      route the recipes through it, or split them properly if two
-      distinct materials are actually intended.
-- [ ] Fixes land as edits to `TensuraCrops` defs and/or recipe JSONs;
-      remember crop `material`/`tier` are also config-overridable, so
-      audit the defaults *and* note which keys users may have changed.
+- [x] **Known issue — Hinata's swords:** resolved — only moonlight
+      essence feeds Dead End Rainbow + Holy Armaments; ruhk essence
+      feeds the Battlewill Manual. No other crop feeds those outputs.
+- [x] Fixes landed as edits to `TensuraCrops` defs and recipe JSONs;
+      config-overridable `material`/`tier` keys documented in
+      `tensuraagriculture-common.toml`.
+- [x] **Hero/boss soul jars reworked** (af7c22d): moonlight, ruhk and
+      charybdis crops need 4 single-soul jars (1 soul per jar,
+      soulRequirement=1); other mob crops keep higher soul counts as
+      intended sinks. Charybdis essence 3x3 crafts `tensura:charybdis_core`.
 
 ---
 
