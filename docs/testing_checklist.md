@@ -36,7 +36,15 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] T2 extraction yields raised 0.5 → 1.0 soul per item.
 - [ ] Cost should rise with tier: ~32 souls/seed (T2) < 48 (T3) < 64–140 (T4) < 160 (daemon). Bosses = 4 souls/seed but hard kills (intended).
 
+## Magicule Growth Core (Phase D4)
+
+- [ ] Craft: 4 Magicium Essence + 1 Awakened Supremium Growth Accelerator (shaped, `growth_core` feature toggle).
+- [ ] Place under farmland with a crop above: crop grows faster (~5 randomTicks per 10 s per core, all tiers).
+- [ ] Right-click with low/medium/high magic crystal: buffer fills (100/300/800 magicule defaults); buffer empties → growth stops.
+- [ ] Stack 5+ cores vertically: only `growth_core.max_stack` (4) stay active.
+- [ ] Buffer persists across save/reload; comparator output shows fill level.
+- [ ] Config: `vertical_range` 64, `growth_multiplier` 5, `tick_seconds` 10, `magicule_per_tick` 1.0, `buffer_size` 5000, `max_stack` 4.
+
 ## Still open
 
-- [ ] D4 Magicule Growth Core: needs in-game verification once implemented (Awakened Supremium accelerator range/growth now known from source: range 54, ~1 randomTick per 10 s).
 - [ ] Tempest Serpent tier decision (currently T2, open decision #5).

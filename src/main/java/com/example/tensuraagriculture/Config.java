@@ -65,6 +65,41 @@ public class Config {
                 .define("magicium_strict_farmland", true);
         BUILDER.pop();
 
+        BUILDER.push("growth_core");
+        BUILDER.comment("Magicule Growth Core tuning. Place the core under farmland;")
+                .comment("it randomTicks the crop above every tick_seconds. Each")
+                .comment("randomTick costs magicule_per_tick from an internal buffer")
+                .comment("refilled by right-clicking it with magic crystals.");
+        growthCoreVerticalRange = BUILDER
+                .comment("How far above the core the crop may be (Awakened Supremium")
+                .comment("accelerator reaches 54; the core goes further).")
+                .defineInRange("vertical_range", 64, 1, 256);
+        growthCoreGrowthMultiplier = BUILDER
+                .comment("Random growth ticks applied per cycle on every crop tier.")
+                .defineInRange("growth_multiplier", 5, 1, 64);
+        growthCoreTickSeconds = BUILDER
+                .comment("Seconds between growth cycles.")
+                .defineInRange("tick_seconds", 10, 1, 600);
+        growthCoreMagiculePerTick = BUILDER
+                .comment("Magicule drained from the buffer per randomTick applied.")
+                .defineInRange("magicule_per_tick", 1.0, 0.0, 100000.0);
+        growthCoreBufferSize = BUILDER
+                .comment("Maximum magicule the internal buffer can hold.")
+                .defineInRange("buffer_size", 5000.0, 1.0, 1.0E9);
+        growthCoreMaxStack = BUILDER
+                .comment("Max cores in one contiguous vertical stack that stay active.")
+                .defineInRange("max_stack", 4, 1, 16);
+        growthCoreFuelLow = BUILDER
+                .comment("Magicule added per low-quality magic crystal.")
+                .defineInRange("fuel_low_magicule", 100.0, 0.0, 1.0E9);
+        growthCoreFuelMedium = BUILDER
+                .comment("Magicule added per medium-quality magic crystal.")
+                .defineInRange("fuel_medium_magicule", 300.0, 0.0, 1.0E9);
+        growthCoreFuelHigh = BUILDER
+                .comment("Magicule added per high-quality magic crystal.")
+                .defineInRange("fuel_high_magicule", 800.0, 0.0, 1.0E9);
+        BUILDER.pop();
+
         BUILDER.push("ore_sense");
         BUILDER.comment("Ore Sense ability tuning.").push("general");
         oreSensePulseTicks = BUILDER
@@ -242,6 +277,10 @@ public class Config {
                 .comment("Enable the Hihi'Irokane Bottle (Life Seed altar material).")
                 .define("hihiirokane_bottle_enabled", true);
         featureDefaults.put("hihiirokane_bottle", true);
+        growthCoreEnabled = BUILDER
+                .comment("Enable the Magicule Growth Core block and recipe.")
+                .define("growth_core_enabled", true);
+        featureDefaults.put("growth_core", true);
         BUILDER.pop();
 
         BUILDER.push("prodigy");
@@ -356,6 +395,16 @@ public class Config {
     private static ModConfigSpec.BooleanValue lifeBottleDiminishing;
     private static ModConfigSpec.DoubleValue lifeBottleDiminishingFactor;
     private static ModConfigSpec.BooleanValue magiciumStrictFarmland;
+    private static ModConfigSpec.BooleanValue growthCoreEnabled;
+    private static ModConfigSpec.IntValue growthCoreVerticalRange;
+    private static ModConfigSpec.IntValue growthCoreGrowthMultiplier;
+    private static ModConfigSpec.IntValue growthCoreTickSeconds;
+    private static ModConfigSpec.DoubleValue growthCoreMagiculePerTick;
+    private static ModConfigSpec.DoubleValue growthCoreBufferSize;
+    private static ModConfigSpec.IntValue growthCoreMaxStack;
+    private static ModConfigSpec.DoubleValue growthCoreFuelLow;
+    private static ModConfigSpec.DoubleValue growthCoreFuelMedium;
+    private static ModConfigSpec.DoubleValue growthCoreFuelHigh;
     private static ModConfigSpec.ConfigValue<String> skillPotionDuplicateMode;
     private static ModConfigSpec.DoubleValue skillPotionMasteryPercent;
     private static ModConfigSpec.ConfigValue<java.util.List<? extends String>> skillPotionWeights;
@@ -407,6 +456,27 @@ public class Config {
     public static boolean lifeBottleDiminishingReturns() { return lifeBottleDiminishing.get(); }
     public static double lifeBottleDiminishingFactor() { return lifeBottleDiminishingFactor.get(); }
     public static boolean magiciumStrictFarmland() { return magiciumStrictFarmland.get(); }
+    public static boolean growthCoreEnabled() { return growthCoreEnabled.get(); }
+    public static int growthCoreVerticalRange() { return growthCoreVerticalRange.get(); }
+    public static int growthCoreGrowthMultiplier() { return growthCoreGrowthMultiplier.get(); }
+    public static int growthCoreTickTicks() { return growthCoreTickSeconds.get() * 20; }
+    public static double growthCoreMagiculePerTick() { return growthCoreMagiculePerTick.get(); }
+    public static double growthCoreBufferSize() { return growthCoreBufferSize.get(); }
+    public static int growthCoreMaxStack() { return growthCoreMaxStack.get(); }
+    /** Magicule a crystal item adds to the core buffer, or null if not fuel. */
+    public static Double growthCoreFuelFor(net.minecraft.world.item.Item item) {
+        net.minecraft.resources.ResourceLocation id =
+                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
+        if (id == null || !"tensura".equals(id.getNamespace())) {
+            return null;
+        }
+        return switch (id.getPath()) {
+            case "low_quality_magic_crystal" -> growthCoreFuelLow.get();
+            case "medium_quality_magic_crystal" -> growthCoreFuelMedium.get();
+            case "high_quality_magic_crystal" -> growthCoreFuelHigh.get();
+            default -> null;
+        };
+    }
     public static String skillPotionDuplicateMode() { return skillPotionDuplicateMode.get(); }
     public static boolean skillPotionLevelUpMode() { return "levelup".equalsIgnoreCase(skillPotionDuplicateMode.get()); }
     public static double skillPotionMasteryPercent() { return skillPotionMasteryPercent.get(); }
@@ -553,6 +623,7 @@ public class Config {
             case "hihiirokane_bottle" -> hihiirokaneBottleEnabled;
             case "ore_sense" -> oreSenseEnabled;
             case "prodigy" -> prodigyEnabled;
+            case "growth_core" -> growthCoreEnabled;
             default -> null;
         };
     }

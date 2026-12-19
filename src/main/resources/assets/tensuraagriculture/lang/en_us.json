@@ -127,6 +127,7 @@
   "tensuraagriculture.life_bottle.max_reached": "You can only drink %s of this bottle.",
   "item.tensuraagriculture.magicium_essence": "Magicium Essence",
   "block.tensuraagriculture.magicium_farmland": "Magicium Farmland",
+  "block.tensuraagriculture.magicule_growth_core": "Magicule Growth Core",
   "cropTier.tensuraagriculture.magicium": "Magicium",
   "crop.tensuraagriculture.skill": "Skill",
   "item.tensuraagriculture.resistance_potion": "Resistance Skill Potion",

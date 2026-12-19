@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": {
+   "item": "tensuraagriculture:magicium_essence"
+  },
+  "X": {
+   "item": "mysticalagriculture:awakened_supremium_growth_accelerator"
+  }
+ },
+ "pattern": [
+  " # ",
+  "#X#",
+  " # "
+ ],
+ "result": {
+  "id": "tensuraagriculture:magicule_growth_core",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "growth_core"
+  }
+ ]
+}

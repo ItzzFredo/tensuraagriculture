@@ -71,6 +71,8 @@ public class ModItems {
         MAGICIUM_ESSENCE = ITEMS.register("magicium_essence", () -> new Item(new Item.Properties()));
         ITEMS.register("magicium_farmland", () -> new net.minecraft.world.item.BlockItem(
                 ModBlocks.MAGICIUM_FARMLAND.get(), new Item.Properties()));
+        ITEMS.register("magicule_growth_core", () -> new net.minecraft.world.item.BlockItem(
+                ModBlocks.MAGICULE_GROWTH_CORE.get(), new Item.Properties()));
 
         for (SkillPotionItem.Kind kind : SkillPotionItem.Kind.values()) {
             SKILL_POTIONS.put(kind, ITEMS.register(kind.configName() + "_potion",
@@ -96,6 +98,9 @@ public class ModItems {
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(MAGICIUM_ESSENCE);
             event.accept(ModBlocks.MAGICIUM_FARMLAND.get().asItem());
+            if (Config.growthCoreEnabled()) {
+                event.accept(ModBlocks.MAGICULE_GROWTH_CORE.get().asItem());
+            }
             if (Config.hihiirokaneBottleAvailable()) {
                 event.accept(HIHIIROKANE_BOTTLE);
                 event.accept(HIHIIROKANE_BOTTLE_FILLED);

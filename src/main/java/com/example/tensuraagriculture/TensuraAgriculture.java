@@ -24,6 +24,7 @@ public class TensuraAgriculture {
         // Register our items (paxels) and add them to the tools creative tab
         ModItems.register(modEventBus);
         ModBlocks.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
         ModRecipes.register(modEventBus);
         LifeBottleData.register(modEventBus);
 
