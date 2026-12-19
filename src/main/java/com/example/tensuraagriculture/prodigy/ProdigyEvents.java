@@ -354,13 +354,16 @@ public final class ProdigyEvents {
     }
 
     /**
-     * Vein Miner: ores only. On a successful chance roll, flood-fills
-     * the same ore block (up to the cap) and breaks the vein.
-     * Level.destroyBlock does not fire BreakEvent, so there is no
-     * recursion.
+     * Vein Miner: ores and crops only — digging through a whole farm or
+     * ore pocket is useful, chain-mining stone is not. On a successful
+     * chance roll, flood-fills the same block (up to the cap) and breaks
+     * the vein. Level.destroyBlock does not fire BreakEvent, so there
+     * is no recursion.
      */
     private static void tryVeinMine(ServerPlayer player, BlockEvent.BreakEvent event) {
-        if (!OreSenseData.isOreBlock(event.getState())) {
+        BlockState originState = event.getState();
+        if (!OreSenseData.isOreBlock(originState)
+                && !(originState.getBlock() instanceof CropBlock)) {
             return;
         }
         double chance = ProdigyEffects.sumParam(player, "vein_miner", "chance");

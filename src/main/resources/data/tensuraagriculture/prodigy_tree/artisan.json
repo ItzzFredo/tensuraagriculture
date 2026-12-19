@@ -52,7 +52,7 @@
         "artisan_strong_arm"
       ],
       "name": "Vein Miner",
-      "desc": "Chance to vein-mine matching ore blocks",
+      "desc": "Chance to vein-mine matching ore blocks and crops",
       "effect": {
         "type": "vein_miner",
         "params": {
