@@ -225,6 +225,60 @@ public final class ProdigyData {
         return data(player).getInt("mm_stacks");
     }
 
+    // --- Battle Momentum: consecutive-hit stacks ---
+
+    /**
+     * Records a melee combat hit. Repeating within {@code windowTicks}
+     * increments the stack (capped); otherwise resets to 1.
+     * Returns the stack count after the update.
+     */
+    public static int recordCombatHit(Player player, long gameTime,
+            int windowTicks, int cap) {
+        CompoundTag d = data(player);
+        int stacks;
+        if (gameTime - d.getLong("combat_hit_time") <= windowTicks) {
+            stacks = Math.min(Math.max(1, cap), d.getInt("combat_stacks") + 1);
+        } else {
+            stacks = 1;
+        }
+        d.putLong("combat_hit_time", gameTime);
+        d.putInt("combat_stacks", stacks);
+        save(player, d);
+        return stacks;
+    }
+
+    public static int combatStacks(Player player) {
+        return data(player).getInt("combat_stacks");
+    }
+
+    // --- Spell Weave: charges granted by magic damage ---
+
+    public static long weaveExpiry(Player player) {
+        return data(player).getLong("weave_expiry");
+    }
+
+    public static int weaveCharges(Player player) {
+        return data(player).getInt("weave_charges");
+    }
+
+    public static void setWeave(Player player, long expiry, int charges) {
+        CompoundTag d = data(player);
+        d.putLong("weave_expiry", expiry);
+        d.putInt("weave_charges", charges);
+        save(player, d);
+    }
+
+    /** Consumes one Spell Weave charge if still active. */
+    public static boolean consumeWeave(Player player, long gameTime) {
+        CompoundTag d = data(player);
+        if (gameTime >= d.getLong("weave_expiry") || d.getInt("weave_charges") <= 0) {
+            return false;
+        }
+        d.putInt("weave_charges", d.getInt("weave_charges") - 1);
+        save(player, d);
+        return true;
+    }
+
     // --- Prospector reveal cooldown ---
 
     public static long prospectorReadyAt(Player player) {

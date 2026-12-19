@@ -20,6 +20,7 @@ import io.github.manasmods.manascore.skill.api.SkillAPI;
 import io.github.manasmods.manascore.skill.api.Skills;
 import io.github.manasmods.tensura.ability.TensuraSkill;
 import io.github.manasmods.tensura.ability.skill.resist.ResistSkill;
+import io.github.manasmods.tensura.damage.TensuraDamageHelper;
 import io.github.manasmods.tensura.util.SubordinateHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -226,6 +227,67 @@ public final class ProdigyEvents {
             e = proj.getOwner();
         }
         return e instanceof ServerPlayer sp ? sp : null;
+    }
+
+    /**
+     * LivingIncomingDamageEvent on the VICTIM side: when a prodigy
+     * player deals damage, apply Warrior outgoing bonuses — scoped
+     * damage %, Bloodlust, Berserker, Executioner, Battle Momentum,
+     * Spell Weave charges, Duelist crit.
+     */
+    public static void onPlayerDealDamage(LivingIncomingDamageEvent event) {
+        LivingEntity victim = event.getEntity();
+        DamageSource source = event.getSource();
+        if (victim == null || source == null) {
+            return;
+        }
+        net.minecraft.world.entity.Entity attackerEntity = source.getEntity();
+        if (attackerEntity instanceof net.minecraft.world.entity.projectile.Projectile proj
+                && proj.getOwner() != null) {
+            attackerEntity = proj.getOwner();
+        }
+        if (!(attackerEntity instanceof ServerPlayer player) || !hasProdigy(player)
+                || victim == player) {
+            return;
+        }
+
+        boolean magic = TensuraDamageHelper.isTensuraMagic(source);
+        boolean melee = !magic && TensuraDamageHelper.isPhysicalAttack(source);
+        if (!magic && !melee) {
+            return;
+        }
+
+        double mult = ProdigyEffects.outgoingDamageMultiplier(player, victim, magic);
+
+        if (melee) {
+            // Battle Momentum: stack count feeds the bonus.
+            int stacks = ProdigyEffects.recordCombatHit(player);
+            if (stacks > 0) {
+                mult += stacks * ProdigyEffects.sumParam(player, "hit_stacks", "percent") / 100.0;
+            }
+            // Spell Weave: consume a charge for the empowered hit.
+            mult += ProdigyEffects.weaveDamagePercent(player) / 100.0;
+            // Duelist crit: roll for a damage spike.
+            double crit = ProdigyEffects.critChancePercent(player);
+            if (crit > 0 && player.getRandom().nextDouble() < crit / 100.0) {
+                mult += 0.5;
+            }
+            // Bloodlust scales with missing HP (melee line).
+            mult += ProdigyEffects.missingHpDamagePercent(player) / 100.0;
+        }
+
+        // Berserker + Executioner apply to all outgoing damage.
+        mult += ProdigyEffects.berserkerDamagePercent(player) / 100.0;
+        mult += ProdigyEffects.executePercent(player, victim) / 100.0;
+
+        if (mult > 1.0) {
+            event.setAmount((float) (event.getAmount() * mult));
+        }
+
+        // Dealing Tensura magic damage arms Spell Weave for the next attack.
+        if (magic) {
+            ProdigyEffects.triggerWeave(player);
+        }
     }
 
     /** LivingDamageEvent.Post: reflect damage (Unbreakable) etc. */

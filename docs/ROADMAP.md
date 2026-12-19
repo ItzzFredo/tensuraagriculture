@@ -65,10 +65,17 @@ Head Start, Hard Lessons, toggle). The talent tree is the last stub.
       resistance learning), Second Wind, Unbreakable reflect. Still
       inert: resistance-effectiveness %, degradation reduction,
       nullification chance, scar-tissue resistance bonus.
-- [x] **Warrior partial** — Battle Spirit/Aggressive/Elemental (attrs +
-      event damage), Arcane Armor, Duelist attack speed. Still inert:
-      Bloodlust, Spell Weave, Battle Momentum, Berserker, Executioner,
-      Tyrant extras, crit chance.
+- [x] **Warrior complete** — all 12 nodes live via a new outgoing-
+      damage hook (`onPlayerDealDamage` on LivingIncomingDamageEvent,
+      melee = `TensuraDamageHelper.isPhysicalAttack`, magic =
+      `isTensuraMagic`): Battle Spirit/Elemental scoped mastery &
+      damage, Aggressive melee attr, Bloodlust missing-HP scaling,
+      Aura Flow, Spell Weave (magic hit arms next melee attack,
+      charge consumption), Battle Momentum hit stacks (5s window),
+      Berserker low-HP damage + MAGIC_COST_MULTIPLIER aura discount,
+      Arcane Armor, Executioner execute threshold, Duelist attack
+      speed + crit rolls, Tyrant capstone (battlewill mastery, cap
+      20 momentum, double weave).
 - [x] **Mentor partial** — Shared Lessons (mastery sharing implemented),
       Natural Leader/Pack Tactics damage math. Still inert: most ally
       auras/buffs, cooldown reduction, Iron Legion, Teacher, Legend.
@@ -82,8 +89,6 @@ Head Start, Hard Lessons, toggle). The talent tree is the last stub.
 
 ### Still to build (branch-by-branch effect handlers)
 
-- [ ] Warrior node effects: Bloodlust, Spell Weave, Battle Momentum,
-      Berserker, Executioner, Duelist crit, Tyrant capstone.
 - [ ] Survivor node effects: resistance effectiveness/degradation
       (need Tensura resistance-calc hook), nullification chance,
       scar-tissue resistance bonus.

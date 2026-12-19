@@ -124,7 +124,8 @@ public final class ProdigyEffects {
         for (ProdigyNode n : unlockedNodes(entity)) {
             String type = n.effectType();
             if (!type.equals("mastery_gain") && !type.equals("mastery_and_learning")
-                    && !type.equals("capstone_scholar")) {
+                    && !type.equals("capstone_scholar")
+                    && !type.equals("capstone_warrior")) {
                 continue;
             }
             JsonObject p = n.params();
@@ -132,7 +133,9 @@ public final class ProdigyEffects {
             if (pct == 0) {
                 continue;
             }
-            String scope = p.has("scope") ? p.get("scope").getAsString() : "all";
+            // capstone_warrior's mastery bonus is battlewill-scoped.
+            String scope = type.equals("capstone_warrior") ? "battlewill"
+                    : p.has("scope") ? p.get("scope").getAsString() : "all";
             if ((!includeAll && scope.equals("all"))
                     || (!scope.equals("all") && !scopeMatches(scope, skill, instance))) {
                 continue;
@@ -148,6 +151,8 @@ public final class ProdigyEffects {
             case "mastery_and_learning" -> n.params().has("mastery_percent")
                     ? n.params().get("mastery_percent").getAsDouble() : 0;
             case "capstone_scholar" -> n.params().has("mastery")
+                    ? n.params().get("mastery").getAsDouble() : 0;
+            case "capstone_warrior" -> n.params().has("mastery")
                     ? n.params().get("mastery").getAsDouble() : 0;
             default -> 0;
         };
@@ -329,6 +334,30 @@ public final class ProdigyEffects {
                 sumParam(player, "regen_percent", "aura"));
         applyPercent(player, TensuraAttributes.MAGICULE_REGENERATION_MULTIPLIER, "magicule_regen",
                 sumParam(player, "regen_percent", "magicule"));
+
+        // Berserker: -aura cost while below the HP threshold. Recomputed
+        // ~once per second by the skill tick, so it tracks HP with a
+        // small delay. aura_cost is stored negative (e.g. -20).
+        double auraCostPct = 0;
+        for (ProdigyNode n : nodesOfType(player, "berserker")) {
+            JsonObject p = n.params();
+            double threshold = p.has("threshold") ? p.get("threshold").getAsDouble() : 30;
+            if (player.getHealth() / player.getMaxHealth() * 100.0 < threshold
+                    && p.has("aura_cost")) {
+                auraCostPct += p.get("aura_cost").getAsDouble();
+            }
+        }
+        ResourceLocation auraCostId = ResourceLocation.fromNamespaceAndPath(
+                TensuraAgriculture.MODID, "prodigy_node_aura_cost");
+        AttributeInstance costInst = player.getAttribute(TensuraAttributes.MAGIC_COST_MULTIPLIER);
+        if (costInst != null) {
+            if (Math.abs(auraCostPct) < 0.0001) {
+                costInst.removeModifier(auraCostId);
+            } else {
+                costInst.addOrReplacePermanentModifier(new AttributeModifier(auraCostId,
+                        auraCostPct / 100.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            }
+        }
     }
 
     private static int countMasteredResistances(Player player) {
@@ -382,6 +411,7 @@ public final class ProdigyEffects {
         removeTag(player, TensuraAttributes.AURA_GAIN, "aura_gain");
         removeTag(player, TensuraAttributes.AURA_REGENERATION_MULTIPLIER, "aura_regen");
         removeTag(player, TensuraAttributes.MAGICULE_REGENERATION_MULTIPLIER, "magicule_regen");
+        removeTag(player, TensuraAttributes.MAGIC_COST_MULTIPLIER, "aura_cost");
     }
 
     private static void removeTag(LivingEntity entity, Holder<Attribute> attribute, String tag) {
@@ -545,6 +575,103 @@ public final class ProdigyEffects {
                 }
             }
         }
+    }
+
+    // ---------- Warrior ----------
+
+    /**
+     * Battle Momentum: records a melee hit and returns the stack count.
+     * Window is fixed at 100 ticks (5s) between consecutive hits.
+     */
+    public static int recordCombatHit(Player player) {
+        if (sumParam(player, "hit_stacks", "percent") <= 0) {
+            return 0;
+        }
+        int cap = (int) sumParam(player, "hit_stacks", "cap");
+        int capOverride = (int) sumParam(player, "capstone_warrior", "momentum_cap");
+        if (capOverride > 0) {
+            cap = capOverride;
+        }
+        return ProdigyData.recordCombatHit(player, player.level().getGameTime(),
+                100, cap > 0 ? cap : 10);
+    }
+
+    /** Momentum damage bonus percent = stacks * percent. */
+    public static double momentumDamagePercent(Player player) {
+        int stacks = ProdigyData.combatStacks(player);
+        return stacks * sumParam(player, "hit_stacks", "percent");
+    }
+
+    /** Bloodlust: +% damage scaling with missing HP, full bonus at cap% missing. */
+    public static double missingHpDamagePercent(Player player) {
+        double pct = sumParam(player, "missing_hp_damage", "percent");
+        double cap = sumParam(player, "missing_hp_damage", "cap");
+        if (pct <= 0 || cap <= 0) {
+            return 0;
+        }
+        double missing = 1.0 - player.getHealth() / player.getMaxHealth();
+        return pct * Math.min(1.0, missing / (cap / 100.0));
+    }
+
+    /** Berserker: +% damage while below the HP threshold. */
+    public static double berserkerDamagePercent(Player player) {
+        double pct = 0;
+        for (ProdigyNode n : nodesOfType(player, "berserker")) {
+            JsonObject p = n.params();
+            double threshold = p.has("threshold") ? p.get("threshold").getAsDouble() : 30;
+            if (player.getHealth() / player.getMaxHealth() * 100.0 < threshold
+                    && p.has("damage")) {
+                pct += p.get("damage").getAsDouble();
+            }
+        }
+        return pct;
+    }
+
+    /** Executioner: +% damage against targets below the HP threshold. */
+    public static double executePercent(Player player, LivingEntity target) {
+        double pct = 0;
+        for (ProdigyNode n : nodesOfType(player, "execute")) {
+            JsonObject p = n.params();
+            double threshold = p.has("threshold") ? p.get("threshold").getAsDouble() : 25;
+            if (target.getHealth() / target.getMaxHealth() * 100.0 < threshold
+                    && p.has("damage")) {
+                pct += p.get("damage").getAsDouble();
+            }
+        }
+        return pct;
+    }
+
+    /** Duelist: +% crit chance (rolled as bonus damage in combat). */
+    public static double critChancePercent(Player player) {
+        return sumParam(player, "attack_speed_crit", "crit");
+    }
+
+    /**
+     * Spell Weave: called when the player deals Tensura magic damage.
+     * Grants charges (1, or capstone weave_chains) for the next attack.
+     */
+    public static void triggerWeave(Player player) {
+        if (sumParam(player, "next_attack_bonus", "percent") <= 0) {
+            return;
+        }
+        long duration = (long) sumParam(player, "next_attack_bonus", "duration");
+        int chains = (int) sumParam(player, "capstone_warrior", "weave_chains");
+        ProdigyData.setWeave(player, player.level().getGameTime() + Math.max(20, duration),
+                Math.max(1, chains));
+    }
+
+    /**
+     * Spell Weave: consumes a charge if active and returns the damage
+     * bonus percent (0 when unavailable).
+     */
+    public static double weaveDamagePercent(Player player) {
+        if (sumParam(player, "next_attack_bonus", "percent") <= 0) {
+            return 0;
+        }
+        if (!ProdigyData.consumeWeave(player, player.level().getGameTime())) {
+            return 0;
+        }
+        return sumParam(player, "next_attack_bonus", "percent");
     }
 
     // ---------- lifecycle ----------
