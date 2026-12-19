@@ -24,6 +24,7 @@ public class TensuraAgriculture {
         // Register our items (paxels) and add them to the tools creative tab
         ModItems.register(modEventBus);
         ModRecipes.register(modEventBus);
+        LifeBottleData.register(modEventBus);
 
         // Recipe condition: {"type":"tensuraagriculture:feature_enabled","feature":"..."}
         // reads our COMMON config so disabled features hide their recipes.

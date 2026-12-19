@@ -124,6 +124,7 @@
   "tensuraagriculture.life_bottle.ep.tooltip": "Drink to permanently increase your max EP by %s.",
   "tensuraagriculture.life_bottle.magicule.tooltip": "Drink to permanently increase your max Magicule by %s.",
   "tensuraagriculture.life_bottle.aura.tooltip": "Drink to permanently increase your max Aura by %s.",
+  "tensuraagriculture.life_bottle.max_reached": "You can only drink %s of this bottle.",
   "crop.tensuraagriculture.skill": "Skill",
   "item.tensuraagriculture.resistance_potion": "Resistance Skill Potion",
   "item.tensuraagriculture.intrinsic_potion": "Intrinsic Skill Potion",

@@ -18,6 +18,7 @@ public class Config {
 
     public static final Map<String, CropSettings> crops = new LinkedHashMap<>();
     private static final Map<String, ModConfigSpec.ConfigValue<String>> skillPotionCatalysts = new LinkedHashMap<>();
+    private static final Map<String, ModConfigSpec.IntValue> skillPotionEssenceCounts = new LinkedHashMap<>();
     private static final Map<String, ModConfigSpec.ConfigValue<java.util.List<? extends String>>> skillPotionBlacklists = new LinkedHashMap<>();
     private static final Map<SkillPotionItem.Kind, ModConfigSpec.BooleanValue> potionEnabled =
             new java.util.EnumMap<>(SkillPotionItem.Kind.class);
@@ -93,6 +94,14 @@ public class Config {
         lifeBottleBoost = BUILDER
                 .comment("Stat multiplier applied by the EP/Magicule/Aura bottles (1.1 = +10%).")
                 .defineInRange("boost_multiplier", 1.1, 1.0, 100.0);
+        lifeBottleMaxPerType = BUILDER
+                .comment("Max drinks per bottle type per player (0 = unlimited). The counter is")
+                .comment("stored in player data and survives death. Creative mode bypasses it.")
+                .defineInRange("max_per_type", 0, 0, 1000000);
+        lifeBottleDiminishing = BUILDER
+                .comment("When true, each extra drink of the same bottle type halves the")
+                .comment("boost increment, so repeated drinks stop compounding.")
+                .define("diminishing_returns", false);
         BUILDER.pop();
         BUILDER.pop();
 
@@ -112,6 +121,16 @@ public class Config {
             skillPotionCatalysts.put(kind, BUILDER
                     .comment("Catalyst item id for the " + kind + " potion.")
                     .define(kind + "_catalyst", SkillPotionItem.Kind.defaultCatalyst(kind)));
+        }
+        BUILDER.pop();
+
+        BUILDER.push("essence_counts");
+        BUILDER.comment("Skill essence items required per potion, next to one catalyst.",
+                "The crafting grid holds 9 slots, so 8 essences + 1 catalyst is the maximum.");
+        for (String kind : SkillPotionItem.Kind.configNames()) {
+            skillPotionEssenceCounts.put(kind, BUILDER
+                    .comment("Essence count for the " + kind + " potion.")
+                    .defineInRange(kind, SkillPotionItem.Kind.defaultEssenceCount(kind), 0, 64));
         }
         BUILDER.pop();
 
@@ -312,6 +331,8 @@ public class Config {
     private static ModConfigSpec.IntValue oreSenseOresToLearn;
     private static ModConfigSpec.DoubleValue lifeBottleEpCost;
     private static ModConfigSpec.DoubleValue lifeBottleBoost;
+    private static ModConfigSpec.IntValue lifeBottleMaxPerType;
+    private static ModConfigSpec.BooleanValue lifeBottleDiminishing;
     private static ModConfigSpec.ConfigValue<String> skillPotionDuplicateMode;
     private static ModConfigSpec.DoubleValue skillPotionMasteryPercent;
     private static ModConfigSpec.ConfigValue<java.util.List<? extends String>> skillPotionWeights;
@@ -359,6 +380,8 @@ public class Config {
     public static int oreSenseOresToLearn() { return oreSenseOresToLearn.get(); }
     public static double lifeBottleEpCost() { return lifeBottleEpCost.get(); }
     public static double lifeBottleBoost() { return lifeBottleBoost.get(); }
+    public static int lifeBottleMaxPerType() { return lifeBottleMaxPerType.get(); }
+    public static boolean lifeBottleDiminishingReturns() { return lifeBottleDiminishing.get(); }
     public static String skillPotionDuplicateMode() { return skillPotionDuplicateMode.get(); }
     public static boolean skillPotionLevelUpMode() { return "levelup".equalsIgnoreCase(skillPotionDuplicateMode.get()); }
     public static double skillPotionMasteryPercent() { return skillPotionMasteryPercent.get(); }
@@ -406,6 +429,10 @@ public class Config {
     public static int spiritMediumWeight() { return spiritMediumWeight.get(); }
     public static int spiritGreaterWeight() { return spiritGreaterWeight.get(); }
     public static String skillPotionCatalyst(String kind) { return skillPotionCatalysts.get(kind).get(); }
+    public static int skillPotionEssenceCount(String kind) {
+        var v = skillPotionEssenceCounts.get(kind);
+        return v == null ? SkillPotionItem.Kind.defaultEssenceCount(kind) : v.get();
+    }
     public static java.util.List<? extends String> skillPotionBlacklist(String kind) {
         var v = skillPotionBlacklists.get(kind);
         return v == null ? java.util.List.of() : v.get();

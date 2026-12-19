@@ -78,7 +78,7 @@ public class SkillPotionRecipe implements CraftingRecipe {
                 return false;
             }
         }
-        return essence == 1 && cat == 1;
+        return essence == Config.skillPotionEssenceCount(kind.configName()) && cat == 1;
     }
 
     @Override

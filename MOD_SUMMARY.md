@@ -75,7 +75,8 @@ All settings live in `config/tensuraagriculture-common.toml`:
 
 - **`[crops.<name>]`** — per-crop `enabled`, `tier`, and `material` overrides (35 crops; `life` defaults to disabled)
 - **`[ore_sense.general]`** — pulse duration, cooldowns, radii, pick limits, magicule costs, mastery divisor, scan interval, ores-to-learn
-- **`[life_bottles.general]`** — bottle EP cost and stat boost multiplier
+- **`[life_bottles.general]`** — bottle EP cost, stat boost multiplier, optional per-type drink cap and diminishing returns
+- **`[skill_potions.essence_counts]`** — skill essence required per potion kind (catalysts live in `[skill_potions.catalysts]`). Note: JEI/recipe viewers show a single essence icon; the real recipe needs the configured count plus one catalyst.
 
 Ore Sense progress is wiped automatically when the skill is removed.
 

@@ -45,3 +45,24 @@ dated file; this index links them all.
   Skill.getSkillIcon() hardcodes tensura namespace (overrode
   getSkillIcon in ProdigySkill).
 - ALL 60 talent-tree nodes now implemented. Tree feature-complete.
+
+## Audit rework — Phase A (commit be3bee1) + Phase C
+- Plan v2 saved to docs/AUDIT_REWORK_PLAN.md (owner corrections: C before
+  D, D split into D1-D3 then Growth Core, chestplate count fix confirmed).
+- A1 pure_magisteel essence recipe; A2 seven unique stop-gap shapes;
+  A3 crop: conditions on 105 recipes via tools/add_crop_conditions.py
+  (silver_ingot_from_essence exempt); A5 potion conditions.
+- A4 Gear Evolution: 36 addon chains (shears/bow/crossbow/fishing_rod/
+  scythe/sickle x 6 tiers), MA_PIECES + mining_ep_tools extended,
+  GearFishingEp ItemFishedEvent handler (GE has no fishing EP source;
+  writes tensura:ep/max_ep components, config gear_evolution.
+  fishing_ep_per_catch=5, gated on gearevolution loaded).
+- C1 skill potion essence counts now config-driven
+  (skill_potions.essence_counts.<kind>; defaults 1/2/2/3/3/3/4/8 by
+  kind); SkillPotionRecipe.matches sums essence stacks.
+- C2 life bottle cap: life_bottles.max_per_type (0=unlimited, off by
+  default) + diminishing_returns (halves boost increment per prior
+  drink); counters in NeoForge attachment LifeBottleData.COUNTS with
+  copyOnDeath; creative bypasses.
+- In-game check pending: 7 reshaped recipes + pure magisteel, crop
+  toggle reload, inferium shears EP, fishing rod EP + evolution.

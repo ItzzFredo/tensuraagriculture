@@ -115,6 +115,18 @@ public class SkillPotionItem extends Item {
                 default -> "minecraft:stick";
             };
         }
+
+        /** Skill essence items required per potion, next to one catalyst. */
+        public static int defaultEssenceCount(String configName) {
+            return switch (configName) {
+                case "common" -> 1;
+                case "resistance", "intrinsic", "magic", "battlewill" -> 2;
+                case "extra", "spiritual", "mastery" -> 3;
+                case "unique" -> 4;
+                case "ultimate" -> 8;
+                default -> 1;
+            };
+        }
     }
 
     private final Kind kind;

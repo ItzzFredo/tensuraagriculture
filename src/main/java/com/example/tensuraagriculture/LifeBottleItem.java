@@ -44,6 +44,13 @@ public class LifeBottleItem extends Item {
         if (!Config.lifeBottleEnabled(type)) {
             return InteractionResultHolder.pass(player.getItemInHand(hand));
         }
+        int max = Config.lifeBottleMaxPerType();
+        if (max > 0 && !player.isCreative()
+                && LifeBottleData.drinks(player, type) >= max) {
+            player.displayClientMessage(Component.translatable(
+                    "tensuraagriculture.life_bottle.max_reached", max), true);
+            return InteractionResultHolder.pass(player.getItemInHand(hand));
+        }
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(player.getItemInHand(hand));
     }
@@ -52,10 +59,10 @@ public class LifeBottleItem extends Item {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
         if (!level.isClientSide && entity instanceof Player player
                 && Config.lifeBottleEnabled(type)) {
-            apply(player);
+            double boost = apply(player);
             player.displayClientMessage(Component.translatable(type.messageKey,
                     String.format(java.util.Locale.ROOT, "%.0f%%",
-                            (Config.lifeBottleBoost() - 1.0) * 100.0)), true);
+                            (boost - 1.0) * 100.0)), true);
         }
         if (!entity.hasInfiniteMaterials()) {
             stack.shrink(1);
@@ -63,13 +70,32 @@ public class LifeBottleItem extends Item {
         return stack;
     }
 
-    private void apply(Player player) {
-        applyBoost(player, type);
+    /** Boost for the next drink: full configured boost, or halved per prior drink. */
+    private double effectiveBoost(Player player) {
+        double boost = Config.lifeBottleBoost();
+        if (!Config.lifeBottleDiminishingReturns() || player.isCreative()) {
+            return boost;
+        }
+        return 1.0 + (boost - 1.0) * Math.pow(0.5, LifeBottleData.drinks(player, type));
     }
 
-    /** Applies the configured permanent boost for the given bottle type. */
+    /** Applies the boost and records the drink; returns the boost used. */
+    private double apply(Player player) {
+        double boost = effectiveBoost(player);
+        if (!player.isCreative()) {
+            LifeBottleData.recordDrink(player, type);
+        }
+        applyBoost(player, type, boost);
+        return boost;
+    }
+
+    /** Applies a stat boost for the given bottle type. */
     public static void applyBoost(Player player, Type type) {
-        double boost = Config.lifeBottleBoost();
+        applyBoost(player, type, Config.lifeBottleBoost());
+    }
+
+    /** Applies the given stat multiplier for the bottle type. */
+    public static void applyBoost(Player player, Type type, double boost) {
         switch (type) {
             case EP -> EnergyHelper.multiplyMaxEP(player, boost);
             case MAGICULE -> EnergyHelper.setMaxMagicule(player,
