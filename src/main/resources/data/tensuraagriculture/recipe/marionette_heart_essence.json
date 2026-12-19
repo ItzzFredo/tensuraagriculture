@@ -1,17 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "#": {
-      "item": "mysticalagriculture:marionette_heart_essence"
-    }
-  },
-  "pattern": [
-    "##",
-    "##"
-  ],
-  "result": {
-    "id": "tensura:marionette_heart",
-    "count": 1
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": {
+   "item": "mysticalagriculture:marionette_heart_essence"
   }
+ },
+ "pattern": [
+  "##",
+  "##"
+ ],
+ "result": {
+  "id": "tensura:marionette_heart",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:marionette_heart"
+  }
+ ]
 }

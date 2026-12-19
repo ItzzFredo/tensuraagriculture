@@ -1,10 +1,16 @@
 {
-  "type": "mysticalagriculture:soul_extraction",
-  "input": {
-    "item": "tensura:insectar_carapace"
-  },
-  "result": {
-    "type": "tensuraagriculture:soul_insectar",
-    "souls": 0.5
+ "type": "mysticalagriculture:soul_extraction",
+ "input": {
+  "item": "tensura:insectar_carapace"
+ },
+ "result": {
+  "type": "tensuraagriculture:soul_insectar",
+  "souls": 0.5
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:insectar"
   }
+ ]
 }

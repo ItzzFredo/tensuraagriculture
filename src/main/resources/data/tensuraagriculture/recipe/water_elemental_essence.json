@@ -1,17 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "#": {
-      "item": "mysticalagriculture:water_elemental_essence"
-    }
-  },
-  "pattern": [
-    "###",
-    "###"
-  ],
-  "result": {
-    "id": "tensura:water_elemental_shard",
-    "count": 1
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": {
+   "item": "mysticalagriculture:water_elemental_essence"
   }
+ },
+ "pattern": [
+  "###",
+  "###"
+ ],
+ "result": {
+  "id": "tensura:water_elemental_shard",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:water_elemental"
+  }
+ ]
 }

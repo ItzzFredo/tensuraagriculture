@@ -1,10 +1,16 @@
 {
-  "type": "mysticalagriculture:soul_extraction",
-  "input": {
-    "item": "tensura:dragon_peacock_feather"
-  },
-  "result": {
-    "type": "tensuraagriculture:soul_dragon_peacock",
-    "souls": 1.0
+ "type": "mysticalagriculture:soul_extraction",
+ "input": {
+  "item": "tensura:dragon_peacock_feather"
+ },
+ "result": {
+  "type": "tensuraagriculture:soul_dragon_peacock",
+  "souls": 1.0
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:dragon_peacock"
   }
+ ]
 }

@@ -1,4 +1,14 @@
 {
   "type": "tensuraagriculture:skill_potion",
-  "potion": "magic"
+  "potion": "magic",
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "potion:magic"
+    },
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "crop:skill"
+    }
+  ]
 }

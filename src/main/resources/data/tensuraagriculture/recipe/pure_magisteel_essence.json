@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": {
+   "item": "mysticalagriculture:pure_magisteel_essence"
+  }
+ },
+ "pattern": [
+  "###",
+  "#.#",
+  "##."
+ ],
+ "result": {
+  "id": "tensura:pure_magisteel_ingot",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:pure_magisteel"
+  }
+ ]
+}

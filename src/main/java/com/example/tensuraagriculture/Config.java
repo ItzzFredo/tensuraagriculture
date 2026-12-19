@@ -287,6 +287,16 @@ public class Config {
                 .comment("Seconds between Second Wind triggers.")
                 .defineInRange("second_wind_cooldown_seconds", 300, 0, 86400);
         BUILDER.pop();
+
+        BUILDER.push("gear_evolution");
+        BUILDER.comment("Gear Evolution integration tuning.");
+        fishingEpPerCatch = BUILDER
+                .comment("EP granted to a fishing rod per catch. Gear Evolution has no")
+                .comment("fishing EP source, so rods chained through addon_chains would")
+                .comment("otherwise never gain EP. Only applies while Gear Evolution is")
+                .comment("installed and the rod carries EP components.")
+                .defineInRange("fishing_ep_per_catch", 5.0, 0.0, 100000.0);
+        BUILDER.pop();
     }
 
     private static ModConfigSpec.IntValue oreSensePulseTicks;
@@ -313,6 +323,7 @@ public class Config {
     private static ModConfigSpec.BooleanValue paxelsEnabled;
     private static ModConfigSpec.BooleanValue hihiirokaneBottleEnabled;
     private static ModConfigSpec.BooleanValue prodigyEnabled;
+    private static ModConfigSpec.DoubleValue fishingEpPerCatch;
     private static ModConfigSpec.DoubleValue prodigyMaxMasteryMultiplier;
     private static ModConfigSpec.DoubleValue prodigyMaxResistanceBonus;
     private static ModConfigSpec.BooleanValue prodigyNullificationEnabled;
@@ -424,6 +435,7 @@ public class Config {
         return hihiirokaneBottleEnabled() && cropEnabled("life");
     }
     public static boolean prodigyEnabled() { return prodigyEnabled.get(); }
+    public static double fishingEpPerCatch() { return fishingEpPerCatch.get(); }
     public static double prodigyMaxMasteryMultiplier() { return prodigyMaxMasteryMultiplier.get(); }
     public static double prodigyMaxResistanceBonus() { return prodigyMaxResistanceBonus.get(); }
     public static boolean prodigyNullificationEnabled() { return prodigyNullificationEnabled.get(); }

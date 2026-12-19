@@ -143,6 +143,13 @@ public class TensuraAgriculture {
                     .addListener(com.example.tensuraagriculture.ore.OreSenseEvents::onPlayerChangedDimension);
         }
 
+        // Gear Evolution has no fishing EP source; rods chained through our
+        // addon_chains would never gain EP without this.
+        if (net.neoforged.fml.ModList.get().isLoaded("gearevolution")) {
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(GearFishingEp::onItemFished);
+        }
+
         // /tensuraagriculture admin & testing commands.
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                 .addListener(com.example.tensuraagriculture.command.TensuraAgricultureCommand::register);

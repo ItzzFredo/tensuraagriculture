@@ -1,10 +1,16 @@
 {
-  "type": "mysticalagriculture:soul_extraction",
-  "input": {
-    "item": "tensura:raw_serpent_meat"
-  },
-  "result": {
-    "type": "tensuraagriculture:soul_tempest_serpent",
-    "souls": 0.5
+ "type": "mysticalagriculture:soul_extraction",
+ "input": {
+  "item": "tensura:raw_serpent_meat"
+ },
+ "result": {
+  "type": "tensuraagriculture:soul_tempest_serpent",
+  "souls": 0.5
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:tempest_serpent"
   }
+ ]
 }

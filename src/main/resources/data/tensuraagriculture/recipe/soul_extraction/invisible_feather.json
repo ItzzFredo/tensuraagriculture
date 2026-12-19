@@ -1,10 +1,16 @@
 {
-  "type": "mysticalagriculture:soul_extraction",
-  "input": {
-    "item": "tensura:invisible_feather"
-  },
-  "result": {
-    "type": "tensuraagriculture:soul_one_eyed_owl",
-    "souls": 1.0
+ "type": "mysticalagriculture:soul_extraction",
+ "input": {
+  "item": "tensura:invisible_feather"
+ },
+ "result": {
+  "type": "tensuraagriculture:soul_one_eyed_owl",
+  "souls": 1.0
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:one_eyed_owl"
   }
+ ]
 }

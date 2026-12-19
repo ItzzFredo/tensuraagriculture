@@ -1,17 +1,23 @@
 {
-  "type": "minecraft:crafting_shaped",
-  "category": "misc",
-  "key": {
-    "#": {
-      "item": "mysticalagriculture:low_magisteel_essence"
-    }
-  },
-  "pattern": [
-    "##",
-    "# "
-  ],
-  "result": {
-    "id": "tensura:low_magisteel_ingot",
-    "count": 1
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": {
+   "item": "mysticalagriculture:low_magisteel_essence"
   }
+ },
+ "pattern": [
+  "##",
+  "# "
+ ],
+ "result": {
+  "id": "tensura:low_magisteel_ingot",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:low_magisteel"
+  }
+ ]
 }

@@ -46,7 +46,8 @@ public final class EvolutionEnchants {
     /** Mystical Agriculture/Agradditions gear piece suffixes. */
     private static final Set<String> MA_PIECES = Set.of(
             "sword", "pickaxe", "shovel", "axe", "hoe",
-            "helmet", "chestplate", "leggings", "boots", "paxel");
+            "helmet", "chestplate", "leggings", "boots", "paxel",
+            "shears", "bow", "crossbow", "fishing_rod", "scythe", "sickle");
 
     /**
      * Maps an essence tier onto Tensura's signature enchants, mirroring the
