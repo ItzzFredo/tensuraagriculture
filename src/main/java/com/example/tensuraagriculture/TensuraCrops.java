@@ -132,15 +132,15 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
 
             new MobCropDef("pegacorn",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:pegacorn",                          35, 0xFFD700, true),
             new MobCropDef("basilisk",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:basilisk",                          35, 0x228B22, true),
-            new MobCropDef("charybdis",       CropTier.FOUR,  0xFFFFFF, "soul:tensura:charybdis",                         35, 0x20B2AA, true),
+            new MobCropDef("charybdis",       CropTier.FOUR,  0xFFFFFF, "soul:tensura:charybdis",                         1, 0x20B2AA, true),
             new MobCropDef("orc",             CropTier.FOUR,  0xFFFFFF, "soul:tensura:orc+tensura:orc_disaster+tensura:orc_lord", 35, 0x228B22, true),
 
             new MobCropDef("daemon",          CropTier.FIVE,  0xFFFFFF, "soul:tensura:lesser_daemon+tensura:greater_daemon+tensura:arch_daemon", 60, 0x800080, true),
 
             // Hero gear crops: seeds are soul jars of the hero themselves.
             // Essences craft their signature weapons/armor (see recipes).
-            new MobCropDef("moonlight",       CropTier.FIVE,  0xFFFFFF, "soul:tensura:hinata_sakaguchi",      4, 0xFFFFE0, true),
-            new MobCropDef("ruhk",            CropTier.FIVE,  0xFFFFFF, "soul:tensura:gazel_dwargo",          4, 0x8B4513, true)
+            new MobCropDef("moonlight",       CropTier.FIVE,  0xFFFFFF, "soul:tensura:hinata_sakaguchi",      1, 0xFFFFE0, true),
+            new MobCropDef("ruhk",            CropTier.FIVE,  0xFFFFFF, "soul:tensura:gazel_dwargo",          1, 0x8B4513, true)
     );
 
     /** Every crop definition (resource + mob) for config generation. */
