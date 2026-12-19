@@ -279,6 +279,18 @@ public final class ProdigyData {
         return true;
     }
 
+    // --- Mentor: last combat time (Tactician aura) ---
+
+    public static long lastCombatTime(Player player) {
+        return data(player).getLong("last_combat");
+    }
+
+    public static void markCombat(Player player, long gameTime) {
+        CompoundTag d = data(player);
+        d.putLong("last_combat", gameTime);
+        save(player, d);
+    }
+
     // --- Prospector reveal cooldown ---
 
     public static long prospectorReadyAt(Player player) {

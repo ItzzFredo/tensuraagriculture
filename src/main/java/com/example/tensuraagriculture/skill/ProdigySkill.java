@@ -178,6 +178,8 @@ public class ProdigySkill extends Skill {
             }
             // Artisan auras (crop growth, furnace fuel) tick ~once per second.
             ProdigyEffects.tickArtisanAuras(sp);
+            // Mentor auras grant buffs to nearby allies ~once per second.
+            com.example.tensuraagriculture.prodigy.MentorAuras.tickMentor(sp);
         }
         ProdigyEffects.refreshAttributes(player);
     }

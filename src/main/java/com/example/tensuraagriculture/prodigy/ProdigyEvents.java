@@ -65,6 +65,8 @@ public final class ProdigyEvents {
         if (!(event.getEntity() instanceof ServerPlayer player) || !hasProdigy(player)) {
             return;
         }
+        // Tactician: being hit counts as combat for the mentor aura.
+        ProdigyData.markCombat(player, player.level().getGameTime());
         DamageSource source = event.getSource();
         if (source == null || player.isInvulnerableTo(source)) {
             return;
@@ -191,6 +193,14 @@ public final class ProdigyEvents {
                 ProdigyData.recordKiller(player, ProdigyData.damageKey(source));
             }
         }
+        // Mentor: Iron Legion revive — cancel death once, revive at HP%.
+        if (!(victim instanceof Player)) {
+            double reviveHp = MentorAuras.legionReviveHp(victim);
+            if (reviveHp > 0) {
+                event.setCanceled(true);
+                victim.setHealth((float) (victim.getMaxHealth() * reviveHp / 100.0));
+            }
+        }
         // Warrior XP: player kill credit. Any non-player living victim counts
         // (Tensura mobs are all Mob subclasses, but bosses/parts may differ).
         if (!(victim instanceof Player)) {
@@ -230,6 +240,23 @@ public final class ProdigyEvents {
     }
 
     /**
+     * LivingIncomingDamageEvent for ANY victim: Mentor Iron Legion
+     * damage reduction when the victim is a mentor's ally/subordinate.
+     */
+    public static void onAllyIncomingDamage(LivingIncomingDamageEvent event) {
+        LivingEntity victim = event.getEntity();
+        DamageSource source = event.getSource();
+        if (victim == null || source == null || victim.isInvulnerableTo(source)) {
+            return;
+        }
+        double reduction = MentorAuras.allyDefenseReduction(victim);
+        if (reduction > 0) {
+            event.setAmount((float) (event.getAmount()
+                    * (1.0 - Math.min(90.0, reduction) / 100.0)));
+        }
+    }
+
+    /**
      * LivingIncomingDamageEvent on the VICTIM side: when a prodigy
      * player deals damage, apply Warrior outgoing bonuses — scoped
      * damage %, Bloodlust, Berserker, Executioner, Battle Momentum,
@@ -250,6 +277,8 @@ public final class ProdigyEvents {
                 || victim == player) {
             return;
         }
+        // Tactician: dealing damage counts as combat for the mentor aura.
+        ProdigyData.markCombat(player, player.level().getGameTime());
 
         boolean magic = TensuraDamageHelper.isTensuraMagic(source);
         boolean melee = !magic && TensuraDamageHelper.isPhysicalAttack(source);
@@ -553,6 +582,18 @@ public final class ProdigyEvents {
             ManasSkillInstance instance, LivingEntity entity, int mode,
             double baseIncrement, Changeable<Double> changeable) {
         if (!(entity instanceof ServerPlayer player) || !hasProdigy(player)) {
+            // Mentor Teacher aura: allies near a mastered mentor learn
+            // skills faster. Prodigy players use their own bonuses.
+            double allyPct = MentorAuras.learningBonusPercent(entity);
+            if (allyPct > 0 && changeable.get() != null
+                    && instance.getMastery() < 0) {
+                double old = instance.getMastery();
+                double delta = changeable.get() - old;
+                if (delta < 0) {
+                    double speedMult = Math.min(3.0, 1.0 + allyPct / 100.0);
+                    changeable.set(old + delta * speedMult);
+                }
+            }
             return dev.architectury.event.EventResult.pass();
         }
         if (changeable.get() == null || instance.getMastery() >= 0) {
@@ -577,6 +618,25 @@ public final class ProdigyEvents {
         }
         // Small Scholar XP for learning progress (rate-limited by the cap).
         ProdigyXp.addXp(player, ProdigyXp.Source.SCHOLAR, 1.0);
+        return dev.architectury.event.EventResult.pass();
+    }
+
+    /**
+     * SKILL_UPDATE_COOLDOWN: Mentor War Chorus — Battlewill cooldowns
+     * are shortened for allies near a mentor with enough allies around.
+     */
+    public static dev.architectury.event.EventResult onSkillCooldown(
+            ManasSkillInstance instance, LivingEntity entity, int mode,
+            int cooldown, Changeable<Integer> changeable) {
+        if (changeable.get() == null
+                || !(instance.getSkill()
+                        instanceof io.github.manasmods.tensura.ability.battlewill.Battlewill)) {
+            return dev.architectury.event.EventResult.pass();
+        }
+        double mult = MentorAuras.cooldownMultiplier(entity);
+        if (mult < 1.0) {
+            changeable.set((int) Math.round(changeable.get() * mult));
+        }
         return dev.architectury.event.EventResult.pass();
     }
 

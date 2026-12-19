@@ -59,6 +59,9 @@ public class TensuraAgriculture {
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onLivingDamage);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onPlayerDealDamage);
+            // Mentor: Iron Legion damage reduction for non-player allies.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onAllyIncomingDamage);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onBlockBreak);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
@@ -91,6 +94,14 @@ public class TensuraAgriculture {
                     com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillUnlock);
             io.github.manasmods.tensura.event.TensuraSkillEvents.SKILL_LEARNING.register(
                     com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillLearning);
+            // Mentor: War Chorus battlewill cooldown reduction.
+            io.github.manasmods.manascore.skill.api.SkillEvents.SKILL_UPDATE_COOLDOWN.register(
+                    com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillCooldown);
+            // Mentor: expire stale ally-aura attribute modifiers.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                    net.neoforged.neoforge.event.tick.EntityTickEvent.Post.class,
+                    e -> com.example.tensuraagriculture.prodigy.MentorAuras
+                            .onEntityTick(e.getEntity()));
             // Keep Prodigy in Tensura's starting-unique-skill pool while enabled.
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                     (net.neoforged.neoforge.event.tick.ServerTickEvent.Post event) ->
