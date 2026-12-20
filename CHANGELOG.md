@@ -2,10 +2,16 @@
 
 ## Unreleased
 
-- **Magicium tier** added (tier 6): Magicium Essence, Magicium Farmland,
-  9 re-towered crops, Growth Accelerator-style **Magicium Growth
-  Accelerator** (renamed from Magicule Growth Core; registry ID
-  `magicium_growth_accelerator` — placed old cores become air).
+- **Magicium tier** added (tier 7 — moved from 6 to avoid colliding with
+  Mystical Agradditions' Insanium tier, also value 6): Magicium Essence,
+  Magicium Farmland, 9 re-towered crops, Growth Accelerator-style
+  **Magicium Growth Accelerator** (renamed from Magicule Growth Core;
+  registry ID `magicium_growth_accelerator` — placed old cores turn into
+  air).
+- **Config schema versioning**: `crops.*.tier` values are now reset to the
+  code defaults when the stored `schema_version` is older (other per-crop
+  values like enabled/material/souls are kept). Fixes stale tiers carried
+  over from older versions, including the Magicium 6 → 7 move.
 - **Magicium Growth Accelerator rework**: matches MA accelerator mechanics —
   randomized ±10% cycle, unlimited vertical stacking, MA-style tooltip,
   range config `growth_accelerator.range` (default 63). Fuel buffer,

@@ -77,5 +77,7 @@ All Phase E crops use generated placeholder PNGs — replace with real art:
 
 - [ ] Tempest Serpent stays at T2 (decision made — no action).
 - [ ] ~~Phase E crops pending approval~~ — done (magic_stone, hipokute_grass, coins, daemon_core recipe, element cores, megalodon, cattledeer).
-- [ ] Magicium tier value: pending decision — keep 6 (collides with Agradditions Insanium value) or move to 7 ("Tier 7").
-- [ ] Life bottle chain needs `crop:life` enabled too, plus Magicium Farmland for Life seeds; creative tab only refreshes on restart.
+- [ ] Magicium tier is now **7** (was 6, moved to avoid the Agradditions Insanium value-6 collision). Tooltips show "Tier: 7".
+- [ ] Farmland is tier-locked like MA: Insanium farmland cannot grow Magicium crops; Magicium farmland grows ONLY Magicium crops (+Supremium when `magicium_strict_farmland=false`) — it does NOT grow Insanium or lower-tier crops.
+- [ ] First launch after update: log shows "Config schema v0 -> v1: reset N crop tier(s) to defaults"; `crops.*.tier` values return to code defaults (enabled/material/souls kept). `schema_version = 1` is written to the toml.
+- [ ] Life bottle route: enable `features.ep_bottle_enabled` (or the bottle type) AND `crops.life.enabled`, restart (creative tabs populate at startup), grow **Life** seeds on **Magicium Farmland** (Life is a Magicium crop; seeds = 4 filled Hihi'Irokane Bottles + 4 Magicium Essence + crafting), harvest Life essence, then craft the EP Bottle. Fallback: `/give @s tensuraagriculture:ep_bottle`.

@@ -30,7 +30,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
      * Supremium farmland also works so pre-existing plantings keep growing.
      */
     public static final CropTier MAGICIUM = new CropTier(
-            ResourceLocation.fromNamespaceAndPath(MOD_ID, "magicium"), 6, 0xFFD700,
+            ResourceLocation.fromNamespaceAndPath(MOD_ID, "magicium"), 7, 0xFFD700,
             net.minecraft.ChatFormatting.GOLD) {
         @Override
         public boolean isEffectiveFarmland(net.minecraft.world.level.block.Block block) {
@@ -342,7 +342,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             case "3", "three", "tertium" -> CropTier.THREE;
             case "4", "four", "imperium" -> CropTier.FOUR;
             case "5", "five", "supremium" -> CropTier.FIVE;
-            case "6", "six", "magicium" -> MAGICIUM;
+            case "7", "seven", "magicium" -> MAGICIUM;
             default -> null;
         };
     }

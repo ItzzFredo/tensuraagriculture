@@ -129,7 +129,7 @@ public class MagiciumGrowthAcceleratorBlock extends Block implements EntityBlock
         tooltip.add(Component.translatable("tensuraagriculture.tooltip.growth_accelerator.grows"));
         tooltip.add(Component.translatable("tensuraagriculture.tooltip.growth_accelerator.range",
                 Component.literal(String.valueOf(Config.growthAcceleratorRange()))
-                        .withStyle(ChatFormatting.GOLD)));
+                        .withStyle(ChatFormatting.RED)));
         double perCycle = Config.growthAcceleratorMagiculePerTick() * Config.growthAcceleratorGrowthMultiplier();
         tooltip.add(Component.translatable("tensuraagriculture.tooltip.growth_accelerator.fuel",
                 String.format("%.1f", perCycle)));

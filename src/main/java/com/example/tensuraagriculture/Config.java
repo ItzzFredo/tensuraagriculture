@@ -11,13 +11,18 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
+    /** Bump when crop defaults change in a way old configs must not keep. */
+    private static final int CONFIG_SCHEMA_VERSION = 1;
+
     /**
-     * One-time migration for the growth_core -> growth_accelerator rename.
-     * Rewrites the legacy section/key names in the common config file before
-     * NeoForge parses it, so existing values are kept instead of resetting.
-     * Must run before the config spec is registered/loaded.
+     * One-time migrations for the common config file, run before NeoForge
+     * parses it:
+     *  - growth_core -> growth_accelerator section/key rename.
+     *  - schema version: when the stored version is older, every
+     *    crops.*.tier is reset to the code default (enabled, material,
+     *    souls etc. are kept). This also carries the Magicium 6 -> 7 move.
      */
-    public static void migrateLegacyGrowthCoreConfig() {
+    public static void migrateLegacyConfig() {
         try {
             java.nio.file.Path file = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get()
                     .resolve("tensuraagriculture-common.toml");
@@ -29,12 +34,68 @@ public class Config {
                     .replace("[growth_core]", "[growth_accelerator]")
                     .replace("growth_core_enabled", "growth_accelerator_enabled")
                     .replace("vertical_range", "range");
+
+            int stored = storedSchemaVersion(migrated);
+            if (stored < CONFIG_SCHEMA_VERSION) {
+                int[] reset = {0};
+                migrated = resetCropTiersToDefaults(migrated, reset);
+                migrated = setSchemaVersion(migrated, CONFIG_SCHEMA_VERSION);
+                TensuraAgriculture.LOGGER.info(
+                        "Config schema v{} -> v{}: reset {} crop tier(s) to defaults",
+                        stored, CONFIG_SCHEMA_VERSION, reset[0]);
+            }
             if (!migrated.equals(text)) {
                 java.nio.file.Files.writeString(file, migrated);
             }
         } catch (Exception e) {
-            TensuraAgriculture.LOGGER.warn("Failed to migrate legacy growth_core config keys", e);
+            TensuraAgriculture.LOGGER.warn("Failed to migrate legacy config keys", e);
         }
+    }
+
+    private static int storedSchemaVersion(String toml) {
+        java.util.regex.Matcher m = java.util.regex.Pattern
+                .compile("(?m)^\\s*schema_version\\s*=\\s*(\\d+)").matcher(toml);
+        return m.find() ? Integer.parseInt(m.group(1)) : 0;
+    }
+
+    /** Rewrites each [crops.<name>] tier value to the code default. */
+    private static String resetCropTiersToDefaults(String toml, int[] resetCount) {
+        Map<String, String> defaults = new LinkedHashMap<>();
+        for (TensuraCrops.CropDefBase def : TensuraCrops.allDefs()) {
+            defaults.put(def.name(), def.tier().getName());
+        }
+        StringBuilder out = new StringBuilder(toml.length());
+        String currentCrop = null;
+        for (String line : toml.split("\n", -1)) {
+            String trimmed = line.trim();
+            java.util.regex.Matcher section = java.util.regex.Pattern
+                    .compile("\\[crops\\.([A-Za-z0-9_]+)\\]").matcher(trimmed);
+            if (section.matches()) {
+                currentCrop = section.group(1);
+            } else if (trimmed.startsWith("[")) {
+                currentCrop = null;
+            }
+            if (currentCrop != null && defaults.containsKey(currentCrop)
+                    && trimmed.matches("tier\\s*=.*")) {
+                String indent = line.substring(0, line.length() - line.stripLeading().length());
+                out.append(indent).append("tier = \"").append(defaults.get(currentCrop)).append("\"")
+                        .append(line.endsWith("\r") ? "\r" : "").append('\n');
+                resetCount[0]++;
+                continue;
+            }
+            out.append(line).append('\n');
+        }
+        // split(-1) keeps a trailing empty element; drop the extra newline it adds.
+        String result = out.toString();
+        return result.endsWith("\n\n") && !toml.endsWith("\n\n") ? result.substring(0, result.length() - 1) : result;
+    }
+
+    private static String setSchemaVersion(String toml, int version) {
+        if (storedSchemaVersion(toml) > 0) {
+            return toml.replaceAll("(?m)^(\\s*schema_version\\s*=\\s*)\\d+", "$1" + version);
+        }
+        // Top-level keys must precede the first [section]; prepend.
+        return "schema_version = " + version + "\n\n" + toml;
     }
 
     public record CropSettings(
@@ -66,7 +127,7 @@ public class Config {
                     .define("enabled", cropDefault);
             featureDefaults.put("crop:" + def.name(), cropDefault);
             var tier = BUILDER
-                    .comment("Growth tier and seed recipe essence cost. One of: elemental, 1, 2, 3, 4, 5, 6 (or magicium)")
+                    .comment("Growth tier and seed recipe essence cost. One of: elemental, 1, 2, 3, 4, 5, 7 (or magicium)")
                     .define("tier", def.tier().getName());
             var material = BUILDER
                     .comment("Seed ingredient: item id, '#tag' for an item tag, or 'soul:' + entity id(s joined by '+') for mob crops.")
