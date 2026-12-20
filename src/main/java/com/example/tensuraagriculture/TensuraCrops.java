@@ -113,6 +113,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new CropDef("dragon_knuckle",         CropTier.FOUR,  0xFFFFFF, "tensura:dragon_knuckle",           true),
             new CropDef("elemental_essence",      CropTier.FOUR,  0xFFFFFF, "tensura:elemental_essence",        true),
             new CropDef("zane_blood",             CropTier.FIVE,  0xFFFFFF, "tensura:zane_blood",               true),
+            new CropDef("magic_stone",            CropTier.THREE, 0xFFFFFF, "tensura:magic_stone",              true),
 
             // Life Seeds: seeds are crafted from filled Hihi'Irokane bottles.
             // Disabled by default (see DEFAULT_DISABLED); its essence crafts

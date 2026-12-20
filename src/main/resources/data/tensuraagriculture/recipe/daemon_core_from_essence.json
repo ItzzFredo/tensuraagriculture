@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "D": {
+   "item": "mysticalagriculture:daemon_essence"
+  },
+  "S": {
+   "item": "mysticalagriculture:magic_stone_essence"
+  }
+ },
+ "pattern": [
+  "DDD",
+  "DSD",
+  "DDD"
+ ],
+ "result": {
+  "id": "tensura:daemon_core",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:daemon"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:magic_stone"
+  }
+ ]
+}
