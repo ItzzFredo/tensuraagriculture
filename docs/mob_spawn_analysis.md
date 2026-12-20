@@ -58,12 +58,12 @@ Placement predicate key (from bytecode):
 | giant_bat | 2 | 8 | 32 | giant_bat | Natural | 80, 1–2 | mountain/hill/badlands, dripstone, deep_dark, woodland_mansion | **[0, 4]** (night only) | NO_RESTRICTIONS; non-peaceful + Mob rules; y≤50 needs 5 air blocks above |
 | tempest_serpent | 2 | 8 | 32 | tempest_serpent | Natural | 40, 1–1 | woodland_mansion, `#tensura:is_cave`, desert_of_death | [12, 9] | ON_GROUND; hostile rules |
 | knight_spider | 3 | 12 | 48 | knight_spider | Natural | 80, 1–1 | `#tensura:is_desert`, `#minecraft:is_badlands`, desert_of_death (−barren_land) | [8, 6] | ON_GROUND; tensura-mob rules (`mobs_spawnable_on`, no peaceful check) |
-| unicorn | 3 | 12 | 48 | unicorn | Natural | **7**, 1–3 | `#minecraft:is_mountain`, flower_forest | [24, 12] | ON_GROUND, WORLD_SURFACE heightmap; grass rules |
-| hell_moth | 3 | 12 | 48 | hell_moth + hell_caterpillar | Natural | moth 10, 1–2 / caterpillar 20, 1–3 | moth: woodland_mansion only; caterpillar: mansion + cherry_grove | moth [12, 9] / cat [8, 6] | moth: NO_RESTRICTIONS, below ∈ `parrots_spawnable_on` + dark enough; caterpillar: grass rules |
+| unicorn | 3 | 16 | 64 | unicorn | Natural | **7**, 1–3 | `#minecraft:is_mountain`, flower_forest | [24, 12] | ON_GROUND, WORLD_SURFACE heightmap; grass rules |
+| hell_moth | 3 | 16 | 64 | hell_moth + hell_caterpillar | Natural | moth 10, 1–2 / caterpillar 20, 1–3 | moth: woodland_mansion only; caterpillar: mansion + cherry_grove | moth [12, 9] / cat [8, 6] | moth: NO_RESTRICTIONS, below ∈ `parrots_spawnable_on` + dark enough; caterpillar: grass rules |
 | armorsaurus | 3 | 12 | 48 | armorsaurus | Natural | 60, 1–1 | `#minecraft:is_badlands`, `#tensura:is_cave`, desert_of_death | **[4, 2]** | ON_GROUND; hostile rules |
 | blade_tiger | 3 | 12 | 48 | blade_tiger | Natural | 60, 1–1 | `#minecraft:is_forest` | [8, 6] | ON_GROUND; hostile-grass rules (`animals_spawnable_on`) |
-| sissie | 3 | 12 | 48 | sissie | Natural | **1**, 1–1 | `#minecraft:is_deep_ocean` | [10, 10] | **IN_WATER**; 30 < y < sea level, in water |
-| spear_toro | 3 | 12 | 48 | spear_toro | Natural | **2**, 1–1 | `#minecraft:is_ocean` | [6, 6] | **IN_WATER**; 30 < y < sea level, in water |
+| sissie | 3 | 16 | 64 | sissie | Natural | **1**, 1–1 | `#minecraft:is_deep_ocean` | [10, 10] | **IN_WATER**; 30 < y < sea level, in water |
+| spear_toro | 3 | 16 | 64 | spear_toro | Natural | **2**, 1–1 | `#minecraft:is_ocean` | [6, 6] | **IN_WATER**; 30 < y < sea level, in water |
 | one_eyed_owl | 3 | 12 | 48 | one_eyed_owl | Natural | 50, 1–2 | `#minecraft:is_forest`, woodland_mansion | [10, 7] | ON_GROUND; below ∈ `parrots_spawnable_on` + bright enough |
 | dragon_peacock | 3 | 12 | 48 | dragon_peacock | Natural | 80, 1–3 | jungle/savanna/forest | [8, 6] | ON_GROUND; bright enough **and y > 40** |
 | cattledeer | 2 | 8 | 32 | cattledeer | Natural | **82**, 1–4 | plains/forest/savanna/taiga + villages + cherry_grove | [6, 4] | ON_GROUND; grass rules |
@@ -118,23 +118,27 @@ between 24–25 as a one-per-cave boss — see flags.)
 
 Current = souls/jar (×4 = per seed). "Suggest" = proposed souls/jar.
 
-| Crop | Souls/jar now | Difficulty | Flag | Suggested |
+| Crop | Souls/jar | Difficulty | Flag | Decision |
 |---|---|---|---|---|
-| **charybdis** | **1** | One-per-rare-structure **boss** (1.2M magicule, boss-tier stats) | **Severe under-cost** — cheapest jar in the mod for a boss kill | **40** (match daemon tier) or 50+ |
-| **moonlight** | **1** | Rare-otherworlder × 1/50 variant — possibly the rarest farmable soul | **Severe under-cost** | **20–35** (T5-appropriate; suggest 25) |
-| **ruhk** | **1** | Arena boss, no natural spawn | **Severe under-cost** | **35–50** (suggest 40) |
-| **spear_toro** | 12 | w2, ocean-only, narrow depth band | Moderate under-cost | **16–20** (suggest 16) |
-| **sissie** | 12 | w1, deep-ocean-only | Moderate under-cost | **16** |
-| **unicorn** | 12 | w7, mountain-only, [24,12] | Borderline under-cost | **16** |
-| **hell_moth** | 12 | mansion-only w10 (caterpillar half is easier) | Borderline — moth side is rare | **16** (shared with caterpillar, which is fine) |
-| **megalodon** | 20 | Underworld-only + air spawn + [30,15] | Borderline OK; Charybdis summons soften it | keep 20, or 24 if underworld feels slow |
+| **charybdis** | **1** | One-per-rare-structure **boss** (1.2M magicule, boss-tier stats) | Severe under-cost on paper | **Rejected: intended design** — 4 boss kills per seed is deliberate; stays 1 |
+| **moonlight** | **1** | Rare-otherworlder × 1/50 variant — possibly the rarest farmable soul | Severe under-cost on paper | **Rejected: intended design** — stays 1 |
+| **ruhk** | **1** | Arena boss, no natural spawn | Severe under-cost on paper | **Rejected: intended design** — stays 1 |
+| **spear_toro** | 12 → **16** | w2, ocean-only, narrow depth band | Moderate under-cost | **Applied**: 16 souls/jar (64/seed) |
+| **sissie** | 12 → **16** | w1, deep-ocean-only | Moderate under-cost | **Applied**: 16 souls/jar (64/seed) |
+| **unicorn** | 12 → **16** | w7, mountain-only, [24,12] | Borderline under-cost | **Applied**: 16 souls/jar (64/seed) |
+| **hell_moth** | 12 → **16** | mansion-only w10 (caterpillar half is easier) | Borderline — moth side is rare | **Applied**: 16 souls/jar (64/seed) |
+| **megalodon** | 20 | Underworld-only + air spawn + [30,15] | Borderline OK; Charybdis summons soften it | keep 20 |
 | **lizardman** | 16 | Structure-gated but villages contain many | Probably OK | keep 16 |
 | **orc** | 20 | Very common natural + village orcs | Borderline over-cost for plain orcs, but jar accepts orc_lord/disaster (rare) which justifies it | keep 20 |
 | **daemon** | 40 | Arch daemon w1/[80,40] is the rarest natural mob; lesser/greater easier | OK for the crop as a whole (mixed sources) | keep 40 |
 | **pegacorn** | 35 | Breeding-gated (needs two rare-ish mounts tamed) | OK | keep 35 |
-| **basilisk** | 35 | w30, decent biomes, [10,7] | Slightly high but acceptable for T4 | keep 35 (or 30) |
+| **basilisk** | 35 | w30, decent biomes, [10,7] | Slightly high but acceptable for T4 | keep 35 |
 | T2 crops (8/jar) | 8 | All common-to-moderate natural spawns | OK | keep |
 | Remaining T3 crops (12/jar) | 12 | Common natural spawns | OK | keep |
+
+Applied via schema v2 (`CONFIG_SCHEMA_VERSION`): existing configs get
+`souls` reset to the new default for only these four crops; bosses keep 1
+by design. See CHANGELOG.md.
 
 ## 5. Mobs with no natural spawn — how to obtain them
 

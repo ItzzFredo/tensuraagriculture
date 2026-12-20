@@ -152,12 +152,12 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new MobCropDef("tempest_serpent", CropTier.TWO,   0xFFFFFF, "soul:tensura:tempest_serpent", 8, 0x1E90FF, true),
 
             new MobCropDef("knight_spider",   CropTier.THREE, 0xFFFFFF, "soul:tensura:knight_spider", 12, 0x4A4A4A, true),
-            new MobCropDef("unicorn",         CropTier.THREE, 0xFFFFFF, "soul:tensura:unicorn", 12, 0xFFFFFF, true),
-            new MobCropDef("hell_moth",       CropTier.THREE, 0xFFFFFF, "soul:tensura:hell_moth+tensura:hell_caterpillar", 12, 0xFF4500, true),
+            new MobCropDef("unicorn",         CropTier.THREE, 0xFFFFFF, "soul:tensura:unicorn", 16, 0xFFFFFF, true),
+            new MobCropDef("hell_moth",       CropTier.THREE, 0xFFFFFF, "soul:tensura:hell_moth+tensura:hell_caterpillar", 16, 0xFF4500, true),
             new MobCropDef("armorsaurus",     CropTier.THREE, 0xFFFFFF, "soul:tensura:armorsaurus", 12, 0x8B7355, true),
             new MobCropDef("blade_tiger",     CropTier.THREE, 0xFFFFFF, "soul:tensura:blade_tiger", 12, 0xFF8C00, true),
-            new MobCropDef("sissie",          CropTier.THREE, 0xFFFFFF, "soul:tensura:sissie", 12, 0x4682B4, true),
-            new MobCropDef("spear_toro",      CropTier.THREE, 0xFFFFFF, "soul:tensura:spear_toro", 12, 0xCD853F, true),
+            new MobCropDef("sissie",          CropTier.THREE, 0xFFFFFF, "soul:tensura:sissie", 16, 0x4682B4, true),
+            new MobCropDef("spear_toro",      CropTier.THREE, 0xFFFFFF, "soul:tensura:spear_toro", 16, 0xCD853F, true),
             new MobCropDef("one_eyed_owl",    CropTier.THREE, 0xFFFFFF, "soul:tensura:one_eyed_owl", 12, 0x9370DB, true),
             new MobCropDef("dragon_peacock",  CropTier.THREE, 0xFFFFFF, "soul:tensura:dragon_peacock", 12, 0x228B22, true),
             new MobCropDef("cattledeer",      CropTier.TWO,   0xFFFFFF, "soul:tensura:cattledeer",                8, 0xDEB887, true),
@@ -222,7 +222,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
     }
 
     /** Souls/color defaults when a mob crop's material is overridden in config. */
-    private static MobCropDef mobDef(String name) {
+    static MobCropDef mobDef(String name) {
         for (MobCropDef def : MOB_CROPS) {
             if (def.name().equals(name)) {
                 return def;

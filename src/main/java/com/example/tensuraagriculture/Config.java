@@ -12,7 +12,14 @@ public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     /** Bump when crop defaults change in a way old configs must not keep. */
-    private static final int CONFIG_SCHEMA_VERSION = 1;
+    private static final int CONFIG_SCHEMA_VERSION = 2;
+
+    /**
+     * Mob crops whose souls-per-jar default changed in schema v2
+     * (spawn-rarity review: unicorn/hell_moth/sissie/spear_toro 12 -> 16).
+     */
+    private static final java.util.Set<String> SOULS_V2_CROPS =
+            java.util.Set.of("unicorn", "hell_moth", "sissie", "spear_toro");
 
     /**
      * One-time migrations for the common config file, run before NeoForge
@@ -36,13 +43,22 @@ public class Config {
                     .replace("vertical_range", "range");
 
             int stored = storedSchemaVersion(migrated);
-            if (stored < CONFIG_SCHEMA_VERSION) {
+            if (stored < 1) {
                 int[] reset = {0};
                 migrated = resetCropTiersToDefaults(migrated, reset);
-                migrated = setSchemaVersion(migrated, CONFIG_SCHEMA_VERSION);
                 TensuraAgriculture.LOGGER.info(
-                        "Config schema v{} -> v{}: reset {} crop tier(s) to defaults",
-                        stored, CONFIG_SCHEMA_VERSION, reset[0]);
+                        "Config schema v{} -> v1: reset {} crop tier(s) to defaults",
+                        stored, reset[0]);
+            }
+            if (stored < 2) {
+                int[] reset = {0};
+                migrated = resetMobCropSouls(migrated, reset);
+                TensuraAgriculture.LOGGER.info(
+                        "Config schema v{} -> v2: reset souls to defaults for {} crop(s)",
+                        stored, reset[0]);
+            }
+            if (stored < CONFIG_SCHEMA_VERSION) {
+                migrated = setSchemaVersion(migrated, CONFIG_SCHEMA_VERSION);
             }
             if (!migrated.equals(text)) {
                 java.nio.file.Files.writeString(file, migrated);
@@ -86,6 +102,43 @@ public class Config {
             out.append(line).append('\n');
         }
         // split(-1) keeps a trailing empty element; drop the extra newline it adds.
+        String result = out.toString();
+        return result.endsWith("\n\n") && !toml.endsWith("\n\n") ? result.substring(0, result.length() - 1) : result;
+    }
+
+    /**
+     * Rewrites the souls value of SOULS_V2_CROPS sections to the code default.
+     * Only those crops are touched; every other value is kept.
+     */
+    private static String resetMobCropSouls(String toml, int[] resetCount) {
+        Map<String, String> defaults = new LinkedHashMap<>();
+        for (String name : SOULS_V2_CROPS) {
+            TensuraCrops.MobCropDef def = TensuraCrops.mobDef(name);
+            if (def != null) {
+                defaults.put(name, Double.toString(def.souls()));
+            }
+        }
+        StringBuilder out = new StringBuilder(toml.length());
+        String currentCrop = null;
+        for (String line : toml.split("\n", -1)) {
+            String trimmed = line.trim();
+            java.util.regex.Matcher section = java.util.regex.Pattern
+                    .compile("\\[crops\\.([A-Za-z0-9_]+)\\]").matcher(trimmed);
+            if (section.matches()) {
+                currentCrop = section.group(1);
+            } else if (trimmed.startsWith("[")) {
+                currentCrop = null;
+            }
+            if (currentCrop != null && defaults.containsKey(currentCrop)
+                    && trimmed.matches("souls\\s*=.*")) {
+                String indent = line.substring(0, line.length() - line.stripLeading().length());
+                out.append(indent).append("souls = ").append(defaults.get(currentCrop))
+                        .append(line.endsWith("\r") ? "\r" : "").append('\n');
+                resetCount[0]++;
+                continue;
+            }
+            out.append(line).append('\n');
+        }
         String result = out.toString();
         return result.endsWith("\n\n") && !toml.endsWith("\n\n") ? result.substring(0, result.length() - 1) : result;
     }

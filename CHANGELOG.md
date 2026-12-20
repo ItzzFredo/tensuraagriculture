@@ -8,10 +8,18 @@
   **Magicium Growth Accelerator** (renamed from Magicule Growth Core;
   registry ID `magicium_growth_accelerator` — placed old cores turn into
   air).
-- **Config schema versioning**: `crops.*.tier` values are now reset to the
-  code defaults when the stored `schema_version` is older (other per-crop
-  values like enabled/material/souls are kept). Fixes stale tiers carried
-  over from older versions, including the Magicium 6 → 7 move.
+- **Config schema versioning**: `crops.*.tier` values are reset to the
+  code defaults when the stored `schema_version` is older than v1
+  (other per-crop values like enabled/material/souls are kept). Fixes
+  stale tiers carried over from older versions, including the Magicium
+  6 → 7 move. Schema **v2** additionally resets `crops.*.souls` to the
+  new default for the four retuned T3 mob crops only (unicorn, hell_moth,
+  sissie, spear_toro: 12 → 16 souls/jar = 64 souls per seed); all other
+  crops' souls and every other value are untouched.
+- **Mob soul retune (T3)**: unicorn, hell_moth, sissie and spear_toro now
+  need 16 souls per jar (64 per seed) after the spawn-rarity review in
+  `docs/mob_spawn_analysis.md`. Boss crops (charybdis, moonlight, ruhk)
+  intentionally stay at 1 soul/jar — 4 boss kills per seed is the design.
 - **Magicium Growth Accelerator rework**: matches MA accelerator mechanics —
   randomized ±10% cycle, unlimited vertical stacking, MA-style tooltip,
   range config `growth_accelerator.range` (default 63). Fuel buffer,
