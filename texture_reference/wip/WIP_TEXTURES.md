@@ -1,0 +1,144 @@
+# WIP — Textures Needed
+
+Placeholder textures shipped in the jar that still need real pixel art.
+Everything is **16×16 PNG (RGBA)** unless noted. Drop finished files at the
+exact target paths below (or ship them in a resource pack under the same
+`assets/tensuraagriculture/...` paths) and rebuild — no code changes needed.
+
+Reference images live in `texture_reference/wip/references/`:
+
+- `references/tensura/` — icons/entity textures pulled from `tensura-neoforge-2.0.1.5.jar`
+- `references/mysticalagriculture/` — essence icons + growth accelerator textures from MA 8.0.30
+- `references/mysticalagradditions/` — Insanium tier reference (our Magicium sits above it)
+
+Style notes: essence icons should match MA's tier-essence look (small gem /
+orb, tier-colored); flower textures are the crop's bloom seen on the crop
+block; seed icons are the seed item. The accelerator is a `cube_all` block —
+one 16×16 texture wraps the whole cube, same as MA's accelerators.
+
+---
+
+## Crop textures (Phase E placeholders)
+
+Each crop needs **3 files**:
+
+- `src/main/resources/assets/tensuraagriculture/textures/block/flower/<name>_flower.png`
+- `src/main/resources/assets/tensuraagriculture/textures/item/essence/<name>_essence.png`
+- `src/main/resources/assets/tensuraagriculture/textures/item/seeds/<name>_seeds.png`
+
+### magic_stone (T3 resource crop)
+
+Crafted from `tensura:magic_stone`.
+
+| File | Target | References |
+|---|---|---|
+| flower | `textures/block/flower/magic_stone_flower.png` | `references/tensura/magic_stone.png` (source item icon); `references/mysticalagriculture/tertium_essence.png` for palette |
+| essence | `textures/item/essence/magic_stone_essence.png` | `references/tensura/magic_stone.png`, `references/tensura/element_core_empty.png`, MA `tertium_essence.png` |
+| seeds | `textures/item/seeds/magic_stone_seeds.png` | `references/tensura/magic_stone.png` |
+
+### hipokute_grass (T1 resource crop)
+
+Crafted from `tensura:hipokute_grass` (Tensura's grass block crop).
+
+| File | Target | References |
+|---|---|---|
+| flower | `textures/block/flower/hipokute_grass_flower.png` | **`references/tensura/hipokute_flower.png`** (Tensura's own flower item — best match), `hipokute_grass_stage0..3.png` (growth stages), `hipokute_grass.png`, `hipokute_seeds.png` |
+| essence | `textures/item/essence/hipokute_grass_essence.png` | `references/tensura/hipokute_grass.png`, MA `inferium_essence.png` |
+| seeds | `textures/item/seeds/hipokute_grass_seeds.png` | **`references/tensura/hipokute_seeds.png`** |
+
+### bronze_coin (T1)
+
+| File | Target | References |
+|---|---|---|
+| flower | `textures/block/flower/bronze_coin_flower.png` | `references/tensura/bronze_coin.png` |
+| essence | `textures/item/essence/bronze_coin_essence.png` | `references/tensura/bronze_coin.png`, MA `inferium_essence.png` |
+| seeds | `textures/item/seeds/bronze_coin_seeds.png` | `references/tensura/bronze_coin.png` |
+
+### silver_coin (T2)
+
+| File | Target | References |
+|---|---|---|
+| flower | `textures/block/flower/silver_coin_flower.png` | `references/tensura/silver_coin.png` |
+| essence | `textures/item/essence/silver_coin_essence.png` | `references/tensura/silver_coin.png`, MA tier-2 essence style |
+| seeds | `textures/item/seeds/silver_coin_seeds.png` | `references/tensura/silver_coin.png` |
+
+### gold_coin (T3)
+
+| File | Target | References |
+|---|---|---|
+| flower | `textures/block/flower/gold_coin_flower.png` | `references/tensura/gold_coin.png` |
+| essence | `textures/item/essence/gold_coin_essence.png` | `references/tensura/gold_coin.png`, MA `tertium_essence.png` |
+| seeds | `textures/item/seeds/gold_coin_seeds.png` | `references/tensura/gold_coin.png` |
+
+### stellar_gold_coin (T5)
+
+| File | Target | References |
+|---|---|---|
+| flower | `textures/block/flower/stellar_gold_coin_flower.png` | `references/tensura/stellar_gold_coin.png` |
+| essence | `textures/item/essence/stellar_gold_coin_essence.png` | `references/tensura/stellar_gold_coin.png`, MA `supremium_essence.png` / `awakened_supremium_essence.png` |
+| seeds | `textures/item/seeds/stellar_gold_coin_seeds.png` | `references/tensura/stellar_gold_coin.png` |
+
+### megalodon (T4 mob crop)
+
+Soul crop — seed = 4 soul jars + 4 Imperium Essence; essence crafts
+`raw_megalodon_meat` (+ soul extraction back to souls).
+
+| File | Target | References |
+|---|---|---|
+| flower | `textures/block/flower/megalodon_flower.png` | `references/tensura/megalodon.png` (entity texture — big sea predator), `references/tensura/raw_megalodon_meat.png` |
+| essence | `textures/item/essence/megalodon_essence.png` | `references/tensura/megalodon.png`, `raw_megalodon_meat.png`, `megalodon_meat.png`, `megalodon_sashimi.png`, `cooked_megalodon_meat.png` |
+| seeds | `textures/item/seeds/megalodon_seeds.png` | `references/tensura/megalodon.png`, meat icons |
+
+### cattledeer (T2 mob crop)
+
+Soul crop — essence crafts `cattledeer_beef` (+ soul extraction).
+
+| File | Target | References |
+|---|---|---|
+| flower | `textures/block/flower/cattledeer_flower.png` | `references/tensura/cattledeer.png` (entity texture — deer/cow hybrid), `cattledeer_beef.png` |
+| essence | `textures/item/essence/cattledeer_essence.png` | `references/tensura/cattledeer.png`, `cattledeer_beef.png`, `cattledeer_steak.png`, `bucket_of_cattledeer_milk.png` |
+| seeds | `textures/item/seeds/cattledeer_seeds.png` | `references/tensura/cattledeer.png` |
+
+---
+
+## Standalone textures
+
+### magicium_essence (item icon, 16×16)
+
+- **Target:** `src/main/resources/assets/tensuraagriculture/textures/item/essence/magicium_essence.png`
+- Currently a generated placeholder (model already points at this path).
+- **References:** `references/mysticalagriculture/awakened_supremium_essence.png`,
+  `supremium_essence.png`, `tertium_essence.png`,
+  `references/mysticalagradditions/insanium_essence.png`.
+- Magicium is tier **7**, one above MA's Awakened Supremium — suggest a
+  distinct color (e.g. bright white/violet or prismatic) so it doesn't read
+  as a reskin.
+
+### magicium_growth_accelerator (block texture, 16×16, `cube_all`)
+
+- **Target:** `src/main/resources/assets/tensuraagriculture/textures/block/magicium_growth_accelerator.png`
+- Single texture wraps all faces — match MA's accelerator silhouette/palette
+  so it reads as the same family at range 63.
+- **References:** `references/mysticalagriculture/awakened_supremium_growth_accelerator.png`,
+  `supremium_growth_accelerator.png`, `imperium_growth_accelerator.png`,
+  `inferium_growth_accelerator.png`.
+- Distinguish it from Awakened Supremium (range 54) — e.g. brighter core /
+  extra ornament — since it's our top-tier accelerator.
+
+---
+
+## Checklist
+
+- [ ] magic_stone flower / essence / seeds
+- [ ] hipokute_grass flower / essence / seeds
+- [ ] bronze_coin flower / essence / seeds
+- [ ] silver_coin flower / essence / seeds
+- [ ] gold_coin flower / essence / seeds
+- [ ] stellar_gold_coin flower / essence / seeds
+- [ ] megalodon flower / essence / seeds
+- [ ] cattledeer flower / essence / seeds
+- [ ] magicium_essence.png
+- [ ] magicium_growth_accelerator.png
+
+(26 PNGs total. Mirrors the "Needs real art" section of
+`docs/testing_checklist.md`.)
