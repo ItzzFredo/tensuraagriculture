@@ -3,8 +3,8 @@
 > **STATUS: COMPLETE** for the 26 crop/Magicium textures (delivered via
 > `texture_reference/finished-textures/` and integrated into
 > `src/main/resources/assets/tensuraagriculture/textures/`).
-> **Magicium Farmland:** moist texture DONE (deep indigo, glowing violet
-> veins); dry texture still pending — see `magicium_farmland/` subfolder.
+> **Magicium Farmland:** DONE — dry (pale violet soil, vanilla furrow
+> grooves, faint glints) + moist (deep indigo, glowing violet veins).
 > This document is kept as the record of what was needed and which
 > references were used.
 
@@ -178,7 +178,10 @@ Soul crop — essence crafts `cattledeer_beef` (+ soul extraction).
 
 ## Still needed
 
-### magicium_farmland — dry + moist top textures (16×16 each)
+*Nothing — all textures delivered.* The Magicium Farmland section below is
+kept as the record of what was requested.
+
+### magicium_farmland — dry + moist top textures (16×16 each) — DONE
 
 Magicium Farmland no longer borrows MA's `infused_farmland` model — it has
 its own model (`tensuraagriculture:block/magicium_farmland[_moist]`) using
@@ -213,8 +216,8 @@ palette.
 - [x] cattledeer flower / essence / seeds
 - [x] magicium_essence.png
 - [x] magicium_growth_accelerator.png
-- [ ] magicium_farmland.png (dry) — template in `magicium_farmland/`
-- [x] magicium_farmland_moist.png (moist) — delivered, integrated
+- [x] magicium_farmland.png (dry) — pale violet, delivered
+- [x] magicium_farmland_moist.png (moist) — deep indigo, delivered
 
 (26 PNGs total. Mirrors the "Needs real art" section of
 `docs/testing_checklist.md`.)
