@@ -69,8 +69,8 @@ Placement predicate key (from bytecode):
 | cattledeer | 2 | 8 | 32 | cattledeer | Natural | **82**, 1–4 | plains/forest/savanna/taiga + villages + cherry_grove | [6, 4] | ON_GROUND; grass rules |
 | megalodon | 4 | 20 | 80 | megalodon | **Custom-biome spawn settings** (no biome_modifier): `underworld_red_sands` w60, `underworld_sands` w70, monster 1–1. Also summoned by Charybdis (`MEGALODON_SUMMON`). | — | underworld biomes only | [30, 15] | NO_RESTRICTIONS; non-peaceful + **y > 90** (air spawn) |
 | lizardman | 4 | 16 | 64 | lizardman | **Structure**: `lizardman_spawn.nbt` in lizardmen_village (surface towers + underground); also `dwarf_village_prisoner_lizardman.nbt`. No natural spawn. | per-village | villages | — (structure spawn bypasses roll) | n/a (NBT spawn) |
-| pegacorn | 4 | 35 | 140 | pegacorn | **Breeding only**: `PegasusEntity.getBreedOffspring` / `UnicornEntity.getBreedOffspring` → Pegacorn when Pegasus×Unicorn bred; offspring auto-tamed to owner. No wild spawn. | — | — | — | n/a |
-| basilisk | 4 | 35 | 140 | basilisk | Natural | 30, 1–2 | savanna/mountain, desert_of_death | [10, 7] | ON_GROUND; hostile rules |
+| pegacorn | 4 | 12 | 48 | pegacorn | **Breeding only**: `PegasusEntity.getBreedOffspring` / `UnicornEntity.getBreedOffspring` → Pegacorn when Pegasus×Unicorn bred; offspring auto-tamed to owner. No wild spawn. | — | — | — | n/a |
+| basilisk | 4 | 24 | 96 | basilisk | Natural | 30, 1–2 | savanna/mountain, desert_of_death | [10, 7] | ON_GROUND; hostile rules |
 | charybdis | 7 (Magicium) | **1** | **4** | charybdis | **Structure boss**: `charybdis_cave` structure (plains/desert/ice/mesa variants); rooms contain `charybdis_core` + `charybdis_core_block_entity` — boss trigger presumed block-entity driven (exact trigger unverified). | 1 per cave | rare structure | — | n/a |
 | orc | 4 | 20 | 80 | orc + orc_disaster + orc_lord | Natural orc: w80, 1–4; tag = c:is_desert/is_badlands + `#tensura:is_desert` + `#minecraft:is_badlands`, with `remove` of desert_of_death & barren_land [4, 3]. Structure: `orc_spawn.nbt` + `orc_lord_spawn.nbt` in orc_village. orc_lord → **evolves to orc_disaster** (`OrcLordEntity.evolveToDisaster`, timer-based). | 80, 1–4 | desert/badlands | [4, 3] | ON_GROUND, WORLD_SURFACE; tensura-mob rules |
 | daemon | 7 (Magicium) | 40 | 160 | lesser + greater + arch daemon | Natural: all three `#tensura:is_hell` (4 underworld biomes); lesser w60, greater w30, arch **w1**, all 1–1. Underworld red_sands/sands also list lesser w40 / greater w5 natively. Evolution chain: lesser→greater→arch (`entity_existence/*.json`). | 60/30/1 | underworld only | [40,20] / [60,30] / [80,40] | ON_GROUND; hostile rules |
@@ -131,14 +131,14 @@ Current = souls/jar (×4 = per seed). "Suggest" = proposed souls/jar.
 | **lizardman** | 16 | Structure-gated but villages contain many | Probably OK | keep 16 |
 | **orc** | 20 | Very common natural + village orcs | Borderline over-cost for plain orcs, but jar accepts orc_lord/disaster (rare) which justifies it | keep 20 |
 | **daemon** | 40 | Arch daemon w1/[80,40] is the rarest natural mob; lesser/greater easier | OK for the crop as a whole (mixed sources) | keep 40 |
-| **pegacorn** | 35 | Breeding-gated (needs two rare-ish mounts tamed) | OK | keep 35 |
-| **basilisk** | 35 | w30, decent biomes, [10,7] | Slightly high but acceptable for T4 | keep 35 |
+| **pegacorn** | 35 → **12** | Breeding-gated (needs two rare-ish mounts tamed), **no extraction route** — 140 kills/seed was harsher than daemon | Under-cost reversed by user retune | **Applied**: 12 souls/jar (48/seed) via schema v3 |
+| **basilisk** | 35 → **24** | w30, decent biomes, [10,7], **no extraction route** | Over-cost for its spawn table | **Applied**: 24 souls/jar (96/seed) via schema v3 |
 | T2 crops (8/jar) | 8 | All common-to-moderate natural spawns | OK | keep |
 | Remaining T3 crops (12/jar) | 12 | Common natural spawns | OK | keep |
 
-Applied via schema v2 (`CONFIG_SCHEMA_VERSION`): existing configs get
-`souls` reset to the new default for only these four crops; bosses keep 1
-by design. See CHANGELOG.md.
+Applied via config schema migrations: v2 reset souls for unicorn,
+hell_moth, sissie, spear_toro; v3 reset souls for pegacorn, basilisk.
+Bosses keep 1 by design. See CHANGELOG.md.
 
 ## 5. Mobs with no natural spawn — how to obtain them
 

@@ -20,6 +20,11 @@
   need 16 souls per jar (64 per seed) after the spawn-rarity review in
   `docs/mob_spawn_analysis.md`. Boss crops (charybdis, moonlight, ruhk)
   intentionally stay at 1 soul/jar — 4 boss kills per seed is the design.
+- **Mob soul retune (T4)**: pegacorn 35 → 12 souls/jar (48 per seed) and
+  basilisk 35 → 24 souls/jar (96 per seed) — both lack a soul-extraction
+  route, so the old costs demanded more kills per seed than the daemon
+  crop. Config schema **v3** resets `crops.*.souls` to the new defaults
+  for only these two crops.
 - **Magicium Growth Accelerator rework**: matches MA accelerator mechanics —
   randomized ±10% cycle, unlimited vertical stacking, MA-style tooltip,
   range config `growth_accelerator.range` (default 63). Fuel buffer,

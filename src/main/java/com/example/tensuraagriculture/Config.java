@@ -12,7 +12,7 @@ public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     /** Bump when crop defaults change in a way old configs must not keep. */
-    private static final int CONFIG_SCHEMA_VERSION = 2;
+    private static final int CONFIG_SCHEMA_VERSION = 3;
 
     /**
      * Mob crops whose souls-per-jar default changed in schema v2
@@ -20,6 +20,13 @@ public class Config {
      */
     private static final java.util.Set<String> SOULS_V2_CROPS =
             java.util.Set.of("unicorn", "hell_moth", "sissie", "spear_toro");
+
+    /**
+     * Mob crops whose souls-per-jar default changed in schema v3
+     * (pegacorn 35 -> 12, basilisk 35 -> 24; no soul-extraction route).
+     */
+    private static final java.util.Set<String> SOULS_V3_CROPS =
+            java.util.Set.of("pegacorn", "basilisk");
 
     /**
      * One-time migrations for the common config file, run before NeoForge
@@ -52,9 +59,16 @@ public class Config {
             }
             if (stored < 2) {
                 int[] reset = {0};
-                migrated = resetMobCropSouls(migrated, reset);
+                migrated = resetMobCropSouls(migrated, reset, SOULS_V2_CROPS);
                 TensuraAgriculture.LOGGER.info(
                         "Config schema v{} -> v2: reset souls to defaults for {} crop(s)",
+                        stored, reset[0]);
+            }
+            if (stored < 3) {
+                int[] reset = {0};
+                migrated = resetMobCropSouls(migrated, reset, SOULS_V3_CROPS);
+                TensuraAgriculture.LOGGER.info(
+                        "Config schema v{} -> v3: reset souls to defaults for {} crop(s)",
                         stored, reset[0]);
             }
             if (stored < CONFIG_SCHEMA_VERSION) {
@@ -107,12 +121,13 @@ public class Config {
     }
 
     /**
-     * Rewrites the souls value of SOULS_V2_CROPS sections to the code default.
+     * Rewrites the souls value of the given crop sections to the code default.
      * Only those crops are touched; every other value is kept.
      */
-    private static String resetMobCropSouls(String toml, int[] resetCount) {
+    private static String resetMobCropSouls(String toml, int[] resetCount,
+            java.util.Set<String> crops) {
         Map<String, String> defaults = new LinkedHashMap<>();
-        for (String name : SOULS_V2_CROPS) {
+        for (String name : crops) {
             TensuraCrops.MobCropDef def = TensuraCrops.mobDef(name);
             if (def != null) {
                 defaults.put(name, Double.toString(def.souls()));
