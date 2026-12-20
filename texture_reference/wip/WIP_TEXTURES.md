@@ -196,9 +196,10 @@ and `magicium_farmland/magicium_farmland_moist_TEMPLATE.png` (in the
 farmland art as placeholder. Same UV layout as vanilla farmland — the top
 face spans the full 16×16, `uv [0,1,16,16]` on the sides is unused dirt.
 
-Note: the model keeps `tintindex` on the faces (same as MA's farmland), so
-the top will take the biome tint like vanilla farmland. If the design
-should NOT be tinted, say so and I'll strip the tintindex.
+Note: RESOLVED — the model originally kept MA's `tintindex` faces, so
+MA's tier-color handler tinted the top gold (Magicium = `0xFFD700`),
+which was the orange cast. `tintindex` is now stripped; both textures
+render as painted.
 
 References: vanilla `farmland.png`/`farmland_moist.png` (the templates),
 `references/mysticalagriculture/` accelerator textures for the tier-7

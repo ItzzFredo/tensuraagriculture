@@ -16,9 +16,11 @@ expects (top face fills the whole 16×16). Just recolor/redesign over them.
 
 ## Notes
 
-- The top face is **biome-tinted** like vanilla farmland (the model keeps
-  `tintindex`). If your design shouldn't shift color per biome, say so and
-  the tint can be stripped.
+- ~~The top face is biome/tier-tinted~~ — RESOLVED: the model originally
+  copied MA's `tintindex` faces, which made MA's tier-color handler tint
+  the top gold (Magicium's tier color is `0xFFD700`) — that was the
+  "orange" look. `tintindex` has been stripped; textures now render
+  exactly as painted, like vanilla farmland.
 - Moist version = the look when the block is hydrated (moisture level 7),
   usually a slightly darker/richer variant of the dry one — same as vanilla.
 
