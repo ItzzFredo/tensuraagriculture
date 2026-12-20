@@ -10,6 +10,31 @@ Reference images live in `texture_reference/wip/references/`:
 - `references/tensura/` — icons/entity textures pulled from `tensura-neoforge-2.0.1.5.jar`
 - `references/mysticalagriculture/` — essence icons + growth accelerator textures from MA 8.0.30
 - `references/mysticalagradditions/` — Insanium tier reference (our Magicium sits above it)
+- `references/ours/` — **finished in-mod examples**: flower/essence/seeds
+  triples from crops that already have final art. Match this style — the
+  Phase E placeholders are the only ones left.
+
+### House style — finished examples (`references/ours/`)
+
+Every crop ships the same three-part set; copy the *structure*, not the
+motif:
+
+| Tier | Example crop | Files |
+|---|---|---|
+| T1 resource | `low_magisteel` is T3 — lowest resource tier shipped is T1 `copper_shell`/`magic_ore`-style; use `low_magisteel` for T3 | `low_magisteel_{flower,essence,seeds}.png` |
+| T2 mob | `insectar` (army wasp crop) | `insectar_{flower,essence,seeds}.png` |
+| T3 resource | `slime_core`, `low_magisteel` | `slime_core_{flower,essence,seeds}.png`, `low_magisteel_{flower,essence,seeds}.png` |
+| T4 resource | `mithril`, `adamantite`-style ingot crops | `mithril_{flower,essence,seeds}.png` |
+| T4 mob | `orc` | `orc_{flower,essence,seeds}.png` |
+| T4 essence | `elemental_essence` | `elemental_essence_{flower,essence,seeds}.png` |
+| Magicium (7) resource | `adamantite`, `skill` | `adamantite_{flower,essence,seeds}.png`, `skill_{flower,essence,seeds}.png` |
+| Magicium (7) mob | `daemon`, `life` | `daemon_{flower,essence,seeds}.png`, `life_{flower,essence,seeds}.png` |
+| T5 mob | `moonlight`, `ruhk` | `moonlight_{flower,essence,seeds}.png`, `ruhk_{flower,essence,seeds}.png` |
+
+Essence icons are the seed→essence product: they depict the *crafted
+material* (ingot, meat, scale, coin…), not a generic gem — look at
+`orc_essence.png` / `cattledeer`-style mob essences vs `mithril_essence.png`
+for the resource-crop pattern.
 
 Style notes: essence icons should match MA's tier-essence look (small gem /
 orb, tier-colored); flower textures are the crop's bloom seen on the crop
@@ -28,6 +53,8 @@ Each crop needs **3 files**:
 
 ### magic_stone (T3 resource crop)
 
+House example (T3 resource): `references/ours/slime_core_{flower,essence,seeds}.png`
+
 Crafted from `tensura:magic_stone`.
 
 | File | Target | References |
@@ -37,6 +64,8 @@ Crafted from `tensura:magic_stone`.
 | seeds | `textures/item/seeds/magic_stone_seeds.png` | `references/tensura/magic_stone.png` |
 
 ### hipokute_grass (T1 resource crop)
+
+House example (T1–T2): `references/ours/insectar_{flower,essence,seeds}.png`
 
 Crafted from `tensura:hipokute_grass` (Tensura's grass block crop).
 
@@ -48,6 +77,8 @@ Crafted from `tensura:hipokute_grass` (Tensura's grass block crop).
 
 ### bronze_coin (T1)
 
+House example (low tier): `references/ours/insectar_{flower,essence,seeds}.png`
+
 | File | Target | References |
 |---|---|---|
 | flower | `textures/block/flower/bronze_coin_flower.png` | `references/tensura/bronze_coin.png` |
@@ -55,6 +86,8 @@ Crafted from `tensura:hipokute_grass` (Tensura's grass block crop).
 | seeds | `textures/item/seeds/bronze_coin_seeds.png` | `references/tensura/bronze_coin.png` |
 
 ### silver_coin (T2)
+
+House example (T2): `references/ours/insectar_{flower,essence,seeds}.png`
 
 | File | Target | References |
 |---|---|---|
@@ -64,6 +97,8 @@ Crafted from `tensura:hipokute_grass` (Tensura's grass block crop).
 
 ### gold_coin (T3)
 
+House example (T3 resource): `references/ours/slime_core_{flower,essence,seeds}.png`
+
 | File | Target | References |
 |---|---|---|
 | flower | `textures/block/flower/gold_coin_flower.png` | `references/tensura/gold_coin.png` |
@@ -72,6 +107,8 @@ Crafted from `tensura:hipokute_grass` (Tensura's grass block crop).
 
 ### stellar_gold_coin (T5)
 
+House example (T5): `references/ours/moonlight_{flower,essence,seeds}.png`
+
 | File | Target | References |
 |---|---|---|
 | flower | `textures/block/flower/stellar_gold_coin_flower.png` | `references/tensura/stellar_gold_coin.png` |
@@ -79,6 +116,8 @@ Crafted from `tensura:hipokute_grass` (Tensura's grass block crop).
 | seeds | `textures/item/seeds/stellar_gold_coin_seeds.png` | `references/tensura/stellar_gold_coin.png` |
 
 ### megalodon (T4 mob crop)
+
+House example (T4 mob): `references/ours/orc_{flower,essence,seeds}.png`
 
 Soul crop — seed = 4 soul jars + 4 Imperium Essence; essence crafts
 `raw_megalodon_meat` (+ soul extraction back to souls).
@@ -90,6 +129,8 @@ Soul crop — seed = 4 soul jars + 4 Imperium Essence; essence crafts
 | seeds | `textures/item/seeds/megalodon_seeds.png` | `references/tensura/megalodon.png`, meat icons |
 
 ### cattledeer (T2 mob crop)
+
+House example (T2 mob): `references/ours/insectar_{flower,essence,seeds}.png`
 
 Soul crop — essence crafts `cattledeer_beef` (+ soul extraction).
 
