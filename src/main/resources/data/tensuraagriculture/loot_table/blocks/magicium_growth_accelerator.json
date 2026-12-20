@@ -2,12 +2,12 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "name": "tensuraagriculture:magicule_growth_core",
+      "name": "tensuraagriculture:magicium_growth_accelerator",
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "tensuraagriculture:magicule_growth_core"
+          "name": "tensuraagriculture:magicium_growth_accelerator"
         }
       ],
       "conditions": [

@@ -21,10 +21,10 @@ public class ModBlocks {
             () -> new InfusedFarmlandBlock(TensuraCrops.MAGICIUM));
 
     /** Magicium-tier growth accelerator powered by an internal magicule buffer. */
-    public static final DeferredBlock<MagiculeGrowthCoreBlock> MAGICULE_GROWTH_CORE = BLOCKS.register(
-            "magicule_growth_core",
-            () -> new MagiculeGrowthCoreBlock(BlockBehaviour.Properties.of()
-                    .strength(2.0F, 6.0F)
+    public static final DeferredBlock<MagiciumGrowthAcceleratorBlock> MAGICIUM_GROWTH_ACCELERATOR = BLOCKS.register(
+            "magicium_growth_accelerator",
+            () -> new MagiciumGrowthAcceleratorBlock(BlockBehaviour.Properties.of()
+                    .strength(5.0F, 8.0F)
                     .sound(net.minecraft.world.level.block.SoundType.STONE)
                     .requiresCorrectToolForDrops()));
 

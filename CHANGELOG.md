@@ -3,7 +3,19 @@
 ## Unreleased
 
 - **Magicium tier** added (tier 6): Magicium Essence, Magicium Farmland,
-  9 re-towered crops, Growth Accelerator-style **Magicule Growth Core**.
+  9 re-towered crops, Growth Accelerator-style **Magicium Growth
+  Accelerator** (renamed from Magicule Growth Core; registry ID
+  `magicium_growth_accelerator` — placed old cores become air).
+- **Magicium Growth Accelerator rework**: matches MA accelerator mechanics —
+  randomized ±10% cycle, unlimited vertical stacking, MA-style tooltip,
+  range config `growth_accelerator.range` (default 63). Fuel buffer,
+  comparator and `crops_only` unchanged. Config section renamed
+  `[growth_core]` → `[growth_accelerator]` with automatic migration;
+  feature toggle `growth_accelerator` (legacy `growth_core` still works).
+- **Phase E crops**: Magic Stone crop, Daemon Core recipe (8 daemon + 1
+  magic stone essence), Hipokute Grass, bronze/silver/gold/stellar coins,
+  element core recipes (empty + 5 elements), Megalodon and Cattledeer mob
+  crops with soul extraction.
 - **`farming.magicium_strict_farmland`** (default `true`): Magicium crops only
   grow on Magicium Farmland. Existing Magicium crops planted on Supremium
   farmland stop growing until this is set `false` or the player switches to

@@ -6,12 +6,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Internal magicule buffer for the Magicule Growth Core. */
-public class MagiculeGrowthCoreBlockEntity extends BlockEntity {
+/** Internal magicule buffer for the Magicium Growth Accelerator. */
+public class MagiciumGrowthAcceleratorBlockEntity extends BlockEntity {
     private double buffer;
 
-    public MagiculeGrowthCoreBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.MAGICULE_GROWTH_CORE.get(), pos, state);
+    public MagiciumGrowthAcceleratorBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.MAGICIUM_GROWTH_ACCELERATOR.get(), pos, state);
     }
 
     public double getBuffer() {
@@ -19,7 +19,7 @@ public class MagiculeGrowthCoreBlockEntity extends BlockEntity {
     }
 
     public void setBuffer(double buffer) {
-        this.buffer = Math.max(0.0, Math.min(Config.growthCoreBufferSize(), buffer));
+        this.buffer = Math.max(0.0, Math.min(Config.growthAcceleratorBufferSize(), buffer));
     }
 
     @Override

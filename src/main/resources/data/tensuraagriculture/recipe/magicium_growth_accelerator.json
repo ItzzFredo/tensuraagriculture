@@ -15,13 +15,13 @@
   " # "
  ],
  "result": {
-  "id": "tensuraagriculture:magicule_growth_core",
+  "id": "tensuraagriculture:magicium_growth_accelerator",
   "count": 1
  },
  "neoforge:conditions": [
   {
    "type": "tensuraagriculture:feature_enabled",
-   "feature": "growth_core"
+   "feature": "growth_accelerator"
   }
  ]
 }

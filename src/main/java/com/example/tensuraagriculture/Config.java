@@ -11,6 +11,32 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
+    /**
+     * One-time migration for the growth_core -> growth_accelerator rename.
+     * Rewrites the legacy section/key names in the common config file before
+     * NeoForge parses it, so existing values are kept instead of resetting.
+     * Must run before the config spec is registered/loaded.
+     */
+    public static void migrateLegacyGrowthCoreConfig() {
+        try {
+            java.nio.file.Path file = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get()
+                    .resolve("tensuraagriculture-common.toml");
+            if (!java.nio.file.Files.exists(file)) {
+                return;
+            }
+            String text = java.nio.file.Files.readString(file);
+            String migrated = text
+                    .replace("[growth_core]", "[growth_accelerator]")
+                    .replace("growth_core_enabled", "growth_accelerator_enabled")
+                    .replace("vertical_range", "range");
+            if (!migrated.equals(text)) {
+                java.nio.file.Files.writeString(file, migrated);
+            }
+        } catch (Exception e) {
+            TensuraAgriculture.LOGGER.warn("Failed to migrate legacy growth_core config keys", e);
+        }
+    }
+
     public record CropSettings(
             ModConfigSpec.BooleanValue enabled,
             ModConfigSpec.ConfigValue<String> tier,
@@ -40,7 +66,7 @@ public class Config {
                     .define("enabled", cropDefault);
             featureDefaults.put("crop:" + def.name(), cropDefault);
             var tier = BUILDER
-                    .comment("Growth tier and seed recipe essence cost. One of: elemental, 1, 2, 3, 4, 5")
+                    .comment("Growth tier and seed recipe essence cost. One of: elemental, 1, 2, 3, 4, 5, 6 (or magicium)")
                     .define("tier", def.tier().getName());
             var material = BUILDER
                     .comment("Seed ingredient: item id, '#tag' for an item tag, or 'soul:' + entity id(s joined by '+') for mob crops.")
@@ -65,41 +91,41 @@ public class Config {
                 .define("magicium_strict_farmland", true);
         BUILDER.pop();
 
-        BUILDER.push("growth_core");
-        BUILDER.comment("Magicule Growth Core tuning. Place the core under farmland;")
-                .comment("it randomTicks the crop above every tick_seconds. Each")
-                .comment("randomTick costs magicule_per_tick from an internal buffer")
-                .comment("refilled by right-clicking it with magic crystals.");
-        growthCoreVerticalRange = BUILDER
-                .comment("How far above the core the crop may be (Awakened Supremium")
-                .comment("accelerator reaches 54; the core goes further).")
-                .defineInRange("vertical_range", 64, 1, 256);
-        growthCoreGrowthMultiplier = BUILDER
+        BUILDER.push("growth_accelerator");
+        BUILDER.comment("Magicium Growth Accelerator tuning. Place the accelerator under")
+                .comment("farmland; it randomTicks the crop above every ~tick_seconds")
+                .comment("(randomized +/-10% each cycle, like the MA accelerators).")
+                .comment("Each randomTick costs magicule_per_tick from an internal")
+                .comment("buffer refilled by right-clicking it with magic crystals.")
+                .comment("The legacy [growth_core] section and growth_core_enabled key")
+                .comment("are migrated automatically on first load.");
+        growthAcceleratorRange = BUILDER
+                .comment("How far above the accelerator the crop may be. The MA")
+                .comment("accelerators use 10/20/30/54; the Awakened Supremium one is 54.")
+                .defineInRange("range", 63, 1, 256);
+        growthAcceleratorGrowthMultiplier = BUILDER
                 .comment("Random growth ticks applied per cycle on every crop tier.")
                 .defineInRange("growth_multiplier", 5, 1, 64);
-        growthCoreTickSeconds = BUILDER
-                .comment("Seconds between growth cycles.")
+        growthAcceleratorTickSeconds = BUILDER
+                .comment("Seconds between growth cycles (actual delay varies +/-10%).")
                 .defineInRange("tick_seconds", 10, 1, 600);
-        growthCoreMagiculePerTick = BUILDER
+        growthAcceleratorMagiculePerTick = BUILDER
                 .comment("Magicule drained from the buffer per randomTick applied.")
                 .defineInRange("magicule_per_tick", 1.0, 0.0, 100000.0);
-        growthCoreBufferSize = BUILDER
+        growthAcceleratorBufferSize = BUILDER
                 .comment("Maximum magicule the internal buffer can hold.")
                 .defineInRange("buffer_size", 5000.0, 1.0, 1.0E9);
-        growthCoreMaxStack = BUILDER
-                .comment("Max cores in one contiguous vertical stack that stay active.")
-                .defineInRange("max_stack", 4, 1, 16);
-        growthCoreFuelLow = BUILDER
+        growthAcceleratorFuelLow = BUILDER
                 .comment("Magicule added per low-quality magic crystal.")
                 .defineInRange("fuel_low_magicule", 100.0, 0.0, 1.0E9);
-        growthCoreFuelMedium = BUILDER
+        growthAcceleratorFuelMedium = BUILDER
                 .comment("Magicule added per medium-quality magic crystal.")
                 .defineInRange("fuel_medium_magicule", 300.0, 0.0, 1.0E9);
-        growthCoreFuelHigh = BUILDER
+        growthAcceleratorFuelHigh = BUILDER
                 .comment("Magicule added per high-quality magic crystal.")
                 .defineInRange("fuel_high_magicule", 800.0, 0.0, 1.0E9);
-        growthCoreCropsOnly = BUILDER
-                .comment("When true, the core only boosts Mystical Agriculture crops;")
+        growthAcceleratorCropsOnly = BUILDER
+                .comment("When true, the accelerator only boosts Mystical Agriculture crops;")
                 .comment("when false, any bonemealable block (grass, saplings, etc.) counts.")
                 .define("crops_only", true);
         BUILDER.pop();
@@ -281,10 +307,10 @@ public class Config {
                 .comment("Enable the Hihi'Irokane Bottle (Life Seed altar material).")
                 .define("hihiirokane_bottle_enabled", true);
         featureDefaults.put("hihiirokane_bottle", true);
-        growthCoreEnabled = BUILDER
-                .comment("Enable the Magicule Growth Core block and recipe.")
-                .define("growth_core_enabled", true);
-        featureDefaults.put("growth_core", true);
+        growthAcceleratorEnabled = BUILDER
+                .comment("Enable the Magicium Growth Accelerator block and recipe.")
+                .define("growth_accelerator_enabled", true);
+        featureDefaults.put("growth_accelerator", true);
         BUILDER.pop();
 
         BUILDER.push("prodigy");
@@ -399,17 +425,16 @@ public class Config {
     private static ModConfigSpec.BooleanValue lifeBottleDiminishing;
     private static ModConfigSpec.DoubleValue lifeBottleDiminishingFactor;
     private static ModConfigSpec.BooleanValue magiciumStrictFarmland;
-    private static ModConfigSpec.BooleanValue growthCoreEnabled;
-    private static ModConfigSpec.IntValue growthCoreVerticalRange;
-    private static ModConfigSpec.IntValue growthCoreGrowthMultiplier;
-    private static ModConfigSpec.IntValue growthCoreTickSeconds;
-    private static ModConfigSpec.DoubleValue growthCoreMagiculePerTick;
-    private static ModConfigSpec.DoubleValue growthCoreBufferSize;
-    private static ModConfigSpec.IntValue growthCoreMaxStack;
-    private static ModConfigSpec.DoubleValue growthCoreFuelLow;
-    private static ModConfigSpec.DoubleValue growthCoreFuelMedium;
-    private static ModConfigSpec.DoubleValue growthCoreFuelHigh;
-    private static ModConfigSpec.BooleanValue growthCoreCropsOnly;
+    private static ModConfigSpec.BooleanValue growthAcceleratorEnabled;
+    private static ModConfigSpec.IntValue growthAcceleratorRange;
+    private static ModConfigSpec.IntValue growthAcceleratorGrowthMultiplier;
+    private static ModConfigSpec.IntValue growthAcceleratorTickSeconds;
+    private static ModConfigSpec.DoubleValue growthAcceleratorMagiculePerTick;
+    private static ModConfigSpec.DoubleValue growthAcceleratorBufferSize;
+    private static ModConfigSpec.DoubleValue growthAcceleratorFuelLow;
+    private static ModConfigSpec.DoubleValue growthAcceleratorFuelMedium;
+    private static ModConfigSpec.DoubleValue growthAcceleratorFuelHigh;
+    private static ModConfigSpec.BooleanValue growthAcceleratorCropsOnly;
     private static ModConfigSpec.ConfigValue<String> skillPotionDuplicateMode;
     private static ModConfigSpec.DoubleValue skillPotionMasteryPercent;
     private static ModConfigSpec.ConfigValue<java.util.List<? extends String>> skillPotionWeights;
@@ -461,25 +486,24 @@ public class Config {
     public static boolean lifeBottleDiminishingReturns() { return lifeBottleDiminishing.get(); }
     public static double lifeBottleDiminishingFactor() { return lifeBottleDiminishingFactor.get(); }
     public static boolean magiciumStrictFarmland() { return magiciumStrictFarmland.get(); }
-    public static boolean growthCoreEnabled() { return growthCoreEnabled.get(); }
-    public static int growthCoreVerticalRange() { return growthCoreVerticalRange.get(); }
-    public static int growthCoreGrowthMultiplier() { return growthCoreGrowthMultiplier.get(); }
-    public static int growthCoreTickTicks() { return growthCoreTickSeconds.get() * 20; }
-    public static double growthCoreMagiculePerTick() { return growthCoreMagiculePerTick.get(); }
-    public static double growthCoreBufferSize() { return growthCoreBufferSize.get(); }
-    public static int growthCoreMaxStack() { return growthCoreMaxStack.get(); }
-    public static boolean growthCoreCropsOnly() { return growthCoreCropsOnly.get(); }
-    /** Magicule a crystal item adds to the core buffer, or null if not fuel. */
-    public static Double growthCoreFuelFor(net.minecraft.world.item.Item item) {
+    public static boolean growthAcceleratorEnabled() { return growthAcceleratorEnabled.get(); }
+    public static int growthAcceleratorRange() { return growthAcceleratorRange.get(); }
+    public static int growthAcceleratorGrowthMultiplier() { return growthAcceleratorGrowthMultiplier.get(); }
+    public static int growthAcceleratorTickSeconds() { return growthAcceleratorTickSeconds.get(); }
+    public static double growthAcceleratorMagiculePerTick() { return growthAcceleratorMagiculePerTick.get(); }
+    public static double growthAcceleratorBufferSize() { return growthAcceleratorBufferSize.get(); }
+    public static boolean growthAcceleratorCropsOnly() { return growthAcceleratorCropsOnly.get(); }
+    /** Magicule a crystal item adds to the accelerator buffer, or null if not fuel. */
+    public static Double growthAcceleratorFuelFor(net.minecraft.world.item.Item item) {
         net.minecraft.resources.ResourceLocation id =
                 net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
         if (id == null || !"tensura".equals(id.getNamespace())) {
             return null;
         }
         return switch (id.getPath()) {
-            case "low_quality_magic_crystal" -> growthCoreFuelLow.get();
-            case "medium_quality_magic_crystal" -> growthCoreFuelMedium.get();
-            case "high_quality_magic_crystal" -> growthCoreFuelHigh.get();
+            case "low_quality_magic_crystal" -> growthAcceleratorFuelLow.get();
+            case "medium_quality_magic_crystal" -> growthAcceleratorFuelMedium.get();
+            case "high_quality_magic_crystal" -> growthAcceleratorFuelHigh.get();
             default -> null;
         };
     }
@@ -629,7 +653,7 @@ public class Config {
             case "hihiirokane_bottle" -> hihiirokaneBottleEnabled;
             case "ore_sense" -> oreSenseEnabled;
             case "prodigy" -> prodigyEnabled;
-            case "growth_core" -> growthCoreEnabled;
+            case "growth_accelerator", "growth_core" -> growthAcceleratorEnabled;
             default -> null;
         };
     }
@@ -665,6 +689,7 @@ public class Config {
         keys.add("hihiirokane_bottle");
         keys.add("ore_sense");
         keys.add("prodigy");
+        keys.add("growth_accelerator");
         return keys;
     }
 

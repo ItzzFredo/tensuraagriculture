@@ -9,10 +9,10 @@ public class ModBlockEntities {
     public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
             DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, TensuraAgriculture.MODID);
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MagiculeGrowthCoreBlockEntity>>
-            MAGICULE_GROWTH_CORE = BLOCK_ENTITIES.register("magicule_growth_core",
-                    () -> BlockEntityType.Builder.of(MagiculeGrowthCoreBlockEntity::new,
-                            ModBlocks.MAGICULE_GROWTH_CORE.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MagiciumGrowthAcceleratorBlockEntity>>
+            MAGICIUM_GROWTH_ACCELERATOR = BLOCK_ENTITIES.register("magicium_growth_accelerator",
+                    () -> BlockEntityType.Builder.of(MagiciumGrowthAcceleratorBlockEntity::new,
+                            ModBlocks.MAGICIUM_GROWTH_ACCELERATOR.get()).build(null));
 
     public static void register(net.neoforged.bus.api.IEventBus modEventBus) {
         BLOCK_ENTITIES.register(modEventBus);

@@ -36,14 +36,15 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] T2 extraction yields raised 0.5 → 1.0 soul per item.
 - [ ] Cost should rise with tier: ~32 souls/seed (T2) < 48 (T3) < 64–140 (T4) < 160 (daemon). Bosses = 4 souls/seed but hard kills (intended).
 
-## Magicule Growth Core (Phase D4)
+## Magicium Growth Accelerator (was Magicule Growth Core)
 
-- [ ] Craft: 4 Magicium Essence + 1 Awakened Supremium Growth Accelerator (shaped, `growth_core` feature toggle).
-- [ ] Place under farmland with a crop above: crop grows faster (~5 randomTicks per 10 s per core, all tiers).
+- [ ] Craft: 4 Magicium Essence + 1 Awakened Supremium Growth Accelerator (shaped, `growth_accelerator` feature toggle; legacy `growth_core` still works).
+- [ ] Place under farmland with a crop above: crop grows faster (~5 randomTicks per ~10 s cycle, ±10% randomized like MA, all tiers). No stack cap — cores stack like MA accelerators.
 - [ ] Right-click with low/medium/high magic crystal: buffer fills (100/300/800 magicule defaults); buffer empties → growth stops.
-- [ ] Stack 5+ cores vertically: only `growth_core.max_stack` (4) stay active.
 - [ ] Buffer persists across save/reload; comparator output shows fill level.
-- [ ] Config: `vertical_range` 64, `growth_multiplier` 5, `tick_seconds` 10, `magicule_per_tick` 1.0, `buffer_size` 5000, `max_stack` 4.
+- [ ] Tooltip shows "Grows the plant above it faster.", "Range: 63 Blocks" and the mod name, like MA accelerators.
+- [ ] Config: `[growth_accelerator]` `range` 63, `growth_multiplier` 5, `tick_seconds` 10, `magicule_per_tick` 1.0, `buffer_size` 5000, `crops_only` true. Legacy `[growth_core]` keys auto-migrate.
+- [ ] NOTE: placed `magicule_growth_core` blocks become air after the registry rename — replace them.
 
 ## Multi-essence recipes (Phase B3)
 
@@ -69,9 +70,12 @@ All Phase E crops use generated placeholder PNGs — replace with real art:
   `textures/block/flower/<name>_flower.png`, `textures/item/essence/<name>_essence.png`,
   `textures/item/seeds/<name>_seeds.png` (16×16).
 - `magicium_essence.png` — simple generated icon, replace if desired.
-- `magicule_growth_core.png` — generated placeholder block texture.
+- `magicium_growth_accelerator.png` — generated placeholder block texture.
+- `magicium_essence.png` — simple generated icon, replace if desired (was the Awakened Supremium icon).
 
 ## Still open
 
 - [ ] Tempest Serpent stays at T2 (decision made — no action).
-- [ ] Phase E crops pending approval (magic stone, hipokute grass, coins, daemon core, element cores, megalodon, cattledeer).
+- [ ] ~~Phase E crops pending approval~~ — done (magic_stone, hipokute_grass, coins, daemon_core recipe, element cores, megalodon, cattledeer).
+- [ ] Magicium tier value: pending decision — keep 6 (collides with Agradditions Insanium value) or move to 7 ("Tier 7").
+- [ ] Life bottle chain needs `crop:life` enabled too, plus Magicium Farmland for Life seeds; creative tab only refreshes on restart.

@@ -157,6 +157,9 @@ public class TensuraAgriculture {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                 .addListener(com.example.tensuraagriculture.command.TensuraAgricultureCommand::register);
 
+        // Migrate legacy config keys before NeoForge loads the file.
+        Config.migrateLegacyGrowthCoreConfig();
+
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
