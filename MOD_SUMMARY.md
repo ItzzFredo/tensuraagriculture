@@ -16,7 +16,7 @@ Tensura Agriculture bridges the gap between Tensura's progression and Mystical A
 - **23 mob crops** — one seed per monster, crafted from **4 full soul jars** of that mob + 4 tier essence (either the crafting grid or the Infusion Altar). Multi-entity families share one crop (e.g. all three daemon types → one Daemon crop).
 - **Magicium tier** — the top crops (pure magisteel, orichalcum, adamantite, hihiirokane, monster leather special A, life, skill, charybdis, daemon) sit on a custom tier above Supremium, needing **Magicium Essence** (4 Supremium essence + high magic crystal) and **Magicium Farmland**.
 - **Magicium Growth Accelerator** — place under farmland like an MA growth accelerator: same column scan, randomized ~10 s cycle, unlimited stacking, MA-style tooltip. Reaches 63 blocks up (vs the Awakened Supremium accelerator's 54) and works on every crop tier. Each cycle applies 5 random growth ticks (configurable), draining magicule from an internal buffer refuelled by right-clicking it with low/medium/high magic crystals.
-- **2 special crops — Life and Skill Seeds** *(disabled by default, enable in config)* — Life seeds come from filled Hihi'Irokane Bottles (essence brews the stat bottles below); Skill seeds come from magic tomes (essence brews the skill potions).
+- **2 special crops — Life and Skill Seeds** — Life seeds come from filled Hihi'Irokane Bottles (essence brews the stat bottles below); Skill seeds come from magic tomes (essence brews the skill potions).
 - **Soul economy** — a mob seed needs **4 completely full soul jars** (4 × the jar's soul requirement). Jars fill passively only while holding a **Soulium Dagger** (~1 soul per kill, more with the Soul Siphoner enchant), or via **soul_extraction recipes** that convert mob drops into souls. Per-crop jar sizes are configurable (`crops.<name>.souls`); boss crops cost 4 boss kills per seed by design.
 - Each crop's essence uncrafts back into its Tensura material(s); rarer secondary drops cost more essence.
 
@@ -75,7 +75,7 @@ Minecraft **1.21.1**, **NeoForge**.
 
 All settings live in `config/tensuraagriculture-common.toml`:
 
-- **`[crops.<name>]`** — per-crop `enabled`, `tier`, and `material` overrides (35 crops; `life` defaults to disabled)
+- **`[crops.<name>]`** — per-crop `enabled`, `tier`, and `material` overrides (all crops default to enabled)
 - **`[ore_sense.general]`** — pulse duration, cooldowns, radii, pick limits, magicule costs, mastery divisor, scan interval, ores-to-learn
 - **`[life_bottles.general]`** — bottle EP cost, stat boost multiplier, optional per-type drink cap and diminishing returns
 - **`[skill_potions.essence_counts]`** — skill essence required per potion kind (catalysts live in `[skill_potions.catalysts]`). Note: JEI/recipe viewers show a single essence icon; the real recipe needs the configured count plus one catalyst.

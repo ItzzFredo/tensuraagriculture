@@ -121,17 +121,16 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new CropDef("stellar_gold_coin",      CropTier.FIVE,  0xFFFFFF, "tensura:stellar_gold_coin",        true),
 
             // Life Seeds: seeds are crafted from filled Hihi'Irokane bottles.
-            // Disabled by default (see DEFAULT_DISABLED); its essence crafts
-            // the EP/Magicule/Aura bottles.
+            // Its essence crafts the EP/Magicule/Aura bottles.
             new CropDef("life",                   MAGICIUM, 0xFFFFFF, "tensuraagriculture:hihiirokane_bottle_filled", true),
 
             // Skill Seeds: seeds are crafted from magic tomes; its essence
-            // brews the skill potion line. Disabled by default like Life.
+            // brews the skill potion line.
             new CropDef("skill",                  MAGICIUM, 0xFFFFFF, "tensura:magic_tome",        true)
     );
 
-    /** Crops whose config "enabled" flag defaults to false for new installs. */
-    public static final java.util.Set<String> DEFAULT_DISABLED = java.util.Set.of("life", "skill");
+    /** Crops whose config "enabled" flag defaults to false for new installs. Empty = all crops opt-out. */
+    public static final java.util.Set<String> DEFAULT_DISABLED = java.util.Set.of();
 
     /**
      * One mob crop: seeds are crafted from a Soul Jar of the mob plus the

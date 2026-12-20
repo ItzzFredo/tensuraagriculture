@@ -432,11 +432,11 @@ public class Config {
         BUILDER.pop();
 
         BUILDER.push("prodigy");
-        BUILDER.comment("Prodigy unique skill and its talent tree (disabled by default).");
+        BUILDER.comment("Prodigy unique skill and its talent tree.");
         prodigyEnabled = BUILDER
                 .comment("Enable the Prodigy skill.")
-                .define("enabled", false);
-        featureDefaults.put("prodigy", false);
+                .define("enabled", true);
+        featureDefaults.put("prodigy", true);
         prodigyMaxMasteryMultiplier = BUILDER
                 .comment("Hard cap on the total mastery multiplier granted by Prodigy itself")
                 .comment("(core passives + talent nodes combined). Does not limit other mods.")

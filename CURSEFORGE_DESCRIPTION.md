@@ -67,7 +67,6 @@ Everything lives in `config/tensuraagriculture-common.toml` (in-game `/tensuraag
 - **`life_bottles.*`** — EP fill cost, stat boost multiplier
 - **`skill_potions.*`** — duplicate mode, mastery percent, per-potion catalysts, per-category blacklists, skill weights, spirit rank weights, foreign skill assignments
 
-**⚠️ Life and Skill crops are disabled by default** — enable them in the config to use those features.
 
 ## 🔗 Dependencies
 

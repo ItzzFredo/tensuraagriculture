@@ -15,7 +15,7 @@ conditions shipped. Ideas below the roster are not yet implemented.
 | 5 | zane_blood | tensura:zane_blood |
 | 6 | pure_magisteel, orichalcum, adamantite, hihiirokane, monster_leather_special_a, life*, skill* | tensura ingots / bottles / tomes |
 
-\* `life` and `skill` are disabled by default for new installs.
+\* `life` and `skill` are enabled by default (opt-out like everything else).
 
 ## Mob crops (23)
 
@@ -41,7 +41,7 @@ soul-extraction items.
 - [ ] Element cores — `element_core_empty`, `element_core_{earth,fire,water,wind,space}`
 - [ ] Mob crops: Megalodon, Cattledeer (verify entity IDs + soul types)
 - [ ] Later: Elemental Colossus, greater spirits, slime evolutions, Orc Lord,
-      Direwolf line, Revival Elixir, reset scrolls (disabled by default)
+      Direwolf line, Revival Elixir, reset scrolls
 - [ ] Dropped: `tempest_coin`, `holy_armaments_helmet` (IDs do not exist in the jar)
 
 Every new crop needs: seed, essence + flower textures, lang entries, a `crop:`

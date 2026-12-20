@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Everything is now opt-out**: all crops (including Life and Skill) and
+  the Prodigy skill default to enabled for new installs — disable any of
+  them in the config if unwanted. Note: existing configs keep their stored
+  values, so players who already have the mod must flip `enabled` manually.
 - **Magicium tier** added (tier 7 — moved from 6 to avoid colliding with
   Mystical Agradditions' Insanium tier, also value 6): Magicium Essence,
   Magicium Farmland, 9 re-towered crops, Growth Accelerator-style

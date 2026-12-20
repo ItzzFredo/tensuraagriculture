@@ -103,7 +103,7 @@ Head Start, Hard Lessons, toggle). The talent tree is the last stub.
 
 ### Design constraints already decided
 
-- Prodigy is opt-in: everything gated behind the skill toggle.
+- Prodigy is enabled by default (opt-out via config).
 - Never auto-granted by EP gain (`checkAcquiringRequirement` returns
   false — fixed in `083430e`). Obtained via character-creation starter
   pool or admin commands only.
