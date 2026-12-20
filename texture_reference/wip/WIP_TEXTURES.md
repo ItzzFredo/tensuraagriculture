@@ -2,9 +2,11 @@
 
 > **STATUS: COMPLETE** for the 26 crop/Magicium textures (delivered via
 > `texture_reference/finished-textures/` and integrated into
-> `src/main/resources/assets/tensuraagriculture/textures/`). One item
-> remains open: **Magicium Farmland** (see bottom). This document is kept
-> as the record of what was needed and which references were used.
+> `src/main/resources/assets/tensuraagriculture/textures/`).
+> **Magicium Farmland:** moist texture DONE (deep indigo, glowing violet
+> veins); dry texture still pending — see `magicium_farmland/` subfolder.
+> This document is kept as the record of what was needed and which
+> references were used.
 
 Placeholder textures shipped in the jar that needed real pixel art.
 Everything is **16×16 PNG (RGBA)** unless noted. Drop finished files at the
@@ -212,7 +214,7 @@ palette.
 - [x] magicium_essence.png
 - [x] magicium_growth_accelerator.png
 - [ ] magicium_farmland.png (dry) — template in `magicium_farmland/`
-- [ ] magicium_farmland_moist.png (moist) — template in `magicium_farmland/`
+- [x] magicium_farmland_moist.png (moist) — delivered, integrated
 
 (26 PNGs total. Mirrors the "Needs real art" section of
 `docs/testing_checklist.md`.)
