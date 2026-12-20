@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "tensuraagriculture:item/essence/stellar_gold_coin_essence"
+  }
+}
