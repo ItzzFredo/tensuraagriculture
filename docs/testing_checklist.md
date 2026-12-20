@@ -57,10 +57,21 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] 36 new chains exist for all 6 tiers × shears/bow/crossbow/fishing_rod/scythe/sickle; shears/scythe/sickle are in `minecraft:mineable/*` EP tags (62 entries).
 - [ ] With Agradditions absent: chains still load (they only reference `mysticalagriculture:` items).
 
+## Phase E crops (verified in game)
+
+- [x] `magic_stone` crop grows; essence crafts Magic Stone.
+- [x] `daemon_core` recipe: 8 daemon essence + 1 magic stone essence (conditions `crop:daemon` + `crop:magic_stone`).
+- [x] `hipokute_grass`, `bronze_coin`, `silver_coin`, `gold_coin`, `stellar_gold_coin` crops grow and essence-craft.
+- [x] Element core recipes (no new crops): empty core = 8 medium-crystal essence + 1 magic-stone essence; earth/fire/water/wind/space = 8 elemental essence + `tensura:element_core_empty`.
+- [x] `megalodon` (T4, 20 souls/jar) and `cattledeer` (T2, 8 souls/jar) mob crops grow; soul extraction routes yield souls.
+
+## Cost ladder (Phase B2)
+
+- [ ] Leather C seed costs 3 essences, Leather B 5, High Magisteel 5; raw meats 3–4 essences (armorsaurus, blade tiger, sissie, giant ant leg, serpent meat, giant bat meat).
+
 ## Magicium extras
 
 - [ ] `magicium_essence` has its own texture (no longer the Awakened Supremium icon).
-- [ ] Growth Core: `growth_core.crops_only = true` (default) — core does NOT speed up grass/saplings/flowers; set false to allow any bonemealable.
 
 ## Needs real art (placeholder textures shipped)
 
@@ -69,15 +80,17 @@ All Phase E crops use generated placeholder PNGs — replace with real art:
   `stellar_gold_coin`, `megalodon`, `cattledeer` — each needs
   `textures/block/flower/<name>_flower.png`, `textures/item/essence/<name>_essence.png`,
   `textures/item/seeds/<name>_seeds.png` (16×16).
-- `magicium_essence.png` — simple generated icon, replace if desired.
-- `magicium_growth_accelerator.png` — generated placeholder block texture.
 - `magicium_essence.png` — simple generated icon, replace if desired (was the Awakened Supremium icon).
+- `magicium_growth_accelerator.png` — generated placeholder block texture.
 
 ## Still open
 
 - [ ] Tempest Serpent stays at T2 (decision made — no action).
-- [ ] ~~Phase E crops pending approval~~ — done (magic_stone, hipokute_grass, coins, daemon_core recipe, element cores, megalodon, cattledeer).
-- [ ] Magicium tier is now **7** (was 6, moved to avoid the Agradditions Insanium value-6 collision). Tooltips show "Tier: 7".
-- [ ] Farmland is not tier-gated by default (MA's `requiresEffectiveFarmland` is off). Every farmland grows every crop. Magicium Farmland only matters for the secondary-drop bonus when the MA option is on. Turning it on makes farmland exact-tier-only.
+
+## Config / tier verification (post-1e6f240)
+
+- [x] Phase E crops verified in game; B3 multi-essence recipes verified against jar; gear evolution chains verified.
+- [ ] Magicium tier is **7** (was 6, moved to avoid the Agradditions Insanium value-6 collision). Tooltips show "Tier: 7"; seeds need 4 Magicium Essence + 4 material.
 - [ ] First launch after update: log shows "Config schema v0 -> v1: reset N crop tier(s) to defaults"; `crops.*.tier` values return to code defaults (enabled/material/souls kept). `schema_version = 1` is written to the toml.
+- [ ] Farmland is not tier-gated by default (MA's `requiresEffectiveFarmland` is off). Every farmland grows every crop. Magicium Farmland only matters for the secondary-drop bonus when the MA option is on. Turning it on makes farmland exact-tier-only.
 - [ ] Life bottle route: enable `features.ep_bottle_enabled` (or the bottle type) AND `crops.life.enabled`, restart (creative tabs populate at startup), grow **Life** seeds on **Magicium Farmland** (Life is a Magicium crop; seeds = 4 filled Hihi'Irokane Bottles + 4 Magicium Essence + crafting), harvest Life essence, then craft the EP Bottle. Fallback: `/give @s tensuraagriculture:ep_bottle`.
