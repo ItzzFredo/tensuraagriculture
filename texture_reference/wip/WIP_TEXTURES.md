@@ -1,10 +1,10 @@
 # WIP — Textures Needed
 
-> **STATUS: COMPLETE.** Real art was delivered in
+> **STATUS: COMPLETE** for the 26 crop/Magicium textures (delivered via
 > `texture_reference/finished-textures/` and integrated into
-> `src/main/resources/assets/tensuraagriculture/textures/` — all 26 files.
-> This document is kept as the record of what was needed and which
-> references were used. `references/` below is the reference set.
+> `src/main/resources/assets/tensuraagriculture/textures/`). One item
+> remains open: **Magicium Farmland** (see bottom). This document is kept
+> as the record of what was needed and which references were used.
 
 Placeholder textures shipped in the jar that needed real pixel art.
 Everything is **16×16 PNG (RGBA)** unless noted. Drop finished files at the
@@ -174,6 +174,30 @@ Soul crop — essence crafts `cattledeer_beef` (+ soul extraction).
 
 ---
 
+## Still needed
+
+### magicium_farmland — dry + moist top textures (16×16 each)
+
+Magicium Farmland no longer borrows MA's `infused_farmland` model — it has
+its own model (`tensuraagriculture:block/magicium_farmland[_moist]`) using
+vanilla dirt for the sides and a custom top texture. Two files needed:
+
+- `src/main/resources/assets/tensuraagriculture/textures/block/magicium_farmland.png` (dry)
+- `src/main/resources/assets/tensuraagriculture/textures/block/magicium_farmland_moist.png` (moist, moisture=7)
+
+**Templates to paint over:** `magicium_farmland_dry_TEMPLATE.png` and
+`magicium_farmland_moist_TEMPLATE.png` in this folder (currently vanilla
+farmland art as placeholder). Same UV layout as vanilla farmland — the top
+face spans the full 16×16, `uv [0,1,16,16]` on the sides is unused dirt.
+
+Note: the model keeps `tintindex` on the faces (same as MA's farmland), so
+the top will take the biome tint like vanilla farmland. If the design
+should NOT be tinted, say so and I'll strip the tintindex.
+
+References: vanilla `farmland.png`/`farmland_moist.png` (the templates),
+`references/mysticalagriculture/` accelerator textures for the tier-7
+palette.
+
 ## Checklist
 
 - [x] magic_stone flower / essence / seeds
@@ -186,6 +210,8 @@ Soul crop — essence crafts `cattledeer_beef` (+ soul extraction).
 - [x] cattledeer flower / essence / seeds
 - [x] magicium_essence.png
 - [x] magicium_growth_accelerator.png
+- [ ] magicium_farmland.png (dry) — template in this folder
+- [ ] magicium_farmland_moist.png (moist) — template in this folder
 
 (26 PNGs total. Mirrors the "Needs real art" section of
 `docs/testing_checklist.md`.)

@@ -1,0 +1,8 @@
+{
+  "parent": "tensuraagriculture:block/magicium_farmland",
+  "textures": {
+    "particle": "minecraft:block/dirt",
+    "dirt": "minecraft:block/dirt",
+    "top": "tensuraagriculture:block/magicium_farmland_moist"
+  }
+}
