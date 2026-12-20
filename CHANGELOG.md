@@ -27,10 +27,15 @@
   for only these two crops.
 - **Magicium Growth Accelerator rework**: matches MA accelerator mechanics —
   randomized ±10% cycle, unlimited vertical stacking, MA-style tooltip,
-  range config `growth_accelerator.range` (default 63). Fuel buffer,
-  comparator and `crops_only` unchanged. Config section renamed
-  `[growth_core]` → `[growth_accelerator]` with automatic migration;
-  feature toggle `growth_accelerator` (legacy `growth_core` still works).
+  range config `growth_accelerator.range` (default 63). Config section
+  renamed `[growth_core]` → `[growth_accelerator]` with automatic
+  migration; feature toggle `growth_accelerator` (legacy `growth_core`
+  still works). **Fuel removed**: the magic-crystal buffer, magicule cost,
+  comparator output and block entity are gone — it always works, applying
+  `growth_multiplier` (5) randomTicks per ~10 s cycle across range 63,
+  clearly outperforming the Awakened Supremium accelerator (1 tick, range
+  54). The `magicule_per_tick`, `buffer_size` and `fuel_*_magicule` config
+  keys were removed; stale entries are dropped on config rewrite.
 - **Phase E crops**: Magic Stone crop, Daemon Core recipe (8 daemon + 1
   magic stone essence), Hipokute Grass, bronze/silver/gold/stellar coins,
   element core recipes (empty + 5 elements), Megalodon and Cattledeer mob

@@ -227,11 +227,11 @@ public class Config {
         BUILDER.push("growth_accelerator");
         BUILDER.comment("Magicium Growth Accelerator tuning. Place the accelerator under")
                 .comment("farmland; it randomTicks the crop above every ~tick_seconds")
-                .comment("(randomized +/-10% each cycle, like the MA accelerators).")
-                .comment("Each randomTick costs magicule_per_tick from an internal")
-                .comment("buffer refilled by right-clicking it with magic crystals.")
-                .comment("The legacy [growth_core] section and growth_core_enabled key")
-                .comment("are migrated automatically on first load.");
+                .comment("(randomized +/-10% each cycle, like the MA accelerators),")
+                .comment("applying growth_multiplier ticks per cycle with no fuel cost.")
+                .comment("Stronger than the Awakened Supremium accelerator (range 63 vs 54,")
+                .comment("5 growth ticks vs 1 per cycle). The legacy [growth_core] section")
+                .comment("and growth_core_enabled key are migrated automatically on first load.");
         growthAcceleratorRange = BUILDER
                 .comment("How far above the accelerator the crop may be. The MA")
                 .comment("accelerators use 10/20/30/54; the Awakened Supremium one is 54.")
@@ -242,21 +242,6 @@ public class Config {
         growthAcceleratorTickSeconds = BUILDER
                 .comment("Seconds between growth cycles (actual delay varies +/-10%).")
                 .defineInRange("tick_seconds", 10, 1, 600);
-        growthAcceleratorMagiculePerTick = BUILDER
-                .comment("Magicule drained from the buffer per randomTick applied.")
-                .defineInRange("magicule_per_tick", 1.0, 0.0, 100000.0);
-        growthAcceleratorBufferSize = BUILDER
-                .comment("Maximum magicule the internal buffer can hold.")
-                .defineInRange("buffer_size", 5000.0, 1.0, 1.0E9);
-        growthAcceleratorFuelLow = BUILDER
-                .comment("Magicule added per low-quality magic crystal.")
-                .defineInRange("fuel_low_magicule", 100.0, 0.0, 1.0E9);
-        growthAcceleratorFuelMedium = BUILDER
-                .comment("Magicule added per medium-quality magic crystal.")
-                .defineInRange("fuel_medium_magicule", 300.0, 0.0, 1.0E9);
-        growthAcceleratorFuelHigh = BUILDER
-                .comment("Magicule added per high-quality magic crystal.")
-                .defineInRange("fuel_high_magicule", 800.0, 0.0, 1.0E9);
         growthAcceleratorCropsOnly = BUILDER
                 .comment("When true, the accelerator only boosts Mystical Agriculture crops;")
                 .comment("when false, any bonemealable block (grass, saplings, etc.) counts.")
@@ -562,11 +547,6 @@ public class Config {
     private static ModConfigSpec.IntValue growthAcceleratorRange;
     private static ModConfigSpec.IntValue growthAcceleratorGrowthMultiplier;
     private static ModConfigSpec.IntValue growthAcceleratorTickSeconds;
-    private static ModConfigSpec.DoubleValue growthAcceleratorMagiculePerTick;
-    private static ModConfigSpec.DoubleValue growthAcceleratorBufferSize;
-    private static ModConfigSpec.DoubleValue growthAcceleratorFuelLow;
-    private static ModConfigSpec.DoubleValue growthAcceleratorFuelMedium;
-    private static ModConfigSpec.DoubleValue growthAcceleratorFuelHigh;
     private static ModConfigSpec.BooleanValue growthAcceleratorCropsOnly;
     private static ModConfigSpec.ConfigValue<String> skillPotionDuplicateMode;
     private static ModConfigSpec.DoubleValue skillPotionMasteryPercent;
@@ -623,23 +603,7 @@ public class Config {
     public static int growthAcceleratorRange() { return growthAcceleratorRange.get(); }
     public static int growthAcceleratorGrowthMultiplier() { return growthAcceleratorGrowthMultiplier.get(); }
     public static int growthAcceleratorTickSeconds() { return growthAcceleratorTickSeconds.get(); }
-    public static double growthAcceleratorMagiculePerTick() { return growthAcceleratorMagiculePerTick.get(); }
-    public static double growthAcceleratorBufferSize() { return growthAcceleratorBufferSize.get(); }
     public static boolean growthAcceleratorCropsOnly() { return growthAcceleratorCropsOnly.get(); }
-    /** Magicule a crystal item adds to the accelerator buffer, or null if not fuel. */
-    public static Double growthAcceleratorFuelFor(net.minecraft.world.item.Item item) {
-        net.minecraft.resources.ResourceLocation id =
-                net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item);
-        if (id == null || !"tensura".equals(id.getNamespace())) {
-            return null;
-        }
-        return switch (id.getPath()) {
-            case "low_quality_magic_crystal" -> growthAcceleratorFuelLow.get();
-            case "medium_quality_magic_crystal" -> growthAcceleratorFuelMedium.get();
-            case "high_quality_magic_crystal" -> growthAcceleratorFuelHigh.get();
-            default -> null;
-        };
-    }
     public static String skillPotionDuplicateMode() { return skillPotionDuplicateMode.get(); }
     public static boolean skillPotionLevelUpMode() { return "levelup".equalsIgnoreCase(skillPotionDuplicateMode.get()); }
     public static double skillPotionMasteryPercent() { return skillPotionMasteryPercent.get(); }
