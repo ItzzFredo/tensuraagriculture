@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": {
+   "item": "mysticalagriculture:earth_elemental_essence"
+  },
+  "X": {
+   "item": "tensura:element_core_empty"
+  }
+ },
+ "pattern": [
+  "###",
+  "#X#",
+  "###"
+ ],
+ "result": {
+  "id": "tensura:element_core_earth",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:earth_elemental"
+  }
+ ]
+}

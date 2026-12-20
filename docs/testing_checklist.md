@@ -61,6 +61,16 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] `magicium_essence` has its own texture (no longer the Awakened Supremium icon).
 - [ ] Growth Core: `growth_core.crops_only = true` (default) — core does NOT speed up grass/saplings/flowers; set false to allow any bonemealable.
 
+## Needs real art (placeholder textures shipped)
+
+All Phase E crops use generated placeholder PNGs — replace with real art:
+- `magic_stone`, `hipokute_grass`, `bronze_coin`, `silver_coin`, `gold_coin`,
+  `stellar_gold_coin`, `megalodon`, `cattledeer` — each needs
+  `textures/block/flower/<name>_flower.png`, `textures/item/essence/<name>_essence.png`,
+  `textures/item/seeds/<name>_seeds.png` (16×16).
+- `magicium_essence.png` — simple generated icon, replace if desired.
+- `magicule_growth_core.png` — generated placeholder block texture.
+
 ## Still open
 
 - [ ] Tempest Serpent stays at T2 (decision made — no action).

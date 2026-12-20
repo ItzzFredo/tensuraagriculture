@@ -114,6 +114,11 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new CropDef("elemental_essence",      CropTier.FOUR,  0xFFFFFF, "tensura:elemental_essence",        true),
             new CropDef("zane_blood",             CropTier.FIVE,  0xFFFFFF, "tensura:zane_blood",               true),
             new CropDef("magic_stone",            CropTier.THREE, 0xFFFFFF, "tensura:magic_stone",              true),
+            new CropDef("hipokute_grass",         CropTier.ONE,   0xFFFFFF, "tensura:hipokute_grass",           true),
+            new CropDef("bronze_coin",            CropTier.ONE,   0xFFFFFF, "tensura:bronze_coin",              true),
+            new CropDef("silver_coin",            CropTier.TWO,   0xFFFFFF, "tensura:silver_coin",              true),
+            new CropDef("gold_coin",              CropTier.THREE, 0xFFFFFF, "tensura:gold_coin",                true),
+            new CropDef("stellar_gold_coin",      CropTier.FIVE,  0xFFFFFF, "tensura:stellar_gold_coin",        true),
 
             // Life Seeds: seeds are crafted from filled Hihi'Irokane bottles.
             // Disabled by default (see DEFAULT_DISABLED); its essence crafts
@@ -155,6 +160,9 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new MobCropDef("spear_toro",      CropTier.THREE, 0xFFFFFF, "soul:tensura:spear_toro", 12, 0xCD853F, true),
             new MobCropDef("one_eyed_owl",    CropTier.THREE, 0xFFFFFF, "soul:tensura:one_eyed_owl", 12, 0x9370DB, true),
             new MobCropDef("dragon_peacock",  CropTier.THREE, 0xFFFFFF, "soul:tensura:dragon_peacock", 12, 0x228B22, true),
+            new MobCropDef("cattledeer",      CropTier.TWO,   0xFFFFFF, "soul:tensura:cattledeer",                8, 0xDEB887, true),
+            new MobCropDef("megalodon",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:megalodon",                  20, 0x4682B4, true),
+
             new MobCropDef("lizardman",       CropTier.FOUR,  0xFFFFFF, "soul:tensura:lizardman",                         16, 0x556B2F, true),
 
             new MobCropDef("pegacorn",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:pegacorn",                          35, 0xFFD700, true),

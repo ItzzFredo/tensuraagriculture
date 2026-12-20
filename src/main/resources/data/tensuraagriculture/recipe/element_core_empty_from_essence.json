@@ -1,0 +1,31 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "misc",
+ "key": {
+  "#": {
+   "item": "mysticalagriculture:medium_magic_crystal_essence"
+  },
+  "X": {
+   "item": "mysticalagriculture:magic_stone_essence"
+  }
+ },
+ "pattern": [
+  "###",
+  "#X#",
+  "###"
+ ],
+ "result": {
+  "id": "tensura:element_core_empty",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:magic_stone"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:medium_magic_crystal"
+  }
+ ]
+}
