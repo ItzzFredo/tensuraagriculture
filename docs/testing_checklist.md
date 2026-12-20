@@ -24,9 +24,9 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 ## Magicium (Phase D1–D3)
 
 - [ ] Craft `magicium_essence` (4 supremium essence + high magic crystal) and `magicium_farmland` (farmland + magicium essence + high magic crystal).
-- [ ] Infuse a Hihi'Irokane seed (4 magicium essence in infusion altar), plant on magicium farmland: grows.
+- [ ] Infuse a Hihi'Irokane seed (4 magicium essence in infusion altar), plant on magicium farmland: grows. (By default it also grows on ANY farmland — see farmland note below.)
 - [ ] Break magicium farmland in survival: drops itself with silk touch, dirt + essence chance otherwise; mines at shovel speed.
-- [ ] Plant on supremium farmland: should FAIL while `farming.magicium_strict_farmland = true` (default); set false and confirm it works (migration fallback).
+- [ ] `farming.magicium_strict_farmland` only matters when MA's `requiresEffectiveFarmland` is enabled (off by default): with it on, supremium farmland fails for Magicium crops while strict=true, works when false.
 - [ ] Re-tiered seeds: mithril/crystals need the lower-tier essences in seed crafting.
 
 ## Soul economy (Phase B1)
@@ -78,6 +78,6 @@ All Phase E crops use generated placeholder PNGs — replace with real art:
 - [ ] Tempest Serpent stays at T2 (decision made — no action).
 - [ ] ~~Phase E crops pending approval~~ — done (magic_stone, hipokute_grass, coins, daemon_core recipe, element cores, megalodon, cattledeer).
 - [ ] Magicium tier is now **7** (was 6, moved to avoid the Agradditions Insanium value-6 collision). Tooltips show "Tier: 7".
-- [ ] Farmland is tier-locked like MA: Insanium farmland cannot grow Magicium crops; Magicium farmland grows ONLY Magicium crops (+Supremium when `magicium_strict_farmland=false`) — it does NOT grow Insanium or lower-tier crops.
+- [ ] Farmland is not tier-gated by default (MA's `requiresEffectiveFarmland` is off). Every farmland grows every crop. Magicium Farmland only matters for the secondary-drop bonus when the MA option is on. Turning it on makes farmland exact-tier-only.
 - [ ] First launch after update: log shows "Config schema v0 -> v1: reset N crop tier(s) to defaults"; `crops.*.tier` values return to code defaults (enabled/material/souls kept). `schema_version = 1` is written to the toml.
 - [ ] Life bottle route: enable `features.ep_bottle_enabled` (or the bottle type) AND `crops.life.enabled`, restart (creative tabs populate at startup), grow **Life** seeds on **Magicium Farmland** (Life is a Magicium crop; seeds = 4 filled Hihi'Irokane Bottles + 4 Magicium Essence + crafting), harvest Life essence, then craft the EP Bottle. Fallback: `/give @s tensuraagriculture:ep_bottle`.

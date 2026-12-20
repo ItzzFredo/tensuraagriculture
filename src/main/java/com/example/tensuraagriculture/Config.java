@@ -147,8 +147,12 @@ public class Config {
         BUILDER.push("farming");
         BUILDER.comment("Farmland and growth tuning.");
         magiciumStrictFarmland = BUILDER
-                .comment("When true, Magicium-tier crops only grow on magicium_farmland.")
-                .comment("When false, Supremium farmland also works (migration-friendly).")
+                .comment("Only used when Mystical Agriculture's 'requiresEffectiveFarmland'")
+                .comment("option is enabled (it is off by default, so farmland is not")
+                .comment("tier-gated at all). When that option is on: true = Magicium crops")
+                .comment("only grow on magicium_farmland; false = Supremium farmland also")
+                .comment("works (migration-friendly). Also affects the secondary seed-drop")
+                .comment("bonus, which checks effective farmland regardless of that option.")
                 .define("magicium_strict_farmland", true);
         BUILDER.pop();
 

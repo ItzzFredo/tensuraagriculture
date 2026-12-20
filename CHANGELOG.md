@@ -22,10 +22,12 @@
   magic stone essence), Hipokute Grass, bronze/silver/gold/stellar coins,
   element core recipes (empty + 5 elements), Megalodon and Cattledeer mob
   crops with soul extraction.
-- **`farming.magicium_strict_farmland`** (default `true`): Magicium crops only
-  grow on Magicium Farmland. Existing Magicium crops planted on Supremium
-  farmland stop growing until this is set `false` or the player switches to
-  Magicium Farmland.
+- **`farming.magicium_strict_farmland`** (default `true`): only does
+  anything when Mystical Agriculture's `requiresEffectiveFarmland` option
+  is enabled (off by default — farmland is then not tier-gated at all).
+  With that option on, `true` = Magicium crops only grow on Magicium
+  Farmland; `false` = Supremium farmland also works. It also affects the
+  secondary seed-drop bonus, which checks effective farmland regardless.
 - **Skill potion essence costs** are per-kind config values
   (`skill_potions.essence_counts`): common 1, resistance/intrinsic/magic/
   battlewill 2, extra/spiritual/mastery 3, unique 4, ultimate 8. Set every
