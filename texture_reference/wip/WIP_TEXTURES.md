@@ -185,9 +185,10 @@ vanilla dirt for the sides and a custom top texture. Two files needed:
 - `src/main/resources/assets/tensuraagriculture/textures/block/magicium_farmland.png` (dry)
 - `src/main/resources/assets/tensuraagriculture/textures/block/magicium_farmland_moist.png` (moist, moisture=7)
 
-**Templates to paint over:** `magicium_farmland_dry_TEMPLATE.png` and
-`magicium_farmland_moist_TEMPLATE.png` in this folder (currently vanilla
-farmland art as placeholder). Same UV layout as vanilla farmland — the top
+**Templates to paint over:** `magicium_farmland/magicium_farmland_dry_TEMPLATE.png`
+and `magicium_farmland/magicium_farmland_moist_TEMPLATE.png` (in the
+`magicium_farmland/` subfolder, with its own README). Currently vanilla
+farmland art as placeholder. Same UV layout as vanilla farmland — the top
 face spans the full 16×16, `uv [0,1,16,16]` on the sides is unused dirt.
 
 Note: the model keeps `tintindex` on the faces (same as MA's farmland), so
@@ -210,8 +211,8 @@ palette.
 - [x] cattledeer flower / essence / seeds
 - [x] magicium_essence.png
 - [x] magicium_growth_accelerator.png
-- [ ] magicium_farmland.png (dry) — template in this folder
-- [ ] magicium_farmland_moist.png (moist) — template in this folder
+- [ ] magicium_farmland.png (dry) — template in `magicium_farmland/`
+- [ ] magicium_farmland_moist.png (moist) — template in `magicium_farmland/`
 
 (26 PNGs total. Mirrors the "Needs real art" section of
 `docs/testing_checklist.md`.)
