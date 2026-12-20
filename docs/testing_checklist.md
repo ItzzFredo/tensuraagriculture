@@ -73,15 +73,17 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 
 - [ ] `magicium_essence` has its own texture (no longer the Awakened Supremium icon).
 
-## Needs real art (placeholder textures shipped)
+## Needs real art — DONE
 
-All Phase E crops use generated placeholder PNGs — replace with real art:
-- `magic_stone`, `hipokute_grass`, `bronze_coin`, `silver_coin`, `gold_coin`,
-  `stellar_gold_coin`, `megalodon`, `cattledeer` — each needs
-  `textures/block/flower/<name>_flower.png`, `textures/item/essence/<name>_essence.png`,
-  `textures/item/seeds/<name>_seeds.png` (16×16).
-- `magicium_essence.png` — simple generated icon, replace if desired (was the Awakened Supremium icon).
-- `magicium_growth_accelerator.png` — generated placeholder block texture.
+All placeholder textures replaced with real art (delivered via
+`texture_reference/finished-textures/`, integrated into the jar):
+- Phase E crops `magic_stone`, `hipokute_grass`, `bronze_coin`,
+  `silver_coin`, `gold_coin`, `stellar_gold_coin`, `megalodon`,
+  `cattledeer` — flower/essence/seeds each.
+- `magicium_essence.png` icon.
+- `magicium_growth_accelerator.png` block texture.
+
+See `texture_reference/wip/WIP_TEXTURES.md` for the original spec.
 
 ## Still open
 

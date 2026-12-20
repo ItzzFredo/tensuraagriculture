@@ -1,6 +1,12 @@
 # WIP — Textures Needed
 
-Placeholder textures shipped in the jar that still need real pixel art.
+> **STATUS: COMPLETE.** Real art was delivered in
+> `texture_reference/finished-textures/` and integrated into
+> `src/main/resources/assets/tensuraagriculture/textures/` — all 26 files.
+> This document is kept as the record of what was needed and which
+> references were used. `references/` below is the reference set.
+
+Placeholder textures shipped in the jar that needed real pixel art.
 Everything is **16×16 PNG (RGBA)** unless noted. Drop finished files at the
 exact target paths below (or ship them in a resource pack under the same
 `assets/tensuraagriculture/...` paths) and rebuild — no code changes needed.
@@ -170,16 +176,16 @@ Soul crop — essence crafts `cattledeer_beef` (+ soul extraction).
 
 ## Checklist
 
-- [ ] magic_stone flower / essence / seeds
-- [ ] hipokute_grass flower / essence / seeds
-- [ ] bronze_coin flower / essence / seeds
-- [ ] silver_coin flower / essence / seeds
-- [ ] gold_coin flower / essence / seeds
-- [ ] stellar_gold_coin flower / essence / seeds
-- [ ] megalodon flower / essence / seeds
-- [ ] cattledeer flower / essence / seeds
-- [ ] magicium_essence.png
-- [ ] magicium_growth_accelerator.png
+- [x] magic_stone flower / essence / seeds
+- [x] hipokute_grass flower / essence / seeds
+- [x] bronze_coin flower / essence / seeds
+- [x] silver_coin flower / essence / seeds
+- [x] gold_coin flower / essence / seeds
+- [x] stellar_gold_coin flower / essence / seeds
+- [x] megalodon flower / essence / seeds
+- [x] cattledeer flower / essence / seeds
+- [x] magicium_essence.png
+- [x] magicium_growth_accelerator.png
 
 (26 PNGs total. Mirrors the "Needs real art" section of
 `docs/testing_checklist.md`.)
