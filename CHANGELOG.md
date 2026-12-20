@@ -44,7 +44,7 @@
   magic stone essence), Hipokute Grass, bronze/silver/gold/stellar coins,
   element core recipes (empty + 5 elements), Megalodon and Cattledeer mob
   crops with soul extraction.
-- **`farming.magicium_strict_farmland`** (default `true`): only does
+- **`farming.magicium_strict_farmland`** (default `false`): only does
   anything when Mystical Agriculture's `requiresEffectiveFarmland` option
   is enabled (off by default — farmland is then not tier-gated at all).
   With that option on, `true` = Magicium crops only grow on Magicium

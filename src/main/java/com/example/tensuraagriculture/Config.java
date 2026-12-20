@@ -219,9 +219,10 @@ public class Config {
                 .comment("option is enabled (it is off by default, so farmland is not")
                 .comment("tier-gated at all). When that option is on: true = Magicium crops")
                 .comment("only grow on magicium_farmland; false = Supremium farmland also")
-                .comment("works (migration-friendly). Also affects the secondary seed-drop")
-                .comment("bonus, which checks effective farmland regardless of that option.")
-                .define("magicium_strict_farmland", true);
+                .comment("works (migration-friendly, and the default). Also affects the")
+                .comment("secondary seed-drop bonus, which checks effective farmland")
+                .comment("regardless of that option.")
+                .define("magicium_strict_farmland", false);
         BUILDER.pop();
 
         BUILDER.push("growth_accelerator");

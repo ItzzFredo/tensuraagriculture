@@ -26,7 +26,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] Craft `magicium_essence` (4 supremium essence + high magic crystal) and `magicium_farmland` (farmland + magicium essence + high magic crystal).
 - [ ] Infuse a Hihi'Irokane seed (4 magicium essence in infusion altar), plant on magicium farmland: grows. (By default it also grows on ANY farmland — see farmland note below.)
 - [ ] Break magicium farmland in survival: drops itself with silk touch, dirt + essence chance otherwise; mines at shovel speed.
-- [ ] `farming.magicium_strict_farmland` only matters when MA's `requiresEffectiveFarmland` is enabled (off by default): with it on, supremium farmland fails for Magicium crops while strict=true, works when false.
+- [ ] `farming.magicium_strict_farmland` (default false) only matters when MA's `requiresEffectiveFarmland` is enabled (off by default): with it on, supremium farmland fails for Magicium crops while strict=true, works when false (the default).
 - [ ] Re-tiered seeds: mithril/crystals need the lower-tier essences in seed crafting.
 
 ## Soul economy (Phase B1)
