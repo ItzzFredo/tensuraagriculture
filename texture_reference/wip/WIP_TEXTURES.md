@@ -17,6 +17,11 @@ References live in `texture_reference/wip/references/`:
   `prodigy_skill_icon.png` (finished skill-icon style reference) and
   `ore_sense_current.png` (the icon being redesigned). All are
   Magicium/high-tier — match this style.
+- `references/others/` — the author's own reference art:
+  `rimuruslime.png` (1200×1200 slime render) and
+  `mysticalflower.png` (256×256 Mystical Agriculture-style bloom).
+  Use these as the literal subjects for the mod icon / rimuru seed —
+  match their colors and shapes directly.
 
 ## Crop textures (3 files per crop)
 
@@ -134,6 +139,24 @@ Style notes: ultimate = the flashiest icon in the list. Gold/white/
 deep crimson Renaissance palette; more detail is OK at 32×32 since
 it's the capstone, but keep the silhouette readable. Prodigy's icon
 is the style anchor — same line weight and centering.
+
+## Mod icon (also doubles as the rimuru seed)
+
+| File | Size | Target |
+|---|---|---|
+| `logo.png` | **256×256** PNG | `src/main/resources/logo.png` |
+
+Scene (per author): **a slime sitting on a grass field, sun and
+clouds in the background — using the slime from
+`references/others/rimuruslime.png` and the flower from
+`references/others/mysticalflower.png`** (e.g. the flower blooming in
+the grass beside the slime). Bright, cheerful farm/pastoral mood —
+this is the mod's face in the mod list and launcher.
+
+The same composition should also work downscaled for the rimuru
+boss-crop seed icon — `item/seeds/rimuru_tempest_seeds.png` (16×16,
+see the crop table above). Crop the slime+flower tightly for the
+seed version so it reads at 16×16.
 
 ## Excluded (for reference only)
 
