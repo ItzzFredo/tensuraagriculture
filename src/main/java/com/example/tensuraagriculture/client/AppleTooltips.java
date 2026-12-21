@@ -14,12 +14,12 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 /**
- * Shift-tooltips for Tensura's silver apples. Their effects live in Tensura's
- * FoodProperties (TensuraFoodProperties.SILVER_APPLE / ENCHANTED_SILVER_APPLE),
- * so the values below mirror that data; update them if Tensura changes it.
+ * Shift-tooltips for food items whose buff lists aren't visible in-game:
+ * Tensura's silver apples (values mirror TensuraFoodProperties) and the
+ * vanilla golden/enchanted golden apples (values mirror Foods).
  */
-public final class TensuraAppleTooltips {
-    private TensuraAppleTooltips() {
+public final class AppleTooltips {
+    private AppleTooltips() {
     }
 
     private record Buff(Holder<MobEffect> effect, int durationTicks, int amplifier) {
@@ -35,18 +35,27 @@ public final class TensuraAppleTooltips {
     public static void append(ItemTooltipEvent event) {
         ItemStack stack = event.getItemStack();
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        if (id == null || !"tensura".equals(id.getNamespace())) {
+        if (id == null) {
             return;
         }
 
-        List<Buff> buffs = switch (id.getPath()) {
-            case "silver_apple" -> List.of(
+        List<Buff> buffs = switch (id.getNamespace() + ":" + id.getPath()) {
+            case "tensura:silver_apple" -> List.of(
                     new Buff(magiculeRegeneration(), 1200, 1),
                     new Buff(MobEffects.DIG_SPEED, 2400, 0));
-            case "enchanted_silver_apple" -> List.of(
+            case "tensura:enchanted_silver_apple" -> List.of(
                     new Buff(magiculeRegeneration(), 1200, 3),
                     new Buff(MobEffects.DAMAGE_RESISTANCE, 6000, 0),
                     new Buff(MobEffects.DIG_SPEED, 2400, 1));
+            // Foods.GOLDEN_APPLE / ENCHANTED_GOLDEN_APPLE
+            case "minecraft:golden_apple" -> List.of(
+                    new Buff(MobEffects.REGENERATION, 100, 1),
+                    new Buff(MobEffects.ABSORPTION, 2400, 0));
+            case "minecraft:enchanted_golden_apple" -> List.of(
+                    new Buff(MobEffects.REGENERATION, 400, 1),
+                    new Buff(MobEffects.DAMAGE_RESISTANCE, 6000, 0),
+                    new Buff(MobEffects.FIRE_RESISTANCE, 6000, 0),
+                    new Buff(MobEffects.ABSORPTION, 2400, 3));
             default -> null;
         };
         if (buffs == null) {

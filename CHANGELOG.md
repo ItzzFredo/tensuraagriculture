@@ -15,7 +15,9 @@
     shows "Gives Buffs:" with each effect, duration and amplifier, like
     Agradditions' essence apples; the item also has the enchant glint.
   - Tensura's `silver_apple` and `enchanted_silver_apple` get the same
-    shift-tooltip treatment (effects mirrored from Tensura's food data).
+    shift-tooltip treatment (effects mirrored from Tensura's food data),
+    as do the vanilla `golden_apple` and `enchanted_golden_apple`
+    (effects mirrored from vanilla's food data).
   - `magicium_upgrade`: crafted in the Awakening Altar from an
     Awakened Supremium upgrade + 4 Magicium Ingots + 80 of each elemental
     essence. Applies to all five MA machines (Essence Furnace, Harvester,

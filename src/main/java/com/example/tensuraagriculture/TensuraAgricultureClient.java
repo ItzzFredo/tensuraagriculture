@@ -43,9 +43,10 @@ public class TensuraAgricultureClient {
                     });
                 });
 
-        // Shift-tooltips for Tensura's silver apples, mirroring the Magicium apple.
+        // Shift-tooltips for buff-granting apples (Tensura silver apples,
+        // vanilla golden apples), mirroring the Magicium apple.
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
-                com.example.tensuraagriculture.client.TensuraAppleTooltips::append);
+                com.example.tensuraagriculture.client.AppleTooltips::append);
 
         // Allows NeoForge to create a config screen for this mod's configs.
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
