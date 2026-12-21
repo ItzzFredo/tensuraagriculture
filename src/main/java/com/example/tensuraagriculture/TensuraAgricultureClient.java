@@ -43,6 +43,10 @@ public class TensuraAgricultureClient {
                     });
                 });
 
+        // Shift-tooltips for Tensura's silver apples, mirroring the Magicium apple.
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                com.example.tensuraagriculture.client.TensuraAppleTooltips::append);
+
         // Allows NeoForge to create a config screen for this mod's configs.
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);

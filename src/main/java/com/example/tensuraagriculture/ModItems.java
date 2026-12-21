@@ -55,7 +55,7 @@ public class ModItems {
     public static DeferredItem<Item> MAGICIUM_GEMSTONE;
     public static DeferredItem<Item> MAGICIUM_NUGGET;
     public static DeferredItem<BurnTimeItem> MAGICIUM_COAL;
-    public static DeferredItem<Item> MAGICIUM_APPLE;
+    public static DeferredItem<MagiciumAppleItem> MAGICIUM_APPLE;
     public static DeferredItem<MagiciumUpgradeItem> MAGICIUM_UPGRADE;
     public static DeferredItem<LifeBottleItem> EP_BOTTLE;
     public static DeferredItem<LifeBottleItem> MAGICULE_BOTTLE;
@@ -83,27 +83,7 @@ public class ModItems {
         // 153,600 ticks = 2x Agradditions' Insanium coal (76,800).
         MAGICIUM_COAL = ITEMS.register("magicium_coal",
                 () -> new BurnTimeItem(153_600, new Item.Properties()));
-        MAGICIUM_APPLE = ITEMS.register("magicium_apple", () -> new Item(new Item.Properties()
-                .food(new net.minecraft.world.food.FoodProperties.Builder()
-                        .nutrition(24)
-                        .saturationModifier(1.0F)
-                        .effect(new net.minecraft.world.effect.MobEffectInstance(
-                                net.minecraft.world.effect.MobEffects.ABSORPTION, 24000), 1.0F)
-                        .effect(new net.minecraft.world.effect.MobEffectInstance(
-                                net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 24000), 1.0F)
-                        .effect(new net.minecraft.world.effect.MobEffectInstance(
-                                net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 24000), 1.0F)
-                        .effect(new net.minecraft.world.effect.MobEffectInstance(
-                                net.minecraft.world.effect.MobEffects.REGENERATION, 24000), 1.0F)
-                        .effect(new net.minecraft.world.effect.MobEffectInstance(
-                                net.minecraft.world.effect.MobEffects.DAMAGE_BOOST, 24000), 1.0F)
-                        .effect(new net.minecraft.world.effect.MobEffectInstance(
-                                net.minecraft.world.effect.MobEffects.DIG_SPEED, 24000), 1.0F)
-                        .effect(new net.minecraft.world.effect.MobEffectInstance(
-                                net.minecraft.world.effect.MobEffects.NIGHT_VISION, 24000), 1.0F)
-                        .effect(new net.minecraft.world.effect.MobEffectInstance(
-                                net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 24000), 1.0F)
-                        .build())));
+        MAGICIUM_APPLE = ITEMS.register("magicium_apple", () -> new MagiciumAppleItem(new Item.Properties()));
         MAGICIUM_UPGRADE = ITEMS.register("magicium_upgrade",
                 () -> new MagiciumUpgradeItem(new Item.Properties().stacksTo(16)));
         ITEMS.register("magicium_farmland", () -> new net.minecraft.world.item.BlockItem(

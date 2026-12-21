@@ -76,7 +76,11 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 
 - [ ] `magicium_ingot` = prosperity ingot + 2 magicium essence; `magicium_gemstone` = prosperity gemstone + 2 essence; nugget + storage blocks craft/uncraft correctly.
 - [ ] `magicium_coal` burns 153,600 ticks in a furnace (2x Insanium); `magicium_coal_block` 1,382,400.
-- [ ] `magicium_apple` gives 24 food + all 8 buffs for 20 min.
+- [ ] `magicium_apple` gives 24 food + all 8 buffs for 20 min. Hover shows "Hold SHIFT for info"; shift shows "Gives Buffs:" + 8 gray effect lines (name, roman numeral, MM:SS). Has enchant glint.
+- [ ] `tensura:silver_apple` / `tensura:enchanted_silver_apple` show the same shift-tooltip (Magicule Regeneration, Dig Speed; enchanted adds Damage Resistance). Values mirror Tensura's food data — recheck if Tensura updates.
+- [ ] Accelerator tooltip lines are gray (title stays white); range number stays red.
+- [ ] `magicium_coal_block` / `magicium_ingot_block` / `magicium_gemstone_block` show proper names (block.* lang keys — they previously showed the raw key).
+- [ ] Cattledeer + Megalodon seeds/essence/crop show "Cattledeer Seeds" etc. (crop.* lang keys — previously raw keys).
 - [ ] `magicium_upgrade`: Awakening Altar recipe (awakened_supremium_upgrade + 4 magicium ingots + 80 each elemental essence). Right-click an Essence Furnace/Harvester/Reprocessor/Soul Extractor/Soulium Spawner: replaces any installed upgrade incl. Awakened Supremium. Verify: ~2/3 fuel drain, 960k energy buffer, Harvester scan range ~23x23 (vs 15x15).
 - [ ] Disabling `magicium_gear` hides recipes/creative entries and disables the upgrade's stat bonus.
 

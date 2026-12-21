@@ -69,10 +69,12 @@ public class MagiciumGrowthAcceleratorBlock extends Block {
 
     @Override
     public void appendHoverText(ItemStack stack, Item.TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("tensuraagriculture.tooltip.growth_accelerator.grows"));
+        tooltip.add(Component.translatable("tensuraagriculture.tooltip.growth_accelerator.grows")
+                .withStyle(ChatFormatting.GRAY));
         tooltip.add(Component.translatable("tensuraagriculture.tooltip.growth_accelerator.range",
                 Component.literal(String.valueOf(Config.growthAcceleratorRange()))
-                        .withStyle(ChatFormatting.RED)));
+                        .withStyle(ChatFormatting.RED))
+                .withStyle(ChatFormatting.GRAY));
         // No mod-name line: JEI already appends the mod's display name to
         // item tooltips, so adding our own would show it twice.
     }

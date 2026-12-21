@@ -11,7 +11,11 @@
   - `magicium_coal` (153,600 ticks = 2x Insanium coal) and
     `magicium_coal_block` (1,382,400 ticks = 9x).
   - `magicium_apple`: 24 food, 1.0 saturation, 8 stacking buffs for 20
-    minutes (Insanium's six + Night Vision + Fire Resistance).
+    minutes (Insanium's six + Night Vision + Fire Resistance). Shift-hover
+    shows "Gives Buffs:" with each effect, duration and amplifier, like
+    Agradditions' essence apples; the item also has the enchant glint.
+  - Tensura's `silver_apple` and `enchanted_silver_apple` get the same
+    shift-tooltip treatment (effects mirrored from Tensura's food data).
   - `magicium_upgrade`: crafted in the Awakening Altar from an
     Awakened Supremium upgrade + 4 Magicium Ingots + 80 of each elemental
     essence. Applies to all five MA machines (Essence Furnace, Harvester,
@@ -21,6 +25,11 @@
     stats: same operation speed (already at the one-tick floor), 2/3 fuel
     usage per tick, 960,000 energy buffer (vs 560,000), and +4 Harvester
     scan range. It can replace an installed Awakened Supremium upgrade.
+- **Tooltip polish**: accelerator description lines are now gray like MA's;
+  fixed missing names — `magicium_coal_block` / `magicium_ingot_block` /
+  `magicium_gemstone_block` now use `block.*` lang keys (they showed the raw
+  key before), and the Cattledeer + Megalodon crops got their `crop.*`
+  display names (their seeds/essence/crop showed raw keys).
 - **Growth Accelerator now boosts any bonemealable block by default**:
   `growth_accelerator.crops_only` now defaults to `false`, matching MA's
   accelerators (crops, saplings, trees, other mods' bonemealable blocks).
