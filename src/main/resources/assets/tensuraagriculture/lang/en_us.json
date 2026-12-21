@@ -35,8 +35,6 @@
   "item.tensuraagriculture.netherite_paxel": "Netherite Paxel",
   "tensuraagriculture.skill.ore_sense": "Ore Sense",
   "tensuraagriculture.skill.ore_sense.description": "Senses the location of ores you have mined. Every ore block you break is recorded, and pressing the ability key opens a menu where you select which of them to track — matching ores glow through walls within your sense radius. The radius and number of selectable ores grow with mastery; at max mastery the sense can be toggled on permanently with unlimited selections. Requires mining 1000 ores to learn.",
-  "tensuraagriculture.ore_sense.learnable": "Ore Sense is now learnable! Check the Extra Skills list.",
-  "tensuraagriculture.ore_sense.learned": "You learned Ore Sense!",
   "tensuraagriculture.ore_sense.no_selection": "Select at least one ore first (mode: Select).",
   "tensuraagriculture.ore_sense.duration": "Ore Sense: %ss",
   "tensuraagriculture.ore_sense.active": "Ore Sense: Active",

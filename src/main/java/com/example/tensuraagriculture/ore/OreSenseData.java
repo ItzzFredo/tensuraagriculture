@@ -16,7 +16,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -120,9 +119,9 @@ public final class OreSenseData {
             return;
         }
         var instance = tensuraSkill.createLearningInstance(player);
-        if (io.github.manasmods.tensura.ability.SkillHelper.learnSkill(player, instance)) {
-            player.sendSystemMessage(Component.translatable("tensuraagriculture.ore_sense.learnable"));
-        }
+        // No chat message here: Tensura's learnSkill already notifies the
+        // player that the skill is learnable.
+        io.github.manasmods.tensura.ability.SkillHelper.learnSkill(player, instance);
     }
 
     public static boolean hasMetOreRequirement(Player player) {
