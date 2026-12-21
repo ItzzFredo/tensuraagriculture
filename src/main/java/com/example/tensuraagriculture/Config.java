@@ -432,8 +432,8 @@ public class Config {
         featureDefaults.put("growth_accelerator", true);
         magiciumGearEnabled = BUILDER
                 .comment("Enable the Magicium gear line: ingot, gemstone, nugget,")
-                .comment("coal, coal block, storage blocks, apple, machine upgrade")
-                .comment("and paxel. Recipes are hidden and the machine upgrade")
+                .comment("coal, coal block, storage blocks, apple and machine")
+                .comment("upgrade. Recipes are hidden and the machine upgrade")
                 .comment("stops working when disabled.")
                 .define("magicium_gear_enabled", true);
         featureDefaults.put("magicium_gear", true);
