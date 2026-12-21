@@ -9,16 +9,19 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
 /**
  * Transient golden XP bar drawn above the vanilla experience bar. Shown
- * for a few seconds after each real Prodigy XP gain (trickle is silent),
- * fading out at the end. The fill sweeps smoothly toward each new
- * progress value. All values arrive precomputed from the server via
- * {@code ProdigyNetwork.XpHudPayload}; nothing here is authoritative.
+ * for a short time after Prodigy XP gains (trickle is silent). Gains
+ * keep it alive, but once the fade-out begins it is irreversible for
+ * that streak — the bar can never brighten again until it has fully
+ * disappeared and a later gain starts a fresh streak. The fill sweeps
+ * smoothly toward each new progress value. All values arrive
+ * precomputed from the server via {@code ProdigyNetwork.XpHudPayload};
+ * nothing here is authoritative.
  */
 public final class ProdigyHud {
     private static final long SHOW_MS = 1500;
     /** Fill takes this long to sweep to a newly received progress value. */
     private static final long FILL_MS = 400;
-    /** Last stretch of the window where the bar is fading out. */
+    /** Last stretch of the window where the bar fades out. */
     private static final long FADE_OUT_MS = 500;
     private static final int BAR_W = 140;
     private static final int BAR_H = 5;
@@ -34,8 +37,14 @@ public final class ProdigyHud {
     private static long animStartMs;
     /** Start of the current visible streak — retriggers don't reset it. */
     private static long streakStartMs;
+    /** Bar hides this long after the most recent gain. */
     private static long showUntilMs;
-    private static int prevA8 = -1;
+    /**
+     * The gain timestamp that anchored the current fade-out, or -1 while
+     * still in the solid phase. Once set it never moves, so the fade is
+     * monotonic even if later gains extend {@link #showUntilMs}.
+     */
+    private static long fadeAnchorGainMs = -1;
 
     private ProdigyHud() {}
 
@@ -57,26 +66,24 @@ public final class ProdigyHud {
                 "[ProdigyHud] sync animate={} a={} lvl={} p={} remainingMs={}",
                 animate, a, lvl, p, showUntilMs - now);
         if (animate && a) {
-            // Once the fade-out has begun the bar is on its way out —
-            // touching anything now would make it flicker back. Let the
-            // current fade finish untouched; the next gain after it
-            // disappears starts a fresh appearance.
-            if (now < showUntilMs && showUntilMs - now < FADE_OUT_MS) {
-                return;
-            }
             // Sweep from whatever the fill currently displays — gains
             // chain smoothly even when they arrive faster than FILL_MS.
             animFrom = Math.min(shownAt(now), p);
             animStartMs = now;
-            // Only restart the fade-in when the bar was actually
-            // hidden; otherwise a straggler gain mid-window would
-            // blink it out and back in.
+            // Only restart the fade-in when the bar was actually hidden;
+            // otherwise a straggler gain mid-window would blink it out
+            // and back in.
             if (now >= showUntilMs) {
                 streakStartMs = now;
+                fadeAnchorGainMs = -1;
             }
+            // Every gain extends the visible window — including ones
+            // during fade-out, so the bar never expires mid-activity.
+            // The fade itself is anchored and cannot recover.
             showUntilMs = now + SHOW_MS;
         } else if (!a) {
             showUntilMs = 0;
+            fadeAnchorGainMs = -1;
         }
         active = a;
         level = lvl;
@@ -98,18 +105,23 @@ public final class ProdigyHud {
             return;
         }
 
-        // Fade in fast once per streak, fade out over the last ~700ms.
-        float fadeIn = Math.min(1f, (now - streakStartMs) / 150f);
-        float fadeOut = Math.min(1f, (showUntilMs - now) / (float) FADE_OUT_MS);
-        int a8 = Math.round(fadeIn * fadeOut * 255f);
-        // DEBUG: alpha must never rise once fade-out has started.
-        if (a8 > 0 && prevA8 > 0 && a8 > prevA8 + 40
-                && showUntilMs - now < FADE_OUT_MS) {
-            com.example.tensuraagriculture.TensuraAgriculture.LOGGER.warn(
-                    "[ProdigyHud] ALPHA SPIKE a8 {} -> {}, remaining {}ms, p={}, fill={}",
-                    prevA8, a8, showUntilMs - now, progress, shownAt(now));
+        // Latch the fade anchor the first frame the bar enters its last
+        // FADE_OUT_MS — from then on opacity only decreases, even if
+        // later gains keep extending showUntilMs.
+        if (fadeAnchorGainMs < 0 && now > showUntilMs - FADE_OUT_MS) {
+            fadeAnchorGainMs = showUntilMs - SHOW_MS;
         }
-        prevA8 = a8;
+
+        // Fade in fast once per streak; fade out over FADE_OUT_MS measured
+        // from the anchored gain — monotonic regardless of extensions.
+        float fadeIn = Math.min(1f, (now - streakStartMs) / 150f);
+        float fadeOut = 1f;
+        if (fadeAnchorGainMs >= 0) {
+            fadeOut = Math.min(1f,
+                    (fadeAnchorGainMs + SHOW_MS - now) / (float) FADE_OUT_MS);
+            fadeOut = Math.max(0f, fadeOut);
+        }
+        int a8 = Math.round(fadeIn * fadeOut * 255f);
         if (a8 <= 0) {
             return;
         }
@@ -132,10 +144,8 @@ public final class ProdigyHud {
         }
 
         // The bright gold label stays perceptible at alphas where the
-        // dark bar is already invisible — fade it out ahead of the bar
-        // so it doesn't appear to linger or reappear on its own.
-        int textA8 = Math.round(a8 * Math.min(1f,
-                (showUntilMs - now) / 400f));
+        // dark bar is already invisible — fade it out ahead of the bar.
+        int textA8 = Math.round(a8 * Math.min(1f, fadeOut * 1.6f));
         if (textA8 > 0) {
             String curStr = num(cur);
             String needStr = num(need);
