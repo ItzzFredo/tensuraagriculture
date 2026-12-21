@@ -15,11 +15,11 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
  * {@code ProdigyNetwork.XpHudPayload}; nothing here is authoritative.
  */
 public final class ProdigyHud {
-    private static final long SHOW_MS = 3000;
+    private static final long SHOW_MS = 2000;
     /** Fill takes this long to sweep to a newly received progress value. */
     private static final long FILL_MS = 400;
     /** Last stretch of the window where the bar is fading out. */
-    private static final long FADE_OUT_MS = 700;
+    private static final long FADE_OUT_MS = 600;
     private static final int BAR_W = 140;
     private static final int BAR_H = 5;
 
