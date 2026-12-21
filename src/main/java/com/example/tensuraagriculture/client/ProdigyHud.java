@@ -10,38 +10,53 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 /**
  * Transient golden XP bar drawn above the vanilla experience bar. Shown
  * for a few seconds after each real Prodigy XP gain (trickle is silent),
- * rising slightly and fading out. All values arrive precomputed from the
- * server via {@code ProdigyNetwork.XpHudPayload}; nothing here is
- * authoritative.
+ * fading out at the end. The fill sweeps smoothly toward each new
+ * progress value. All values arrive precomputed from the server via
+ * {@code ProdigyNetwork.XpHudPayload}; nothing here is authoritative.
  */
 public final class ProdigyHud {
     private static final long SHOW_MS = 3000;
+    /** Fill takes this long to sweep to a newly received progress value. */
+    private static final long FILL_MS = 400;
     private static final int BAR_W = 140;
     private static final int BAR_H = 5;
-    /** Vertical offset from the settled position; the bar rises to 0. */
-    private static final int RISE_PX = 5;
 
     private static boolean active;
     private static int level;
     private static double cur;
     private static double need;
+    /** Fill target received from the server. */
     private static float progress;
+    /** Fill value the sweep started from. */
+    private static float animFrom;
+    private static long animStartMs;
     private static long showUntilMs;
 
     private ProdigyHud() {}
 
+    /** What the fill would show if rendered at {@code now}. */
+    private static float shownAt(long now) {
+        float t = Math.min(1f, (now - animStartMs) / (float) FILL_MS);
+        return animFrom + (progress - animFrom) * t;
+    }
+
     public static void onSync(boolean a, int lvl, double c, double n,
             float p, boolean animate) {
+        long now = System.currentTimeMillis();
+        if (animate && a) {
+            // Sweep from whatever the fill currently displays — gains
+            // chain smoothly even when they arrive faster than FILL_MS.
+            animFrom = Math.min(shownAt(now), p);
+            animStartMs = now;
+            showUntilMs = now + SHOW_MS;
+        } else if (!a) {
+            showUntilMs = 0;
+        }
         active = a;
         level = lvl;
         cur = c;
         need = n;
         progress = p;
-        if (animate && a) {
-            showUntilMs = System.currentTimeMillis() + SHOW_MS;
-        } else if (!a) {
-            showUntilMs = 0;
-        }
     }
 
     public static void render(RenderGuiEvent.Post event) {
@@ -57,12 +72,8 @@ public final class ProdigyHud {
             return;
         }
 
-        float elapsed = SHOW_MS - (showUntilMs - now);
-        float t = Math.min(1f, elapsed / SHOW_MS);
-        // Ease-out cubic: quick rise, gentle settle.
-        float eased = 1f - (float) Math.pow(1.0 - t, 3.0);
-        int offset = Math.round((1f - eased) * RISE_PX);
         // Fade in fast, fade out over the last ~700ms.
+        float elapsed = SHOW_MS - (showUntilMs - now);
         float alpha = Math.min(1f, elapsed / 150f)
                 * Math.min(1f, (showUntilMs - now) / 700f);
         int a8 = Math.round(alpha * 255f);
@@ -75,14 +86,14 @@ public final class ProdigyHud {
         int guiH = g.guiHeight();
         int cx = guiW / 2;
         // Sits above the vanilla XP level number (which tops out ~guiH-44).
-        int barY = guiH - 52 + offset;
+        int barY = guiH - 52;
         int x0 = cx - BAR_W / 2;
         int x1 = x0 + BAR_W;
         int y1 = barY + BAR_H;
 
         // Dark gold backing, then the golden fill.
         g.fill(x0 - 1, barY - 1, x1 + 1, y1 + 1, (a8 << 24) | 0x2A1A00);
-        int fillW = Math.round(progress * (BAR_W - 2));
+        int fillW = Math.round(shownAt(now) * (BAR_W - 2));
         if (fillW > 0) {
             g.fill(x0, barY, x0 + fillW, y1, (a8 << 24) | 0xFFCC33);
         }
@@ -91,7 +102,7 @@ public final class ProdigyHud {
         String needStr = num(need);
         Component label = Component.translatable(
                 "tensuraagriculture.prodigy_tree.hud", level, curStr, needStr);
-        g.drawCenteredString(mc.font, label, cx, barY - 10 + offset,
+        g.drawCenteredString(mc.font, label, cx, barY - 10,
                 (a8 << 24) | 0xFFD700);
     }
 
