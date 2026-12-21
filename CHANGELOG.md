@@ -30,6 +30,9 @@
     stats: same operation speed (already at the one-tick floor), 2/3 fuel
     usage per tick, 960,000 energy buffer (vs 560,000), and +4 Harvester
     scan range. It can replace an installed Awakened Supremium upgrade.
+- **Magicium Farmland hoe-till recipe**: any hoe + Magicium Essence +
+  dirt converts to Magicium Farmland, same `farmland_till` recipe type
+  MA/Agradditions use for their tiers.
 - **Magicium Essence recipe raised**: now needs 4 Awakened Supremium
   essence (was Supremium) + high magic crystal, gating the whole Magicium
   line behind top-tier MA materials.
