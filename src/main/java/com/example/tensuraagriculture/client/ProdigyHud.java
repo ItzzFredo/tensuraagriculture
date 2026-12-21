@@ -131,12 +131,19 @@ public final class ProdigyHud {
             g.fill(x0, barY, x0 + fillW, y1, (a8 << 24) | 0xFFCC33);
         }
 
-        String curStr = num(cur);
-        String needStr = num(need);
-        Component label = Component.translatable(
-                "tensuraagriculture.prodigy_tree.hud", level, curStr, needStr);
-        g.drawCenteredString(mc.font, label, cx, barY - 10,
-                (a8 << 24) | 0xFFD700);
+        // The bright gold label stays perceptible at alphas where the
+        // dark bar is already invisible — fade it out ahead of the bar
+        // so it doesn't appear to linger or reappear on its own.
+        int textA8 = Math.round(a8 * Math.min(1f,
+                (showUntilMs - now) / 400f));
+        if (textA8 > 0) {
+            String curStr = num(cur);
+            String needStr = num(need);
+            Component label = Component.translatable(
+                    "tensuraagriculture.prodigy_tree.hud", level, curStr, needStr);
+            g.drawCenteredString(mc.font, label, cx, barY - 10,
+                    (textA8 << 24) | 0xFFD700);
+        }
     }
 
     private static String num(double v) {
