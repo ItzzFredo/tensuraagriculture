@@ -18,6 +18,8 @@ public final class ProdigyHud {
     private static final long SHOW_MS = 3000;
     /** Fill takes this long to sweep to a newly received progress value. */
     private static final long FILL_MS = 400;
+    /** Last stretch of the window where the bar is fading out. */
+    private static final long FADE_OUT_MS = 700;
     private static final int BAR_W = 140;
     private static final int BAR_H = 5;
 
@@ -46,17 +48,24 @@ public final class ProdigyHud {
             float p, boolean animate) {
         long now = System.currentTimeMillis();
         if (animate && a) {
-            // Sweep from whatever the fill currently displays — gains
-            // chain smoothly even when they arrive faster than FILL_MS.
-            animFrom = Math.min(shownAt(now), p);
-            animStartMs = now;
-            // Only restart the fade-in when the bar was actually hidden;
-            // otherwise a straggler gain mid-fade would blink it out and
-            // back in. Retriggers just extend the visible window.
-            if (now >= showUntilMs) {
-                streakStartMs = now;
+            // Once the fade-out has begun the bar is on its way out —
+            // extending here would snap it back to full opacity. Update
+            // the values but let the current fade finish.
+            boolean fading = now < showUntilMs
+                    && showUntilMs - now < FADE_OUT_MS;
+            if (!fading) {
+                // Sweep from whatever the fill currently displays — gains
+                // chain smoothly even when they arrive faster than FILL_MS.
+                animFrom = Math.min(shownAt(now), p);
+                animStartMs = now;
+                // Only restart the fade-in when the bar was actually
+                // hidden; otherwise a straggler gain mid-window would
+                // blink it out and back in.
+                if (now >= showUntilMs) {
+                    streakStartMs = now;
+                }
+                showUntilMs = now + SHOW_MS;
             }
-            showUntilMs = now + SHOW_MS;
         } else if (!a) {
             showUntilMs = 0;
         }
@@ -82,7 +91,7 @@ public final class ProdigyHud {
 
         // Fade in fast once per streak, fade out over the last ~700ms.
         float fadeIn = Math.min(1f, (now - streakStartMs) / 150f);
-        float fadeOut = Math.min(1f, (showUntilMs - now) / 700f);
+        float fadeOut = Math.min(1f, (showUntilMs - now) / (float) FADE_OUT_MS);
         int a8 = Math.round(fadeIn * fadeOut * 255f);
         if (a8 <= 0) {
             return;
