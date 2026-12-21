@@ -24,6 +24,11 @@
     stats: same operation speed (already at the one-tick floor), 2/3 fuel
     usage per tick, 960,000 energy buffer (vs 560,000), and +4 Harvester
     scan range. It can replace an installed Awakened Supremium upgrade.
+- **Growth Accelerator now boosts any bonemealable block by default**:
+  `growth_accelerator.crops_only` now defaults to `false`, matching MA's
+  accelerators (crops, saplings, trees, other mods' bonemealable blocks).
+  Set it back to `true` to restrict to Mystical Agriculture crops. Existing
+  configs keep their stored value.
 - **Everything is now opt-out**: all crops (including Life and Skill) and
   the Prodigy skill default to enabled for new installs — disable any of
   them in the config if unwanted. Note: existing configs keep their stored

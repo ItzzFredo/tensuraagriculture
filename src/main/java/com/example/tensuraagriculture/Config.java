@@ -246,7 +246,7 @@ public class Config {
         growthAcceleratorCropsOnly = BUILDER
                 .comment("When true, the accelerator only boosts Mystical Agriculture crops;")
                 .comment("when false, any bonemealable block (grass, saplings, etc.) counts.")
-                .define("crops_only", true);
+                .define("crops_only", false);
         BUILDER.pop();
 
         BUILDER.push("ore_sense");

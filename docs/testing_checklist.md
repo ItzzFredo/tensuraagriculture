@@ -42,7 +42,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] Place under farmland with a crop above: crop grows faster (~5 randomTicks per ~10 s cycle, ±10% randomized like MA, all tiers). No fuel needed — always works. No stack cap — accelerators stack like MA's.
 - [ ] Clearly outperforms the Awakened Supremium accelerator: range 63 vs 54, 5 growth ticks vs 1 per cycle, same ~10 s cadence.
 - [ ] Tooltip shows "Grows the plant above it faster." and "Range: 63 Blocks" plus the mod name, like MA accelerators.
-- [ ] Config: `[growth_accelerator]` `range` 63, `growth_multiplier` 5, `tick_seconds` 10, `crops_only` true. Fuel keys (`magicule_per_tick`, `buffer_size`, `fuel_*_magicule`) were removed — stale entries are dropped on config rewrite. Legacy `[growth_core]` keys auto-migrate.
+- [ ] Config: `[growth_accelerator]` `range` 63, `growth_multiplier` 5, `tick_seconds` 10, `crops_only` false (any bonemeatable block, like MA). Fuel keys (`magicule_per_tick`, `buffer_size`, `fuel_*_magicule`) were removed — stale entries are dropped on config rewrite. Legacy `[growth_core]` keys auto-migrate.
 - [ ] NOTE: placed `magicule_growth_core` blocks become air after the registry rename — replace them.
 
 ## Multi-essence recipes (Phase B3)
