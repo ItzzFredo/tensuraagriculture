@@ -38,6 +38,11 @@ public final class ProdigyHud {
 
     private ProdigyHud() {}
 
+    /** Monotonic clock — wall-clock steps would make the fade spike. */
+    private static long nowMs() {
+        return System.nanoTime() / 1_000_000L;
+    }
+
     /** What the fill would show if rendered at {@code now}. */
     private static float shownAt(long now) {
         float t = Math.min(1f, (now - animStartMs) / (float) FILL_MS);
@@ -46,26 +51,26 @@ public final class ProdigyHud {
 
     public static void onSync(boolean a, int lvl, double c, double n,
             float p, boolean animate) {
-        long now = System.currentTimeMillis();
+        long now = nowMs();
         if (animate && a) {
             // Once the fade-out has begun the bar is on its way out —
-            // extending here would snap it back to full opacity. Update
-            // the values but let the current fade finish.
-            boolean fading = now < showUntilMs
-                    && showUntilMs - now < FADE_OUT_MS;
-            if (!fading) {
-                // Sweep from whatever the fill currently displays — gains
-                // chain smoothly even when they arrive faster than FILL_MS.
-                animFrom = Math.min(shownAt(now), p);
-                animStartMs = now;
-                // Only restart the fade-in when the bar was actually
-                // hidden; otherwise a straggler gain mid-window would
-                // blink it out and back in.
-                if (now >= showUntilMs) {
-                    streakStartMs = now;
-                }
-                showUntilMs = now + SHOW_MS;
+            // touching anything now would make it flicker back. Let the
+            // current fade finish untouched; the next gain after it
+            // disappears starts a fresh appearance.
+            if (now < showUntilMs && showUntilMs - now < FADE_OUT_MS) {
+                return;
             }
+            // Sweep from whatever the fill currently displays — gains
+            // chain smoothly even when they arrive faster than FILL_MS.
+            animFrom = Math.min(shownAt(now), p);
+            animStartMs = now;
+            // Only restart the fade-in when the bar was actually
+            // hidden; otherwise a straggler gain mid-window would
+            // blink it out and back in.
+            if (now >= showUntilMs) {
+                streakStartMs = now;
+            }
+            showUntilMs = now + SHOW_MS;
         } else if (!a) {
             showUntilMs = 0;
         }
@@ -80,7 +85,7 @@ public final class ProdigyHud {
         if (!active) {
             return;
         }
-        long now = System.currentTimeMillis();
+        long now = nowMs();
         if (now >= showUntilMs) {
             return;
         }
