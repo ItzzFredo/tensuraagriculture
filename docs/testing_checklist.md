@@ -34,7 +34,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 ## Soul economy (Phase B1)
 
 - [ ] Mob seed = **4 full soul jars** + 4 tier essence. Jars only fill while holding a **Soulium Dagger** (~1 soul/kill) or via soul_extraction recipes.
-- [ ] New jar sizes (schema v5, ~60% reduction): T2 = 3, T3 = 5–6, T4 = 6–10, daemon = 20, unicorn/pegacorn = 4, bosses = 1. Per-crop `crops.<name>.souls` in config.
+- [ ] New jar sizes (schema v6, user-tuned — see `SOUL_JAR_CAPACITY.txt`): T2 = 3–8, T3 = 3–4, T4 = 3–6, daemon = 15, bosses = 1. Per-crop `crops.<name>.souls` in config.
 - [ ] T2 extraction yields raised 0.5 → 1.0 soul per item.
 - [ ] Cost should rise with tier: ~12 souls/seed (T2) < 20–24 (T3) < 24–40 (T4) < 80 (daemon). Bosses = 4 souls/seed but hard kills (intended).
 

@@ -12,7 +12,7 @@ public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     /** Bump when crop defaults change in a way old configs must not keep. */
-    private static final int CONFIG_SCHEMA_VERSION = 5;
+    private static final int CONFIG_SCHEMA_VERSION = 6;
 
     /**
      * Mob crops whose souls-per-jar default changed in schema v2
@@ -47,6 +47,18 @@ public class Config {
                     "armorsaurus", "blade_tiger", "sissie", "spear_toro",
                     "one_eyed_owl", "dragon_peacock", "megalodon",
                     "lizardman", "basilisk", "orc", "daemon");
+
+    /**
+     * Mob crops whose souls-per-jar default changed in schema v6
+     * (user-tuned rebalance: giant_ant/cattledeer 3->8, most T3/T4 down
+     * to 3-4, megalodon 8->6, daemon 20->15; see SOUL_JAR_CAPACITY.txt).
+     */
+    private static final java.util.Set<String> SOULS_V6_CROPS =
+            java.util.Set.of("giant_ant", "cattledeer", "knight_spider",
+                    "unicorn", "hell_moth", "armorsaurus", "blade_tiger",
+                    "sissie", "spear_toro", "one_eyed_owl", "dragon_peacock",
+                    "megalodon", "lizardman", "pegacorn", "basilisk",
+                    "orc", "daemon");
 
     /**
      * One-time migrations for the common config file, run before NeoForge
@@ -103,6 +115,13 @@ public class Config {
                 migrated = resetMobCropSouls(migrated, reset, SOULS_V5_CROPS);
                 TensuraAgriculture.LOGGER.info(
                         "Config schema v{} -> v5: reset souls to defaults for {} crop(s)",
+                        stored, reset[0]);
+            }
+            if (stored < 6) {
+                int[] reset = {0};
+                migrated = resetMobCropSouls(migrated, reset, SOULS_V6_CROPS);
+                TensuraAgriculture.LOGGER.info(
+                        "Config schema v{} -> v6: reset souls to defaults for {} crop(s)",
                         stored, reset[0]);
             }
             if (stored < CONFIG_SCHEMA_VERSION) {
