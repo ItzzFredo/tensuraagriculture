@@ -30,6 +30,8 @@ public final class ProdigyHud {
     /** Fill value the sweep started from. */
     private static float animFrom;
     private static long animStartMs;
+    /** Start of the current visible streak — retriggers don't reset it. */
+    private static long streakStartMs;
     private static long showUntilMs;
 
     private ProdigyHud() {}
@@ -48,6 +50,12 @@ public final class ProdigyHud {
             // chain smoothly even when they arrive faster than FILL_MS.
             animFrom = Math.min(shownAt(now), p);
             animStartMs = now;
+            // Only restart the fade-in when the bar was actually hidden;
+            // otherwise a straggler gain mid-fade would blink it out and
+            // back in. Retriggers just extend the visible window.
+            if (now >= showUntilMs) {
+                streakStartMs = now;
+            }
             showUntilMs = now + SHOW_MS;
         } else if (!a) {
             showUntilMs = 0;
@@ -72,11 +80,10 @@ public final class ProdigyHud {
             return;
         }
 
-        // Fade in fast, fade out over the last ~700ms.
-        float elapsed = SHOW_MS - (showUntilMs - now);
-        float alpha = Math.min(1f, elapsed / 150f)
-                * Math.min(1f, (showUntilMs - now) / 700f);
-        int a8 = Math.round(alpha * 255f);
+        // Fade in fast once per streak, fade out over the last ~700ms.
+        float fadeIn = Math.min(1f, (now - streakStartMs) / 150f);
+        float fadeOut = Math.min(1f, (showUntilMs - now) / 700f);
+        int a8 = Math.round(fadeIn * fadeOut * 255f);
         if (a8 <= 0) {
             return;
         }
