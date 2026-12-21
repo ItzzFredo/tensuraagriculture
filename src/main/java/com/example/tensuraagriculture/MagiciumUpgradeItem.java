@@ -7,6 +7,7 @@ import com.blakebr0.mysticalagriculture.api.machine.IUpgradeableMachine;
 import com.blakebr0.mysticalagriculture.api.machine.MachineUpgradeTier;
 
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -60,14 +61,26 @@ public class MagiciumUpgradeItem extends Item implements IMachineUpgrade {
         return InteractionResult.FAIL;
     }
 
+    /**
+     * Same shift-for-stats tooltip as MA's MachineUpgradeItem, showing
+     * Magicium's effective values so they can be compared directly with
+     * Awakened Supremium's (200x speed / 96x fuel / 7x capacity / +6 area).
+     */
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context,
             List<Component> tooltip, TooltipFlag flag) {
-        tooltip.add(Component.translatable("item.tensuraagriculture.magicium_upgrade.line1")
-                .withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("item.tensuraagriculture.magicium_upgrade.line2")
-                .withStyle(ChatFormatting.GRAY));
-        tooltip.add(Component.translatable("item.tensuraagriculture.magicium_upgrade.line3")
-                .withStyle(ChatFormatting.DARK_PURPLE));
+        if (Screen.hasShiftDown()) {
+            tooltip.add(Component.translatable("item.tensuraagriculture.magicium_upgrade.stat_speed",
+                    Component.literal("200").withStyle(ChatFormatting.GOLD)));
+            tooltip.add(Component.translatable("item.tensuraagriculture.magicium_upgrade.stat_fuel_rate",
+                    Component.literal("64").withStyle(ChatFormatting.GOLD)));
+            tooltip.add(Component.translatable("item.tensuraagriculture.magicium_upgrade.stat_fuel_capacity",
+                    Component.literal("12").withStyle(ChatFormatting.GOLD)));
+            tooltip.add(Component.translatable("item.tensuraagriculture.magicium_upgrade.stat_area",
+                    Component.literal("10").withStyle(ChatFormatting.GOLD)));
+        } else {
+            tooltip.add(Component.translatable("item.tensuraagriculture.magicium_upgrade.hold_shift")
+                    .withStyle(ChatFormatting.GRAY));
+        }
     }
 }

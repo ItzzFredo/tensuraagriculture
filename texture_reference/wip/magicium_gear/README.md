@@ -27,6 +27,9 @@ All textures are **16×16 PNG**.
 
 ## Style references
 
+- `magicium_essence_REFERENCE.png` — our finished Magicium Essence icon; use it
+  as the palette/motif anchor for the whole gear line (already has real art,
+  nothing to do).
 - Our finished paxel/tool icons live in `src/main/resources/assets/tensuraagriculture/textures/item/` (e.g. `hihiirokane_paxel.png`, `adamantite_paxel.png`).
 - MA's upgrade icons for comparison: extract from `MysticalAgriculture-1.21.1-8.0.30.jar` → `assets/mysticalagriculture/textures/item/*_upgrade.png`.
 - Agradditions coal/apple icons: `MysticalAgradditions-1.21.1-8.0.16.jar` → `assets/mysticalagradditions/textures/item/insanium_coal.png`, `insanium_apple.png`.

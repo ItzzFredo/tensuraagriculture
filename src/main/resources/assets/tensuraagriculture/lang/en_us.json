@@ -341,7 +341,9 @@
   "item.tensuraagriculture.magicium_gemstone_block": "Magicium Gemstone Block",
   "item.tensuraagriculture.magicium_apple": "Magicium Apple",
   "item.tensuraagriculture.magicium_upgrade": "Magicium Machine Upgrade",
-  "item.tensuraagriculture.magicium_upgrade.line1": "Machine upgrade: one step above Awakened Supremium",
-  "item.tensuraagriculture.magicium_upgrade.line2": "Same speed, 2/3 fuel use, bigger buffer, +4 range",
-  "item.tensuraagriculture.magicium_upgrade.line3": "For Essence Furnace, Harvester, Reprocessor, Soul Extractor, Soulium Spawner"
+  "item.tensuraagriculture.magicium_upgrade.hold_shift": "Hold SHIFT for info",
+  "item.tensuraagriculture.magicium_upgrade.stat_speed": "Operation Speed: %sx",
+  "item.tensuraagriculture.magicium_upgrade.stat_fuel_rate": "Fuel Usage: %sx",
+  "item.tensuraagriculture.magicium_upgrade.stat_fuel_capacity": "Fuel Capacity: %sx",
+  "item.tensuraagriculture.magicium_upgrade.stat_area": "Area: +%s"
 }
