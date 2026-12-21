@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "tensuraagriculture:item/seeds/dragon_knuckle_seeds"
-  }
-}

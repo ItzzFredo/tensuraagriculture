@@ -6,7 +6,7 @@
    "item": "mysticalagriculture:ruhk_essence"
   },
   "k": {
-   "item": "mysticalagriculture:dragon_knuckle_essence"
+   "item": "tensura:dragon_essence"
   }
  },
  "pattern": [
@@ -19,10 +19,6 @@
   "count": 1
  },
  "neoforge:conditions": [
-  {
-   "type": "tensuraagriculture:feature_enabled",
-   "feature": "crop:dragon_knuckle"
-  },
   {
    "type": "tensuraagriculture:feature_enabled",
    "feature": "crop:ruhk"

@@ -110,7 +110,6 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new CropDef("beast_horn",             CropTier.TWO,   0xFFFFFF, "tensura:beast_horn",               true),
             new CropDef("copper_shell",           CropTier.TWO,   0xFFFFFF, "tensura:copper_shell",             true),
             new CropDef("marionette_heart",       CropTier.FOUR,  0xFFFFFF, "tensura:marionette_heart",         true),
-            new CropDef("dragon_knuckle",         CropTier.FOUR,  0xFFFFFF, "tensura:dragon_knuckle",           true),
             new CropDef("elemental_essence",      CropTier.FOUR,  0xFFFFFF, "tensura:elemental_essence",        true),
             new CropDef("zane_blood",             CropTier.FIVE,  0xFFFFFF, "tensura:zane_blood",               true),
             new CropDef("magic_stone",            CropTier.THREE, 0xFFFFFF, "tensura:magic_stone",              true),

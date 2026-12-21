@@ -105,7 +105,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] With `tensura_neb` installed: Carrion, Luminous Valentine and Rimuru Tempest crops appear (Magicium tier, 1 soul/jar = 4 boss kills per seed); without it they don't exist anywhere (no config sections, no creative tab entries, no recipes).
 - [ ] Mob seed = 4 full soul jars of the boss + 4 Magicium Essence; essence = `mysticalagriculture:<crop>_essence`.
 - [ ] Soulium Spawner recipes: 64 `<crop>_essence` per spawn cycle spawns the boss (carrion / luminous_valentine / rimuru_ogre_fight). Leon Cromwell / Milim Nava intentionally excluded (unfinished bosses).
-- [ ] Essence→weapon recipes (`tensuraagriculture:essence_craft`, exact stack counts): halberd = carrion×64 + dragon_knuckle×32 + beast_horn×32; night_rose = luminous_valentine×64 + zane_blood×48 + monster_leather_special_a×16. Grid must contain exactly the listed counts — extra items or wrong totals won't match.
+- [ ] Essence→weapon recipes (`tensuraagriculture:essence_craft`, exact stack counts): halberd = carrion×64 + tensura:dragon_essence×16 + beast_horn×32; night_rose = luminous_valentine×64 + zane_blood×48 + monster_leather_special_a×16. Grid must contain exactly the listed counts — extra items or wrong totals won't match. `tensura:ruhk` gear recipe now uses tensura:dragon_essence (dragon_knuckle crop removed).
 - [ ] Crop disabled via `crops.<name>.enabled=false` also hides its spawn egg recipe.
 - [ ] Custom textures pending: `assets/tensuraagriculture/textures/{block/flower,item/essence,item/seeds}/<name>_*.png` for the 3 crops.
 
