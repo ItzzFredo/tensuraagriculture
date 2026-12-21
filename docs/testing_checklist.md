@@ -100,6 +100,16 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [x] Bar hides when Prodigy is toggled off or `prodigy_enabled` config is false; reappears on next gain after toggling back on.
 - [ ] At max tree level the bar shows full; admin `/tensuraagriculture prodigy xp/level/reset` syncs the bar.
 
+## Undertow skill
+
+- [ ] Appears in Extra Skills list (grayed) only once player holds >= `undertow.unlock_ep` (50,000) magicule; hidden below that.
+- [ ] Learning costs `undertow.learn_cost` (5,000) magicule on top of the unlock requirement.
+- [ ] Toggling on grants +250% magicule + aura regen (scales to +400% at max mastery); toggling off removes it. Buff only applies while toggled.
+- [ ] Mastery accrues while toggled on (Tensura's standard cadence).
+- [ ] Skill potions (all kinds) never grant Undertow — same exclusion as Prodigy.
+- [ ] `undertow.enabled=false` in config hides it from the list and strips the buff if toggled on.
+- [ ] Placeholder icon: `assets/tensura/textures/skill/extra/undertow.png` is a copy of ore_sense.png — needs real art.
+
 ## Needs real art — DONE
 
 All placeholder textures replaced with real art (delivered via

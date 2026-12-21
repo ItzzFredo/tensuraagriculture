@@ -48,6 +48,11 @@ public class TensuraAgriculture {
             io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry()
                     .register(com.example.tensuraagriculture.skill.ProdigySkill.PRODIGY_ID,
                             com.example.tensuraagriculture.skill.ProdigySkill::new);
+            // Undertow is always registered; Config.undertowEnabled() and
+            // the unlock_ep requirement gate whether it can be learned.
+            io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry()
+                    .register(com.example.tensuraagriculture.skill.UndertowSkill.UNDERTOW_ID,
+                            com.example.tensuraagriculture.skill.UndertowSkill::new);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onIncomingDamage);
             // LivingDeathEvent at LOWEST priority receiving canceled events:

@@ -10,6 +10,7 @@ import java.util.Map;
 import com.example.tensuraagriculture.TensuraAgriculture;
 import com.example.tensuraagriculture.ore.OreSenseData;
 import com.example.tensuraagriculture.skill.ProdigySkill;
+import com.example.tensuraagriculture.skill.UndertowSkill;
 
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.fml.ModList;
@@ -100,17 +101,19 @@ public final class FoxWikiCompat {
         Map<String, Object> merged = new HashMap<>(entries);
         put(merged, OreSenseData.SKILL_ID, "ore_sense");
         put(merged, ProdigySkill.PRODIGY_ID, "prodigy");
+        put(merged, UndertowSkill.UNDERTOW_ID, "undertow");
         entriesField.set(null, merged);
         if (!injected) {
             injected = true;
             TensuraAgriculture.LOGGER.info(
-                    "Registered Ore Sense and Prodigy in the Tensura Skill Wiki");
+                    "Registered custom skills in the Tensura Skill Wiki");
         }
     }
 
     private static boolean hasAll(Map<String, Object> entries) {
         return entries.containsKey(OreSenseData.SKILL_ID.toString())
-                && entries.containsKey(ProdigySkill.PRODIGY_ID.toString());
+                && entries.containsKey(ProdigySkill.PRODIGY_ID.toString())
+                && entries.containsKey(UndertowSkill.UNDERTOW_ID.toString());
     }
 
     private static void put(Map<String, Object> entries, ResourceLocation skillId, String path)

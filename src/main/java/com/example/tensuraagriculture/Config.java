@@ -523,6 +523,21 @@ public class Config {
                 .defineInRange("second_wind_cooldown_seconds", 300, 0, 86400);
         BUILDER.pop();
 
+        BUILDER.push("undertow");
+        BUILDER.comment("Undertow extra skill: toggle for magicule + aura regen.");
+        undertowEnabled = BUILDER
+                .comment("Enable the Undertow skill.")
+                .define("enabled", true);
+        featureDefaults.put("undertow", true);
+        undertowUnlockEp = BUILDER
+                .comment("Magicule the player must hold before Undertow appears")
+                .comment("in the Extra Skills list.")
+                .defineInRange("unlock_ep", 50000.0, 0.0, 1.0E9);
+        undertowLearnCost = BUILDER
+                .comment("Magicule cost to learn Undertow once it is unlocked.")
+                .defineInRange("learn_cost", 5000.0, 0.0, 1.0E9);
+        BUILDER.pop();
+
         BUILDER.push("gear_evolution");
         BUILDER.comment("Gear Evolution integration tuning.");
         fishingEpPerCatch = BUILDER
@@ -590,6 +605,9 @@ public class Config {
     private static ModConfigSpec.ConfigValue<java.util.List<? extends String>> prodigyDisabledNodes;
     private static ModConfigSpec.BooleanValue prodigySecondWindEnabled;
     private static ModConfigSpec.IntValue prodigySecondWindCooldown;
+    private static ModConfigSpec.BooleanValue undertowEnabled;
+    private static ModConfigSpec.DoubleValue undertowUnlockEp;
+    private static ModConfigSpec.DoubleValue undertowLearnCost;
 
     public static int oreSensePulseTicks() { return oreSensePulseTicks.get(); }
     public static int oreSensePulseCooldownSeconds() { return oreSensePulseCooldownSeconds.get(); }
@@ -729,6 +747,9 @@ public class Config {
     public static int prodigySecondWindCooldownTicks() {
         return prodigySecondWindCooldown.get() * 20;
     }
+    public static boolean undertowEnabled() { return undertowEnabled.get(); }
+    public static double undertowUnlockEp() { return undertowUnlockEp.get(); }
+    public static double undertowLearnCost() { return undertowLearnCost.get(); }
 
     /**
      * Raw toggle behind a feature key (ignores cross-feature dependencies
@@ -760,6 +781,7 @@ public class Config {
             case "hihiirokane_bottle" -> hihiirokaneBottleEnabled;
             case "ore_sense" -> oreSenseEnabled;
             case "prodigy" -> prodigyEnabled;
+            case "undertow" -> undertowEnabled;
             case "growth_accelerator", "growth_core" -> growthAcceleratorEnabled;
             case "magicium_gear" -> magiciumGearEnabled;
             default -> null;
