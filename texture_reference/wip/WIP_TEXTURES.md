@@ -54,11 +54,23 @@ seed item icon.
 Note the **tensura** namespace — skill icons resolve there, not under
 `tensuraagriculture`. Currently a placeholder copy of `ore_sense.png`.
 
-Theme: constant magicule + aura regeneration while toggled (water/
-current/undertow). Ideas in `texture_reference/README.md` — whirlpool,
-twin magicule-gold/aura-blue streams, rising bubbles, kelp roots.
+Theme: constant magicule + aura regeneration while toggled on
+(water/current/undertow). Ideas:
+
+- **Undertow spiral** — teal/blue whirlpool or downward current spiral,
+  maybe a subtle upward counter-current (regen = constant flow)
+- **Twin streams** — two intertwined currents in magicule-gold and
+  aura-blue merging into one flow
+- **Wave + down arrow** — stylized wave curling into a downward pull
+- **Kelp/root motif** — roots drawing nourishment upward (regen
+  metaphor), deep sea greens
+- **Bubbles rising** — a cluster of rising bubbles over dark water,
+  suggesting continuous replenishment
+
 Style: match `ore_sense.png` (32×32, centered subject, dark outline,
-readable scaled to 16×16 in the skill list).
+readable scaled to 16×16 in the skill list). Palette cues from the boss
+skins in `references/tensura_neb/` (Valentine = pink/dark, Carrion =
+gold/brown, Rimuru = slime blue-green).
 
 ## Excluded (for reference only)
 
