@@ -12,7 +12,7 @@ public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     /** Bump when crop defaults change in a way old configs must not keep. */
-    private static final int CONFIG_SCHEMA_VERSION = 3;
+    private static final int CONFIG_SCHEMA_VERSION = 4;
 
     /**
      * Mob crops whose souls-per-jar default changed in schema v2
@@ -27,6 +27,13 @@ public class Config {
      */
     private static final java.util.Set<String> SOULS_V3_CROPS =
             java.util.Set.of("pegacorn", "basilisk");
+
+    /**
+     * Mob crops whose souls-per-jar default changed in schema v4
+     * (unicorn 16 -> 4, pegacorn 12 -> 4; 16 souls per seed total).
+     */
+    private static final java.util.Set<String> SOULS_V4_CROPS =
+            java.util.Set.of("unicorn", "pegacorn");
 
     /**
      * One-time migrations for the common config file, run before NeoForge
@@ -69,6 +76,13 @@ public class Config {
                 migrated = resetMobCropSouls(migrated, reset, SOULS_V3_CROPS);
                 TensuraAgriculture.LOGGER.info(
                         "Config schema v{} -> v3: reset souls to defaults for {} crop(s)",
+                        stored, reset[0]);
+            }
+            if (stored < 4) {
+                int[] reset = {0};
+                migrated = resetMobCropSouls(migrated, reset, SOULS_V4_CROPS);
+                TensuraAgriculture.LOGGER.info(
+                        "Config schema v{} -> v4: reset souls to defaults for {} crop(s)",
                         stored, reset[0]);
             }
             if (stored < CONFIG_SCHEMA_VERSION) {

@@ -151,7 +151,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new MobCropDef("tempest_serpent", CropTier.TWO,   0xFFFFFF, "soul:tensura:tempest_serpent", 8, 0x1E90FF, true),
 
             new MobCropDef("knight_spider",   CropTier.THREE, 0xFFFFFF, "soul:tensura:knight_spider", 12, 0x4A4A4A, true),
-            new MobCropDef("unicorn",         CropTier.THREE, 0xFFFFFF, "soul:tensura:unicorn", 16, 0xFFFFFF, true),
+            new MobCropDef("unicorn",         CropTier.THREE, 0xFFFFFF, "soul:tensura:unicorn", 4, 0xFFFFFF, true),
             new MobCropDef("hell_moth",       CropTier.THREE, 0xFFFFFF, "soul:tensura:hell_moth+tensura:hell_caterpillar", 16, 0xFF4500, true),
             new MobCropDef("armorsaurus",     CropTier.THREE, 0xFFFFFF, "soul:tensura:armorsaurus", 12, 0x8B7355, true),
             new MobCropDef("blade_tiger",     CropTier.THREE, 0xFFFFFF, "soul:tensura:blade_tiger", 12, 0xFF8C00, true),
@@ -164,7 +164,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
 
             new MobCropDef("lizardman",       CropTier.FOUR,  0xFFFFFF, "soul:tensura:lizardman",                         16, 0x556B2F, true),
 
-            new MobCropDef("pegacorn",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:pegacorn",                          12, 0xFFD700, true),
+            new MobCropDef("pegacorn",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:pegacorn",                          4, 0xFFD700, true),
             new MobCropDef("basilisk",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:basilisk",                          24, 0x228B22, true),
             new MobCropDef("charybdis",       MAGICIUM, 0xFFFFFF, "soul:tensura:charybdis",                         1, 0x20B2AA, true),
             new MobCropDef("orc",             CropTier.FOUR,  0xFFFFFF, "soul:tensura:orc+tensura:orc_disaster+tensura:orc_lord", 20, 0x228B22, true),

@@ -1,0 +1,23 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tensura_neb"
+  },
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:luminous_valentine"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:luminous_valentine_essence",
+  "count": 64
+ },
+ "entities": [
+  {
+   "entity": "tensura_neb:luminous_valentine",
+   "weight": 1
+  }
+ ]
+}

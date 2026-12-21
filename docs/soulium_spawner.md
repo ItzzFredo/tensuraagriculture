@@ -67,7 +67,7 @@ Entity ids below are the `soul:` material spec — reuse them as the
 | tempest_serpent | Tempest Serpent | TWO | `mysticalagriculture:tempest_serpent_essence` | 8 | tensura:tempest_serpent | |
 | cattledeer | Cattledeer | TWO | `mysticalagriculture:cattledeer_essence` | 8 | tensura:cattledeer | |
 | knight_spider | Knight Spider | THREE | `mysticalagriculture:knight_spider_essence` | 12 | tensura:knight_spider | |
-| unicorn | Unicorn | THREE | `mysticalagriculture:unicorn_essence` | 16 | tensura:unicorn | |
+| unicorn | Unicorn | THREE | `mysticalagriculture:unicorn_essence` | 4 | tensura:unicorn | |
 | hell_moth | Hell Moth | THREE | `mysticalagriculture:hell_moth_essence` | 16 | tensura:hell_moth, tensura:hell_caterpillar | |
 | armorsaurus | Armorsaurus | THREE | `mysticalagriculture:armorsaurus_essence` | 12 | tensura:armorsaurus | |
 | blade_tiger | Blade Tiger | THREE | `mysticalagriculture:blade_tiger_essence` | 12 | tensura:blade_tiger | |
@@ -77,13 +77,21 @@ Entity ids below are the `soul:` material spec — reuse them as the
 | dragon_peacock | Dragon Peacock | THREE | `mysticalagriculture:dragon_peacock_essence` | 12 | tensura:dragon_peacock | |
 | megalodon | Megalodon | FOUR | `mysticalagriculture:megalodon_essence` | 20 | tensura:megalodon | |
 | lizardman | Lizardman | FOUR | `mysticalagriculture:lizardman_essence` | 16 | tensura:lizardman | |
-| pegacorn | Pegacorn | FOUR | `mysticalagriculture:pegacorn_essence` | 12 | tensura:pegacorn | |
+| pegacorn | Pegacorn | FOUR | `mysticalagriculture:pegacorn_essence` | 4 | tensura:pegacorn | |
 | orc | Orc | FOUR | `mysticalagriculture:orc_essence` | 20 | tensura:orc, tensura:orc_disaster, tensura:orc_lord | |
 | basilisk | Basilisk | FOUR | `mysticalagriculture:basilisk_essence` | 24 | tensura:basilisk | |
 | charybdis | Charybdis | MAGICIUM (7) | `mysticalagriculture:charybdis_essence` | 1 | tensura:charybdis | |
 | daemon | Daemon | MAGICIUM (7) | `mysticalagriculture:daemon_essence` | 40 | tensura:lesser_daemon, tensura:greater_daemon, tensura:arch_daemon | |
 | moonlight | Moonlight | FIVE | `mysticalagriculture:moonlight_essence` | 1 | tensura:hinata_sakaguchi | |
 | rukh | Ruhk | FIVE | `mysticalagriculture:ruhk_essence` | 1 | tensura:gazel_dwargo | |
+| carrion | Carrion | MAGICIUM (7) | `mysticalagriculture:carrion_essence` | 1 | tensura_neb:carrion | 64 |
+| luminous_valentine | Luminous Valentine | MAGICIUM (7) | `mysticalagriculture:luminous_valentine_essence` | 1 | tensura_neb:luminous_valentine | 64 |
+| rimuru_tempest | Rimuru Tempest | MAGICIUM (7) | `mysticalagriculture:rimuru_tempest_essence` | 1 | tensura_neb:rimuru_ogre_fight | 64 |
+
+Boss crops are optional: registered only while `tensura_neb` is
+installed (`OPTIONAL_MOB_CROPS` in TensuraCrops); their recipes also
+carry a `neoforge:mod_loaded` condition. Leon Cromwell and Milim Nava
+excluded — unfinished bosses.
 
 Notes:
 

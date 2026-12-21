@@ -104,7 +104,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 
 - [ ] With `tensura_neb` installed: Carrion, Luminous Valentine and Rimuru Tempest crops appear (Magicium tier, 1 soul/jar = 4 boss kills per seed); without it they don't exist anywhere (no config sections, no creative tab entries, no recipes).
 - [ ] Mob seed = 4 full soul jars of the boss + 4 Magicium Essence; essence = `mysticalagriculture:<crop>_essence`.
-- [ ] Spawn egg recipe: exactly 64 essence → 1 spawn egg in the crafting grid (`tensuraagriculture:spawn_egg` custom type; `essence_cost` field in the JSON). Leon Cromwell / Milim Nava intentionally excluded (unfinished bosses).
+- [ ] Soulium Spawner recipes: 64 `<crop>_essence` per spawn cycle spawns the boss (carrion / luminous_valentine / rimuru_ogre_fight). Leon Cromwell / Milim Nava intentionally excluded (unfinished bosses).
 - [ ] Crop disabled via `crops.<name>.enabled=false` also hides its spawn egg recipe.
 - [ ] Custom textures pending: `assets/tensuraagriculture/textures/{block/flower,item/essence,item/seeds}/<name>_*.png` for the 3 crops.
 
