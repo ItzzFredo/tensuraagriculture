@@ -1,5 +1,9 @@
 # Magicium Gear — texture work in progress
 
+**Status:** real art delivered for 8 of 9 — ingot, gemstone, nugget, coal,
+apple, upgrade (items) + ingot_block, gemstone_block (blocks, all faces).
+Only **`magicium_coal_block`** still uses the Insanium placeholder.
+
 Placeholder art for the Magicium gear line (commit `f8c5231`). The `*_TEMPLATE.png`
 files are the current in-game placeholders (borrowed from MA/Agradditions tier
 items) — paint over them or replace outright.
