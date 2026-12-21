@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:insectar"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:insectar_essence",
+  "count": 16
+ },
+ "entities": [
+  {
+   "entity": "tensura:army_wasp",
+   "weight": 1
+  }
+ ]
+}

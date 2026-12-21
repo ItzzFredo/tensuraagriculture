@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:one_eyed_owl"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:one_eyed_owl_essence",
+  "count": 20
+ },
+ "entities": [
+  {
+   "entity": "tensura:one_eyed_owl",
+   "weight": 1
+  }
+ ]
+}

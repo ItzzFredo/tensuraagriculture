@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:spear_toro"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:spear_toro_essence",
+  "count": 24
+ },
+ "entities": [
+  {
+   "entity": "tensura:spear_toro",
+   "weight": 1
+  }
+ ]
+}

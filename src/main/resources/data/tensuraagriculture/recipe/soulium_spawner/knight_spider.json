@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:knight_spider"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:knight_spider_essence",
+  "count": 24
+ },
+ "entities": [
+  {
+   "entity": "tensura:knight_spider",
+   "weight": 1
+  }
+ ]
+}

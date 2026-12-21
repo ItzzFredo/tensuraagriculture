@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:moonlight"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:moonlight_essence",
+  "count": 64
+ },
+ "entities": [
+  {
+   "entity": "tensura:hinata_sakaguchi",
+   "weight": 1
+  }
+ ]
+}

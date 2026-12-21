@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:dragon_peacock"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:dragon_peacock_essence",
+  "count": 20
+ },
+ "entities": [
+  {
+   "entity": "tensura:dragon_peacock",
+   "weight": 1
+  }
+ ]
+}

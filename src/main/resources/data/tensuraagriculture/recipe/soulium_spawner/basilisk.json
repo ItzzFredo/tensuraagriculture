@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:basilisk"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:basilisk_essence",
+  "count": 32
+ },
+ "entities": [
+  {
+   "entity": "tensura:basilisk",
+   "weight": 1
+  }
+ ]
+}

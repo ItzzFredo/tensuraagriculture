@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:giant_bat"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:giant_bat_essence",
+  "count": 16
+ },
+ "entities": [
+  {
+   "entity": "tensura:giant_bat",
+   "weight": 1
+  }
+ ]
+}

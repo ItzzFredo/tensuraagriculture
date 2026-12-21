@@ -1,0 +1,27 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:orc"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:orc_essence",
+  "count": 24
+ },
+ "entities": [
+  {
+   "entity": "tensura:orc",
+   "weight": 98
+  },
+  {
+   "entity": "tensura:orc_lord",
+   "weight": 1
+  },
+  {
+   "entity": "tensura:orc_disaster",
+   "weight": 1
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:evil_centipede"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:evil_centipede_essence",
+  "count": 16
+ },
+ "entities": [
+  {
+   "entity": "tensura:evil_centipede",
+   "weight": 1
+  }
+ ]
+}

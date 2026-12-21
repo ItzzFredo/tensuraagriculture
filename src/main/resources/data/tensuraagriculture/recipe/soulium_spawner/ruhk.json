@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:ruhk"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:ruhk_essence",
+  "count": 64
+ },
+ "entities": [
+  {
+   "entity": "tensura:gazel_dwargo",
+   "weight": 1
+  }
+ ]
+}

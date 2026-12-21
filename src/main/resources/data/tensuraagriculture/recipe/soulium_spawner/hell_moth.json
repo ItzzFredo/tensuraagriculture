@@ -1,0 +1,23 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:hell_moth"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:hell_moth_essence",
+  "count": 20
+ },
+ "entities": [
+  {
+   "entity": "tensura:hell_moth",
+   "weight": 1
+  },
+  {
+   "entity": "tensura:hell_caterpillar",
+   "weight": 3
+  }
+ ]
+}

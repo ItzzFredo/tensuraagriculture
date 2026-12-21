@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:pegacorn"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:pegacorn_essence",
+  "count": 32
+ },
+ "entities": [
+  {
+   "entity": "tensura:pegacorn",
+   "weight": 1
+  }
+ ]
+}

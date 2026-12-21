@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:tempest_serpent"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:tempest_serpent_essence",
+  "count": 24
+ },
+ "entities": [
+  {
+   "entity": "tensura:tempest_serpent",
+   "weight": 1
+  }
+ ]
+}

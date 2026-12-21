@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:unicorn"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:unicorn_essence",
+  "count": 20
+ },
+ "entities": [
+  {
+   "entity": "tensura:unicorn",
+   "weight": 1
+  }
+ ]
+}

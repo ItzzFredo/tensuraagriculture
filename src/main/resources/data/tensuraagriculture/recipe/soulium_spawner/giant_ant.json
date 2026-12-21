@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:giant_ant"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:giant_ant_essence",
+  "count": 16
+ },
+ "entities": [
+  {
+   "entity": "tensura:giant_ant",
+   "weight": 1
+  }
+ ]
+}

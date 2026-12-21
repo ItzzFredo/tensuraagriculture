@@ -1,0 +1,27 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:daemon"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:daemon_essence",
+  "count": 48
+ },
+ "entities": [
+  {
+   "entity": "tensura:lesser_daemon",
+   "weight": 80
+  },
+  {
+   "entity": "tensura:greater_daemon",
+   "weight": 18
+  },
+  {
+   "entity": "tensura:arch_daemon",
+   "weight": 2
+  }
+ ]
+}

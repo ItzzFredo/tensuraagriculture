@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:sissie"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:sissie_essence",
+  "count": 24
+ },
+ "entities": [
+  {
+   "entity": "tensura:sissie",
+   "weight": 1
+  }
+ ]
+}

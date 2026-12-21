@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:megalodon"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:megalodon_essence",
+  "count": 32
+ },
+ "entities": [
+  {
+   "entity": "tensura:megalodon",
+   "weight": 1
+  }
+ ]
+}

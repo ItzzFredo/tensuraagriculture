@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:blade_tiger"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:blade_tiger_essence",
+  "count": 24
+ },
+ "entities": [
+  {
+   "entity": "tensura:blade_tiger",
+   "weight": 1
+  }
+ ]
+}

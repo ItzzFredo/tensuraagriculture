@@ -1,0 +1,19 @@
+{
+ "type": "mysticalagriculture:soulium_spawner",
+ "neoforge:conditions": [
+  {
+   "type": "mysticalagriculture:crop_enabled",
+   "crop": "tensuraagriculture:charybdis"
+  }
+ ],
+ "input": {
+  "item": "mysticalagriculture:charybdis_essence",
+  "count": 64
+ },
+ "entities": [
+  {
+   "entity": "tensura:charybdis",
+   "weight": 1
+  }
+ ]
+}
