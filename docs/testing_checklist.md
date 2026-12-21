@@ -95,9 +95,9 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 
 ## Prodigy XP HUD bar
 
-- [ ] With Prodigy learned + toggled on, a real XP gain (kill/craft — NOT trickle) pops a golden bar ~3s above the vanilla XP bar: rises slightly, fades out. Label shows `Lv X — cur/need`.
-- [ ] The per-gain actionbar message (`+N Prodigy XP (source)`) is gone; trickle was already silent.
-- [ ] Bar hides when Prodigy is toggled off or `prodigy_enabled` config is false; reappears on next gain after toggling back on.
+- [x] With Prodigy learned + toggled on, a real XP gain (kill/craft — NOT trickle) pops a golden bar above the vanilla XP bar for ~1.5s: fill sweeps to the new value, fades out once per burst (irreversible fade — no re-pop during continuous gains). Label shows `Lv X — cur/need` and fades ahead of the bar. Verified in game.
+- [x] The per-gain actionbar message (`+N Prodigy XP (source)`) is gone; trickle was already silent.
+- [x] Bar hides when Prodigy is toggled off or `prodigy_enabled` config is false; reappears on next gain after toggling back on.
 - [ ] At max tree level the bar shows full; admin `/tensuraagriculture prodigy xp/level/reset` syncs the bar.
 
 ## Needs real art — DONE
