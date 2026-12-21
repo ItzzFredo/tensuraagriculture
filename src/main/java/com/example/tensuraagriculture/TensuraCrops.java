@@ -177,10 +177,40 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
             new MobCropDef("ruhk",            CropTier.FIVE,  0xFFFFFF, "soul:tensura:gazel_dwargo",          1, 0x8B4513, true)
     );
 
+    /**
+     * Boss-mod crops: registered only while their source mod is installed.
+     * Crop name -> required mod id. Single-entity soul specs, so the
+     * entity namespace doubles as the mod id.
+     */
+    public static final List<MobCropDef> OPTIONAL_MOB_CROPS = List.of(
+            new MobCropDef("carrion",            MAGICIUM, 0xFFFFFF, "soul:tensura_neb:carrion",              1, 0xDAA520, true),
+            new MobCropDef("luminous_valentine", MAGICIUM, 0xFFFFFF, "soul:tensura_neb:luminous_valentine",   1, 0xFF69B4, true),
+            new MobCropDef("rimuru_tempest",     MAGICIUM, 0xFFFFFF, "soul:tensura_neb:rimuru_ogre_fight",   1, 0x87CEEB, true)
+    );
+
+    /** Crop name -> mod id that must be loaded for the crop to exist. */
+    private static final Map<String, String> OPTIONAL_CROP_MODS = Map.of(
+            "carrion", "tensura_neb",
+            "luminous_valentine", "tensura_neb",
+            "rimuru_tempest", "tensura_neb");
+
+    /** Mob crops whose source mod is currently loaded. */
+    public static List<MobCropDef> activeMobCrops() {
+        List<MobCropDef> all = new java.util.ArrayList<>(MOB_CROPS);
+        for (MobCropDef def : OPTIONAL_MOB_CROPS) {
+            String mod = OPTIONAL_CROP_MODS.get(def.name());
+            if (mod != null
+                    && net.neoforged.fml.ModList.get().isLoaded(mod)) {
+                all.add(def);
+            }
+        }
+        return all;
+    }
+
     /** Every crop definition (resource + mob) for config generation. */
     public static List<CropDefBase> allDefs() {
         List<CropDefBase> all = new java.util.ArrayList<>(CROPS);
-        all.addAll(MOB_CROPS);
+        all.addAll(activeMobCrops());
         return all;
     }
 
@@ -227,6 +257,11 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
                 return def;
             }
         }
+        for (MobCropDef def : OPTIONAL_MOB_CROPS) {
+            if (def.name().equals(name)) {
+                return def;
+            }
+        }
         return null;
     }
 
@@ -255,7 +290,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
                     textures(id(def.name()), def.customTextures()), def.color(),
                     materialIngredient(def.material()));
         }
-        for (MobCropDef def : MOB_CROPS) {
+        for (MobCropDef def : activeMobCrops()) {
             MobCropDef m = def;
             registerCrop(registry, m.name(), m.tier(), CropType.MOB,
                     textures(id(m.name()), m.customTextures()), m.color(),
@@ -276,7 +311,7 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
 
     @Override
     public void onRegisterMobSoulTypes(IMobSoulTypeRegistry registry) {
-        for (MobCropDef def : MOB_CROPS) {
+        for (MobCropDef def : activeMobCrops()) {
             registry.register(mobSoulType(def.name(), def.material(),
                     def.souls(), def.soulColor()));
         }

@@ -100,6 +100,14 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [x] Bar hides when Prodigy is toggled off or `prodigy_enabled` config is false; reappears on next gain after toggling back on.
 - [ ] At max tree level the bar shows full; admin `/tensuraagriculture prodigy xp/level/reset` syncs the bar.
 
+## Boss-mod crops (tensura_neb)
+
+- [ ] With `tensura_neb` installed: Carrion, Luminous Valentine and Rimuru Tempest crops appear (Magicium tier, 1 soul/jar = 4 boss kills per seed); without it they don't exist anywhere (no config sections, no creative tab entries, no recipes).
+- [ ] Mob seed = 4 full soul jars of the boss + 4 Magicium Essence; essence = `mysticalagriculture:<crop>_essence`.
+- [ ] Spawn egg recipe: exactly 64 essence → 1 spawn egg in the crafting grid (`tensuraagriculture:spawn_egg` custom type; `essence_cost` field in the JSON). Leon Cromwell / Milim Nava intentionally excluded (unfinished bosses).
+- [ ] Crop disabled via `crops.<name>.enabled=false` also hides its spawn egg recipe.
+- [ ] Custom textures pending: `assets/tensuraagriculture/textures/{block/flower,item/essence,item/seeds}/<name>_*.png` for the 3 crops.
+
 ## Undertow skill
 
 - [ ] Appears in Extra Skills list (grayed) only once player holds >= `undertow.unlock_ep` (50,000) magicule; hidden below that.
