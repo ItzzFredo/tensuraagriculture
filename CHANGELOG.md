@@ -30,6 +30,9 @@
     stats: same operation speed (already at the one-tick floor), 2/3 fuel
     usage per tick, 960,000 energy buffer (vs 560,000), and +4 Harvester
     scan range. It can replace an installed Awakened Supremium upgrade.
+- **Magicium Essence recipe raised**: now needs 4 Awakened Supremium
+  essence (was Supremium) + high magic crystal, gating the whole Magicium
+  line behind top-tier MA materials.
 - **Tooltip polish**: accelerator description lines are now gray like MA's;
   fixed missing names — `magicium_coal_block` / `magicium_ingot_block` /
   `magicium_gemstone_block` now use `block.*` lang keys (they showed the raw
