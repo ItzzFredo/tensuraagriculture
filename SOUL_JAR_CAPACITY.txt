@@ -1,0 +1,42 @@
+Soul Jar Capacity (souls per jar — a seed needs 4 full jars)
+============================================================
+
+Tier II
+  Giant Ant        -> 3
+  Insectar         -> 3
+  Black Spider     -> 3
+  Evil Centipede   -> 3
+  Giant Bat        -> 3
+  Tempest Serpent  -> 3
+  Cattledeer       -> 3
+
+Tier III
+  Knight Spider    -> 5
+  Unicorn          -> 4
+  Hell Moth        -> 6
+  Armorsaurus      -> 5
+  Blade Tiger      -> 5
+  Sissie           -> 6
+  Spear Toro       -> 6
+  One-Eyed Owl     -> 5
+  Dragon Peacock   -> 5
+
+Tier IV
+  Megalodon        -> 8
+  Lizardman        -> 6
+  Pegacorn         -> 4
+  Basilisk         -> 10
+  Orc              -> 8
+
+Magicium
+  Charybdis        -> 1
+  Daemon           -> 20
+
+Tier V (Heroes)
+  Moonlight        -> 1
+  Ruhk             -> 1
+
+Boss Crops (tensura_neb)
+  Carrion             -> 1
+  Luminous Valentine  -> 1
+  Rimuru Tempest      -> 1
