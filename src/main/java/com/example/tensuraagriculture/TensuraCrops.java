@@ -142,33 +142,33 @@ public class TensuraCrops implements IMysticalAgriculturePlugin {
     // One crop per mob (or mob family sharing identical drops). Secondary
     // drops are covered by alternate essence recipes, not extra crops.
     public static final List<MobCropDef> MOB_CROPS = List.of(
-            new MobCropDef("giant_ant",       CropTier.TWO,   0xFFFFFF, "soul:tensura:giant_ant", 8, 0x8B4513, true),
-            new MobCropDef("insectar",        CropTier.TWO,   0xFFFFFF, "soul:tensura:army_wasp", 8, 0xDAA520, true),
-            new MobCropDef("black_spider",    CropTier.TWO,   0xFFFFFF, "soul:tensura:black_spider", 8, 0x2F2F2F, true),
-            new MobCropDef("evil_centipede",  CropTier.TWO,   0xFFFFFF, "soul:tensura:evil_centipede", 8, 0x6B8E23, true),
-            new MobCropDef("giant_bat",       CropTier.TWO,   0xFFFFFF, "soul:tensura:giant_bat", 8, 0x555555, true),
-            new MobCropDef("tempest_serpent", CropTier.TWO,   0xFFFFFF, "soul:tensura:tempest_serpent", 8, 0x1E90FF, true),
+            new MobCropDef("giant_ant",       CropTier.TWO,   0xFFFFFF, "soul:tensura:giant_ant", 3, 0x8B4513, true),
+            new MobCropDef("insectar",        CropTier.TWO,   0xFFFFFF, "soul:tensura:army_wasp", 3, 0xDAA520, true),
+            new MobCropDef("black_spider",    CropTier.TWO,   0xFFFFFF, "soul:tensura:black_spider", 3, 0x2F2F2F, true),
+            new MobCropDef("evil_centipede",  CropTier.TWO,   0xFFFFFF, "soul:tensura:evil_centipede", 3, 0x6B8E23, true),
+            new MobCropDef("giant_bat",       CropTier.TWO,   0xFFFFFF, "soul:tensura:giant_bat", 3, 0x555555, true),
+            new MobCropDef("tempest_serpent", CropTier.TWO,   0xFFFFFF, "soul:tensura:tempest_serpent", 3, 0x1E90FF, true),
 
-            new MobCropDef("knight_spider",   CropTier.THREE, 0xFFFFFF, "soul:tensura:knight_spider", 12, 0x4A4A4A, true),
+            new MobCropDef("knight_spider",   CropTier.THREE, 0xFFFFFF, "soul:tensura:knight_spider", 5, 0x4A4A4A, true),
             new MobCropDef("unicorn",         CropTier.THREE, 0xFFFFFF, "soul:tensura:unicorn", 4, 0xFFFFFF, true),
-            new MobCropDef("hell_moth",       CropTier.THREE, 0xFFFFFF, "soul:tensura:hell_moth+tensura:hell_caterpillar", 16, 0xFF4500, true),
-            new MobCropDef("armorsaurus",     CropTier.THREE, 0xFFFFFF, "soul:tensura:armorsaurus", 12, 0x8B7355, true),
-            new MobCropDef("blade_tiger",     CropTier.THREE, 0xFFFFFF, "soul:tensura:blade_tiger", 12, 0xFF8C00, true),
-            new MobCropDef("sissie",          CropTier.THREE, 0xFFFFFF, "soul:tensura:sissie", 16, 0x4682B4, true),
-            new MobCropDef("spear_toro",      CropTier.THREE, 0xFFFFFF, "soul:tensura:spear_toro", 16, 0xCD853F, true),
-            new MobCropDef("one_eyed_owl",    CropTier.THREE, 0xFFFFFF, "soul:tensura:one_eyed_owl", 12, 0x9370DB, true),
-            new MobCropDef("dragon_peacock",  CropTier.THREE, 0xFFFFFF, "soul:tensura:dragon_peacock", 12, 0x228B22, true),
-            new MobCropDef("cattledeer",      CropTier.TWO,   0xFFFFFF, "soul:tensura:cattledeer",                8, 0xDEB887, true),
-            new MobCropDef("megalodon",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:megalodon",                  20, 0x4682B4, true),
+            new MobCropDef("hell_moth",       CropTier.THREE, 0xFFFFFF, "soul:tensura:hell_moth+tensura:hell_caterpillar", 6, 0xFF4500, true),
+            new MobCropDef("armorsaurus",     CropTier.THREE, 0xFFFFFF, "soul:tensura:armorsaurus", 5, 0x8B7355, true),
+            new MobCropDef("blade_tiger",     CropTier.THREE, 0xFFFFFF, "soul:tensura:blade_tiger", 5, 0xFF8C00, true),
+            new MobCropDef("sissie",          CropTier.THREE, 0xFFFFFF, "soul:tensura:sissie", 6, 0x4682B4, true),
+            new MobCropDef("spear_toro",      CropTier.THREE, 0xFFFFFF, "soul:tensura:spear_toro", 6, 0xCD853F, true),
+            new MobCropDef("one_eyed_owl",    CropTier.THREE, 0xFFFFFF, "soul:tensura:one_eyed_owl", 5, 0x9370DB, true),
+            new MobCropDef("dragon_peacock",  CropTier.THREE, 0xFFFFFF, "soul:tensura:dragon_peacock", 5, 0x228B22, true),
+            new MobCropDef("cattledeer",      CropTier.TWO,   0xFFFFFF, "soul:tensura:cattledeer",                3, 0xDEB887, true),
+            new MobCropDef("megalodon",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:megalodon",                  8, 0x4682B4, true),
 
-            new MobCropDef("lizardman",       CropTier.FOUR,  0xFFFFFF, "soul:tensura:lizardman",                         16, 0x556B2F, true),
+            new MobCropDef("lizardman",       CropTier.FOUR,  0xFFFFFF, "soul:tensura:lizardman",                         6, 0x556B2F, true),
 
             new MobCropDef("pegacorn",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:pegacorn",                          4, 0xFFD700, true),
-            new MobCropDef("basilisk",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:basilisk",                          24, 0x228B22, true),
+            new MobCropDef("basilisk",        CropTier.FOUR,  0xFFFFFF, "soul:tensura:basilisk",                          10, 0x228B22, true),
             new MobCropDef("charybdis",       MAGICIUM, 0xFFFFFF, "soul:tensura:charybdis",                         1, 0x20B2AA, true),
-            new MobCropDef("orc",             CropTier.FOUR,  0xFFFFFF, "soul:tensura:orc+tensura:orc_disaster+tensura:orc_lord", 20, 0x228B22, true),
+            new MobCropDef("orc",             CropTier.FOUR,  0xFFFFFF, "soul:tensura:orc+tensura:orc_disaster+tensura:orc_lord", 8, 0x228B22, true),
 
-            new MobCropDef("daemon",          MAGICIUM, 0xFFFFFF, "soul:tensura:lesser_daemon+tensura:greater_daemon+tensura:arch_daemon", 40, 0x800080, true),
+            new MobCropDef("daemon",          MAGICIUM, 0xFFFFFF, "soul:tensura:lesser_daemon+tensura:greater_daemon+tensura:arch_daemon", 20, 0x800080, true),
 
             // Hero gear crops: seeds are soul jars of the hero themselves.
             // Essences craft their signature weapons/armor (see recipes).

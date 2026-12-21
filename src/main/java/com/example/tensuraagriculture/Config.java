@@ -12,7 +12,7 @@ public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     /** Bump when crop defaults change in a way old configs must not keep. */
-    private static final int CONFIG_SCHEMA_VERSION = 4;
+    private static final int CONFIG_SCHEMA_VERSION = 5;
 
     /**
      * Mob crops whose souls-per-jar default changed in schema v2
@@ -34,6 +34,19 @@ public class Config {
      */
     private static final java.util.Set<String> SOULS_V4_CROPS =
             java.util.Set.of("unicorn", "pegacorn");
+
+    /**
+     * Mob crops whose souls-per-jar default changed in schema v5
+     * (aggressive global reduction ~60%: 8->3, 12->5, 16->6, 20->8,
+     * 24->10, daemon 40->20; unicorn/pegacorn already at 4, untouched).
+     */
+    private static final java.util.Set<String> SOULS_V5_CROPS =
+            java.util.Set.of("giant_ant", "insectar", "black_spider",
+                    "evil_centipede", "giant_bat", "tempest_serpent",
+                    "cattledeer", "knight_spider", "hell_moth",
+                    "armorsaurus", "blade_tiger", "sissie", "spear_toro",
+                    "one_eyed_owl", "dragon_peacock", "megalodon",
+                    "lizardman", "basilisk", "orc", "daemon");
 
     /**
      * One-time migrations for the common config file, run before NeoForge
@@ -83,6 +96,13 @@ public class Config {
                 migrated = resetMobCropSouls(migrated, reset, SOULS_V4_CROPS);
                 TensuraAgriculture.LOGGER.info(
                         "Config schema v{} -> v4: reset souls to defaults for {} crop(s)",
+                        stored, reset[0]);
+            }
+            if (stored < 5) {
+                int[] reset = {0};
+                migrated = resetMobCropSouls(migrated, reset, SOULS_V5_CROPS);
+                TensuraAgriculture.LOGGER.info(
+                        "Config schema v{} -> v5: reset souls to defaults for {} crop(s)",
                         stored, reset[0]);
             }
             if (stored < CONFIG_SCHEMA_VERSION) {

@@ -34,9 +34,9 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 ## Soul economy (Phase B1)
 
 - [ ] Mob seed = **4 full soul jars** + 4 tier essence. Jars only fill while holding a **Soulium Dagger** (~1 soul/kill) or via soul_extraction recipes.
-- [ ] New jar sizes: T2 = 8, T3 = 12, orc = 20, lizardman = 16, daemon = 40, bosses = 1, pegacorn/basilisk = 35 (kill-only). Per-crop `crops.<name>.souls` in config.
+- [ ] New jar sizes (schema v5, ~60% reduction): T2 = 3, T3 = 5–6, T4 = 6–10, daemon = 20, unicorn/pegacorn = 4, bosses = 1. Per-crop `crops.<name>.souls` in config.
 - [ ] T2 extraction yields raised 0.5 → 1.0 soul per item.
-- [ ] Cost should rise with tier: ~32 souls/seed (T2) < 48 (T3) < 64–140 (T4) < 160 (daemon). Bosses = 4 souls/seed but hard kills (intended).
+- [ ] Cost should rise with tier: ~12 souls/seed (T2) < 20–24 (T3) < 24–40 (T4) < 80 (daemon). Bosses = 4 souls/seed but hard kills (intended).
 
 ## Magicium Growth Accelerator (was Magicule Growth Core)
 
@@ -64,7 +64,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [x] `daemon_core` recipe: 8 daemon essence + 1 magic stone essence (conditions `crop:daemon` + `crop:magic_stone`).
 - [x] `hipokute_grass`, `bronze_coin`, `silver_coin`, `gold_coin`, `stellar_gold_coin` crops grow and essence-craft.
 - [x] Element core recipes (no new crops): empty core = 8 medium-crystal essence + 1 magic-stone essence; earth/fire/water/wind/space = 8 elemental essence + `tensura:element_core_empty`.
-- [x] `megalodon` (T4, 20 souls/jar) and `cattledeer` (T2, 8 souls/jar) mob crops grow; soul extraction routes yield souls.
+- [x] `megalodon` (T4) and `cattledeer` (T2) mob crops grow; soul extraction routes yield souls.
 
 ## Cost ladder (Phase B2)
 
