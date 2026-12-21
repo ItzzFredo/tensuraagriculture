@@ -208,7 +208,11 @@ palette.
 ## Magicium gear line placeholders (10 PNGs)
 
 New Magicium items ship with **placeholder art** borrowed from
-MA/Agradditions/our own paxels until real art arrives:
+MA/Agradditions/our own paxels until real art arrives.
+
+**Templates + README:** `magicium_gear/` subfolder — paint over the
+`*_TEMPLATE.png` files and drop results into `src/main/resources` at the
+target paths below.
 
 | Placeholder (in `src/main/resources/assets/tensuraagriculture/textures/`) | Currently shows | Real art goes to |
 |---|---|---|
