@@ -15,30 +15,35 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /**
- * Top-tier food: 24 food with 9 buffs for 20 minutes. Covers every Insanium
- * apple effect at level II (Insanium only lasts ~3 minutes) plus Night
- * Vision, Fire Resistance and Tensura's Magicule Regeneration. The buff
+ * Top-tier food: 24 food with 9 buffs for 20 minutes. Every effect sits one
+ * amplifier above the strongest other apple (Insanium's six at II -> III,
+ * Absorption IV -> V, Magicule Regeneration IV -> V, Fire Resistance I ->
+ * II) plus Night Vision, which no other apple grants. The buff
  * list is shown on shift-hover, matching Agradditions' essence apples.
  */
 public class MagiciumAppleItem extends Item {
     private static final int DURATION = 24000; // 20:00
-    private static final int AMPLIFIER = 1; // level II, same as Insanium's apples
 
     private static final List<MobEffectInstance> EFFECTS = effects();
 
+    /**
+     * Every buff one amplifier above the strongest other apple: Insanium's
+     * six at II -> III, Absorption IV -> V, Magicule Regeneration IV -> V,
+     * Fire Resistance I -> II. Night Vision has no other apple source.
+     */
     private static List<MobEffectInstance> effects() {
         List<MobEffectInstance> effects = new ArrayList<>(List.of(
-                new MobEffectInstance(MobEffects.ABSORPTION, DURATION, AMPLIFIER),
-                new MobEffectInstance(MobEffects.MOVEMENT_SPEED, DURATION, AMPLIFIER),
-                new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, DURATION, AMPLIFIER),
-                new MobEffectInstance(MobEffects.REGENERATION, DURATION, AMPLIFIER),
-                new MobEffectInstance(MobEffects.DAMAGE_BOOST, DURATION, AMPLIFIER),
-                new MobEffectInstance(MobEffects.DIG_SPEED, DURATION, AMPLIFIER),
-                new MobEffectInstance(MobEffects.NIGHT_VISION, DURATION, AMPLIFIER),
-                new MobEffectInstance(MobEffects.FIRE_RESISTANCE, DURATION, AMPLIFIER)));
+                new MobEffectInstance(MobEffects.ABSORPTION, DURATION, 4),
+                new MobEffectInstance(MobEffects.MOVEMENT_SPEED, DURATION, 2),
+                new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, DURATION, 2),
+                new MobEffectInstance(MobEffects.REGENERATION, DURATION, 2),
+                new MobEffectInstance(MobEffects.DAMAGE_BOOST, DURATION, 2),
+                new MobEffectInstance(MobEffects.DIG_SPEED, DURATION, 2),
+                new MobEffectInstance(MobEffects.NIGHT_VISION, DURATION, 1),
+                new MobEffectInstance(MobEffects.FIRE_RESISTANCE, DURATION, 1)));
         BuiltInRegistries.MOB_EFFECT
                 .getHolder(ResourceLocation.fromNamespaceAndPath("tensura", "magicule_regeneration"))
-                .ifPresent(effect -> effects.add(new MobEffectInstance(effect, DURATION, AMPLIFIER)));
+                .ifPresent(effect -> effects.add(new MobEffectInstance(effect, DURATION, 4)));
         return List.copyOf(effects);
     }
 

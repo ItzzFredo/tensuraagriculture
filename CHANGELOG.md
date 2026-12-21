@@ -11,9 +11,10 @@
   - `magicium_coal` (153,600 ticks = 2x Insanium coal) and
     `magicium_coal_block` (1,382,400 ticks = 9x).
   - `magicium_apple`: 24 food, 1.0 saturation, 9 buffs for 20 minutes —
-    every Insanium apple effect at level II (Insanium's own apples only
-    last ~3 minutes at level II) plus Night Vision, Fire Resistance and
-    Tensura's Magicule Regeneration. Shift-hover
+    every effect one amplifier above the strongest other apple: Insanium's
+    six at II -> III, Absorption IV -> V, Fire Resistance I -> II,
+    Magicule Regeneration IV -> V, plus Night Vision (no other apple
+    grants it). Shift-hover
     shows "Gives Buffs:" with each effect, duration and amplifier, like
     Agradditions' essence apples; the item also has the enchant glint.
   - Tensura's `silver_apple` and `enchanted_silver_apple` get the same
