@@ -1,0 +1,29 @@
+{
+ "type": "tensuraagriculture:essence_craft",
+ "ingredients": [
+  {
+   "item": "mysticalagriculture:carrion_essence",
+   "count": 64
+  },
+  {
+   "item": "mysticalagriculture:dragon_knuckle_essence",
+   "count": 32
+  },
+  {
+   "item": "mysticalagriculture:beast_horn_essence",
+   "count": 32
+  }
+ ],
+ "result_item": "tensura_neb:white_tiger_azure_dragon_halberd",
+ "result_count": 1,
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tensura_neb"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:carrion"
+  }
+ ]
+}

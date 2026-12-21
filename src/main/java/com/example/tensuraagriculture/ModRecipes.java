@@ -12,6 +12,9 @@ public class ModRecipes {
     public static final DeferredHolder<RecipeSerializer<?>, SkillPotionRecipe.Serializer> SKILL_POTION_SERIALIZER =
             RECIPE_SERIALIZERS.register("skill_potion", SkillPotionRecipe.Serializer::new);
 
+    public static final DeferredHolder<RecipeSerializer<?>, EssenceCraftRecipe.Serializer> ESSENCE_CRAFT_SERIALIZER =
+            RECIPE_SERIALIZERS.register("essence_craft", EssenceCraftRecipe.Serializer::new);
+
     public static void register(net.neoforged.bus.api.IEventBus modEventBus) {
         RECIPE_SERIALIZERS.register(modEventBus);
     }

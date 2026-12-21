@@ -1,0 +1,29 @@
+{
+ "type": "tensuraagriculture:essence_craft",
+ "ingredients": [
+  {
+   "item": "mysticalagriculture:luminous_valentine_essence",
+   "count": 64
+  },
+  {
+   "item": "mysticalagriculture:zane_blood_essence",
+   "count": 48
+  },
+  {
+   "item": "mysticalagriculture:monster_leather_special_a_essence",
+   "count": 16
+  }
+ ],
+ "result_item": "tensura_neb:night_rose",
+ "result_count": 1,
+ "neoforge:conditions": [
+  {
+   "type": "neoforge:mod_loaded",
+   "modid": "tensura_neb"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "crop:valentine"
+  }
+ ]
+}
