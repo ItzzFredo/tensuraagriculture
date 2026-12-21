@@ -1,8 +1,7 @@
 # Magicium Gear — texture work in progress
 
-**Status:** real art delivered for 8 of 9 — ingot, gemstone, nugget, coal,
-apple, upgrade (items) + ingot_block, gemstone_block (blocks, all faces).
-Only **`magicium_coal_block`** still uses the Insanium placeholder.
+**Status:** DONE — all 9 textures delivered (painted directly over the
+`*_TEMPLATE.png` files) and integrated into `src/main/resources`.
 
 Placeholder art for the Magicium gear line (commit `f8c5231`). The `*_TEMPLATE.png`
 files are the current in-game placeholders (borrowed from MA/Agradditions tier
@@ -34,6 +33,10 @@ All textures are **16×16 PNG**.
 - `magicium_essence_REFERENCE.png` — our finished Magicium Essence icon; use it
   as the palette/motif anchor for the whole gear line (already has real art,
   nothing to do).
+- `insanium_coal_block_REFERENCE.png` / `supremium_coal_block_REFERENCE.png` —
+  Agradditions coal-block icons for comparison. Note: there is no
+  "awakened supremium" coal — Agradditions' coal line tops out at Insanium
+  and MA has no coal blocks at all.
 - Our finished paxel/tool icons live in `src/main/resources/assets/tensuraagriculture/textures/item/` (e.g. `hihiirokane_paxel.png`, `adamantite_paxel.png`).
 - MA's upgrade icons for comparison: extract from `MysticalAgriculture-1.21.1-8.0.30.jar` → `assets/mysticalagriculture/textures/item/*_upgrade.png`.
 - Agradditions coal/apple icons: `MysticalAgradditions-1.21.1-8.0.16.jar` → `assets/mysticalagradditions/textures/item/insanium_coal.png`, `insanium_apple.png`.
