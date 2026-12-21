@@ -1,0 +1,68 @@
+# WIP — Textures Needed
+
+Boss-mod crops (tensura_neb) + the Undertow skill icon. Drop finished
+files into `texture_reference/finished/` mirroring the target
+paths, or directly into `src/main/resources/` — then rebuild, no code
+changes needed (`customTextures=true` is already set on all three crops).
+
+References live in `texture_reference/wip/references/`:
+
+- `references/tensura_neb/` — actual entity skins + item icons pulled
+  from `tensura_neb-neoforge-2.0.0.3.jar`. Entity skins are large PNGs;
+  crop textures are 16×16, so steal the **palette and motif**, not the
+  resolution.
+- `references/ours/` — finished crop triples from crops that already
+  have final art (`daemon`, `charybdis`, `moonlight`, `ruhk`). All are
+  Magicium/high-tier crops — match this style.
+
+## Crop textures (3 files per crop)
+
+Each crop needs **3 files**, all **16×16 PNG (RGBA)**:
+
+| Crop | Flower (crop block bloom) | Essence (crafted material icon) | Seeds (seed item) |
+|---|---|---|---|
+| `carrion` | `block/flower/carrion_flower.png` | `item/essence/carrion_essence.png` | `item/seeds/carrion_seeds.png` |
+| `luminous_valentine` | `block/flower/luminous_valentine_flower.png` | `item/essence/luminous_valentine_essence.png` | `item/seeds/luminous_valentine_seeds.png` |
+| `rimuru_tempest` | `block/flower/rimuru_tempest_flower.png` | `item/essence/rimuru_tempest_essence.png` | `item/seeds/rimuru_tempest_seeds.png` |
+
+Target root: `src/main/resources/assets/tensuraagriculture/textures/`
+
+Motif suggestions per boss:
+
+- **Carrion** (Royal Beast — lion/tiger/elephant fusion): golden mane,
+  tusks, royal purple accents. `carrion.png` + `carrion_royal_beast.png`
+  skins; `white_tiger_azure_dragon_halberd.png` is his weapon — essence
+  could echo the halberd head or a mane/fang motif.
+- **Luminous Valentine** (Demon Lord, "Queen of Nightmares"): dark
+  crimson/violet, roses, seductive-but-terrifying. `luminous_valentine.png`
+  skin; `night_rose.png` is her signature item — the flower and/or
+  essence could literally be a dark rose.
+- **Rimuru Tempest** (Rimuru vs Ogre fight): slime-blue/green, horned
+  ogre silhouette fused with Rimuru's calm-blue slime. `rimuru_ogre_fight.png`
+  skin; essence could be a slime-core chunk with an ogre-horn twist.
+
+Essence icons depict the *crafted material* (see `references/ours/`),
+not a generic gem. Flower = the bloom on the crop block; seeds = the
+seed item icon.
+
+## Undertow skill icon
+
+| File | Size | Target |
+|---|---|---|
+| `undertow.png` | **32×32** | `src/main/resources/assets/tensura/textures/skill/extra/undertow.png` |
+
+Note the **tensura** namespace — skill icons resolve there, not under
+`tensuraagriculture`. Currently a placeholder copy of `ore_sense.png`.
+
+Theme: constant magicule + aura regeneration while toggled (water/
+current/undertow). Ideas in `texture_reference/README.md` — whirlpool,
+twin magicule-gold/aura-blue streams, rising bubbles, kelp roots.
+Style: match `ore_sense.png` (32×32, centered subject, dark outline,
+readable scaled to 16×16 in the skill list).
+
+## Excluded (for reference only)
+
+`veldora.png` is included in references but Veldora Tempest has **no
+crop** (non-living entity, excluded by decision). Leon Cromwell and
+Milim Nava mods are unfinished — no crops planned yet; their entity
+textures aren't in this jar set.
