@@ -1,7 +1,10 @@
 # Magicium Gear — texture work in progress
 
-**Status:** DONE — all 9 textures delivered (painted directly over the
-`*_TEMPLATE.png` files) and integrated into `src/main/resources`.
+**Status:** DONE — all 9 textures delivered via `finished-textures/item/`
+and `finished-textures/block/` and integrated into `src/main/resources`.
+Note: `finished-textures/` also contains a root-level
+`magicium_coal_block.png` (6.5KB) which is the version live in-game; the
+`block/magicium_coal_block.png` (542B) is an older draft.
 
 Placeholder art for the Magicium gear line (commit `f8c5231`). The `*_TEMPLATE.png`
 files are the current in-game placeholders (borrowed from MA/Agradditions tier
