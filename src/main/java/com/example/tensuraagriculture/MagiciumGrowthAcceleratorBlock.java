@@ -73,7 +73,7 @@ public class MagiciumGrowthAcceleratorBlock extends Block {
         tooltip.add(Component.translatable("tensuraagriculture.tooltip.growth_accelerator.range",
                 Component.literal(String.valueOf(Config.growthAcceleratorRange()))
                         .withStyle(ChatFormatting.RED)));
-        tooltip.add(Component.translatable("tensuraagriculture.tooltip.growth_accelerator.mod")
-                .withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC));
+        // No mod-name line: JEI already appends the mod's display name to
+        // item tooltips, so adding our own would show it twice.
     }
 }

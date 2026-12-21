@@ -138,7 +138,6 @@
   "block.tensuraagriculture.magicium_growth_accelerator": "Magicium Growth Accelerator",
   "tensuraagriculture.tooltip.growth_accelerator.grows": "Grows the plant above it faster.",
   "tensuraagriculture.tooltip.growth_accelerator.range": "Range: %s Blocks",
-  "tensuraagriculture.tooltip.growth_accelerator.mod": "Tensura Agriculture",
   "cropTier.tensuraagriculture.magicium": "7",
   "crop.tensuraagriculture.skill": "Skill",
   "item.tensuraagriculture.resistance_potion": "Resistance Skill Potion",
