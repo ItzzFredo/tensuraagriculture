@@ -332,7 +332,7 @@
   "tensuraagriculture.prodigy_node.warrior_duelist.desc": "+10% attack speed, +5% crit chance",
   "tensuraagriculture.prodigy_node.warrior_tyrant.name": "Tyrant",
   "tensuraagriculture.prodigy_node.warrior_tyrant.desc": "Battlewill mastery +40%, momentum cap 20, Spell Weave chains twice",
-  "tensuraagriculture.prodigy_tree.xp_gain": "+%s Prodigy XP (%s)",
+  "tensuraagriculture.prodigy_tree.hud": "Lv %s — %s/%s",
   "item.tensuraagriculture.magicium_ingot": "Magicium Ingot",
   "item.tensuraagriculture.magicium_gemstone": "Magicium Gemstone",
   "item.tensuraagriculture.magicium_nugget": "Magicium Nugget",

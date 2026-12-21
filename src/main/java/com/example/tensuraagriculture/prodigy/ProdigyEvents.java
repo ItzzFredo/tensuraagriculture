@@ -537,6 +537,7 @@ public final class ProdigyEvents {
         if (event.getEntity() instanceof ServerPlayer player) {
             ProdigyEffects.refreshAttributes(player);
             com.example.tensuraagriculture.network.ProdigyNetwork.sendTreeState(player);
+            com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(player, false);
         }
     }
 

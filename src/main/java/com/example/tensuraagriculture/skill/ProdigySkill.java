@@ -125,11 +125,17 @@ public class ProdigySkill extends Skill {
     @Override
     public void onToggleOn(ManasSkillInstance instance, LivingEntity entity) {
         applyPassives(instance, entity, true);
+        if (entity instanceof net.minecraft.server.level.ServerPlayer sp) {
+            com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(sp, false);
+        }
     }
 
     @Override
     public void onToggleOff(ManasSkillInstance instance, LivingEntity entity) {
         removePassives(entity);
+        if (entity instanceof net.minecraft.server.level.ServerPlayer sp) {
+            com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(sp, false);
+        }
         var tag = instance.getOrCreateTag();
         tag.putDouble(LAST_MASTERY_MOD, 0.0);
         tag.putDouble(LAST_LEARNING_MOD, 0.0);

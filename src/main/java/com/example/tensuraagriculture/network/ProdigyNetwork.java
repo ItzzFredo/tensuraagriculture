@@ -3,6 +3,7 @@ package com.example.tensuraagriculture.network;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.example.tensuraagriculture.Config;
 import com.example.tensuraagriculture.TensuraAgriculture;
 import com.example.tensuraagriculture.prodigy.ProdigyData;
 import com.example.tensuraagriculture.skill.prodigy.ProdigyNode;
@@ -35,6 +36,7 @@ public final class ProdigyNetwork {
         PayloadRegistrar registrar = event.registrar("1");
         registrar.playToClient(OpenTreePayload.TYPE, OpenTreePayload.CODEC, OpenTreePayload::handle);
         registrar.playToClient(TreeStatePayload.TYPE, TreeStatePayload.CODEC, TreeStatePayload::handle);
+        registrar.playToClient(XpHudPayload.TYPE, XpHudPayload.CODEC, XpHudPayload::handle);
         registrar.playToServer(PurchasePayload.TYPE, PurchasePayload.CODEC, PurchasePayload::handle);
         registrar.playToServer(RespecPayload.TYPE, RespecPayload.CODEC, RespecPayload::handle);
     }
@@ -116,6 +118,40 @@ public final class ProdigyNetwork {
         }
     }
 
+    // ---------- S2C: XP HUD bar state ----------
+
+    /**
+     * Lightweight display sync for the transient Prodigy XP bar above the
+     * vanilla experience bar. Server computes the display values so the
+     * client never reads config; {@code animate} restarts the show timer.
+     */
+    public record XpHudPayload(boolean active, int level, double cur, double need,
+            float progress, boolean animate) implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<XpHudPayload> TYPE =
+                new CustomPacketPayload.Type<>(ProdigyNetwork.rl("xp_hud"));
+        public static final StreamCodec<FriendlyByteBuf, XpHudPayload> CODEC = StreamCodec.of(
+                (buf, p) -> {
+                    buf.writeBoolean(p.active);
+                    buf.writeVarInt(p.level);
+                    buf.writeDouble(p.cur);
+                    buf.writeDouble(p.need);
+                    buf.writeFloat(p.progress);
+                    buf.writeBoolean(p.animate);
+                },
+                buf -> new XpHudPayload(buf.readBoolean(), buf.readVarInt(),
+                        buf.readDouble(), buf.readDouble(), buf.readFloat(), buf.readBoolean()));
+
+        @Override
+        public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public void handle(IPayloadContext context) {
+            context.enqueueWork(() -> com.example.tensuraagriculture.client.ProdigyHud
+                    .onSync(active, level, cur, need, progress, animate));
+        }
+    }
+
     // ---------- C2S ----------
 
     public record PurchasePayload(String nodeId) implements CustomPacketPayload {
@@ -189,6 +225,26 @@ public final class ProdigyNetwork {
                 ProdigyData.getXp(player), ProdigyData.getLevel(player),
                 ProdigyData.pointsAvailable(player), ProdigyData.spentPoints(player),
                 List.copyOf(ProdigyData.unlockedNodes(player)), messages));
+    }
+
+    /**
+     * Pushes the XP HUD state to a player. {@code animate} restarts the
+     * client's show-and-fade timer; plain syncs just update the values.
+     */
+    public static void sendXpHud(net.minecraft.world.entity.player.Player player,
+            boolean animate) {
+        if (!(player instanceof ServerPlayer sp)) {
+            return;
+        }
+        boolean active = com.example.tensuraagriculture.prodigy.ProdigyXp.hasProdigy(sp);
+        double perLevel = Config.prodigyXpPerLevel();
+        int level = ProdigyData.getLevel(sp);
+        double xp = ProdigyData.getXp(sp);
+        // XP past the level cap clamps to a full bar.
+        double cur = Math.min(Math.max(0, xp - level * perLevel), perLevel);
+        float progress = perLevel > 0 ? (float) Math.min(1.0, cur / perLevel) : 0f;
+        PacketDistributor.sendToPlayer(sp,
+                new XpHudPayload(active, level, cur, perLevel, progress, animate));
     }
 
     // ---------- codec helpers ----------

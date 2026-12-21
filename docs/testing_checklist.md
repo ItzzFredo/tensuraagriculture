@@ -93,6 +93,13 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] `magicium_upgrade`: Awakening Altar recipe (awakened_supremium_upgrade + 4 magicium ingots + 80 each elemental essence). Right-click an Essence Furnace/Harvester/Reprocessor/Soul Extractor/Soulium Spawner: replaces any installed upgrade incl. Awakened Supremium. Verify: ~2/3 fuel drain, 960k energy buffer, Harvester scan range ~23x23 (vs 15x15).
 - [ ] Disabling `magicium_gear` hides recipes/creative entries and disables the upgrade's stat bonus.
 
+## Prodigy XP HUD bar
+
+- [ ] With Prodigy learned + toggled on, a real XP gain (kill/craft — NOT trickle) pops a golden bar ~3s above the vanilla XP bar: rises slightly, fades out. Label shows `Lv X — cur/need`.
+- [ ] The per-gain actionbar message (`+N Prodigy XP (source)`) is gone; trickle was already silent.
+- [ ] Bar hides when Prodigy is toggled off or `prodigy_enabled` config is false; reappears on next gain after toggling back on.
+- [ ] At max tree level the bar shows full; admin `/tensuraagriculture prodigy xp/level/reset` syncs the bar.
+
 ## Needs real art — DONE
 
 All placeholder textures replaced with real art (delivered via

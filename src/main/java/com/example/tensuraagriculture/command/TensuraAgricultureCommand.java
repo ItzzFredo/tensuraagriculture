@@ -139,6 +139,7 @@ public final class TensuraAgricultureCommand {
 
     private static int prodigyReset(CommandContext<CommandSourceStack> ctx, Player player) {
         ProdigyData.reset(player);
+        com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(player, false);
         feedback(ctx, player.getName().getString()
                 + "'s Prodigy data was reset (Hard Lessons, XP, levels, tree progress).");
         return 1;
@@ -146,6 +147,7 @@ public final class TensuraAgricultureCommand {
 
     private static int prodigyXp(CommandContext<CommandSourceStack> ctx, int amount, Player player) {
         ProdigyData.addXp(player, amount);
+        com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(player, false);
         feedback(ctx, player.getName().getString() + " gained " + amount
                 + " Prodigy XP (total " + (long) ProdigyData.getXp(player) + ").");
         return 1;
@@ -154,6 +156,7 @@ public final class TensuraAgricultureCommand {
     private static int prodigyLevel(CommandContext<CommandSourceStack> ctx, int level, Player player) {
         ProdigyData.setLevel(player, level);
         ProdigyData.setXp(player, level * (double) Config.prodigyXpPerLevel());
+        com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(player, false);
         feedback(ctx, player.getName().getString() + "'s Prodigy level set to " + level
                 + " (" + ProdigyData.pointsAvailable(player) + " points available).");
         return 1;
@@ -167,6 +170,7 @@ public final class TensuraAgricultureCommand {
         ProdigyData.setLevel(player,
                 Math.min(com.example.tensuraagriculture.skill.prodigy.ProdigyTree.maxLevel(),
                         points + spent));
+        com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(player, false);
         feedback(ctx, player.getName().getString() + " now has " + points
                 + " Prodigy skill points available.");
         return 1;

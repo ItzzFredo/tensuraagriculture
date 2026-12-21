@@ -70,11 +70,10 @@ public final class ProdigyXp {
             window.addLast(new double[]{now, amount});
         }
         ProdigyData.addXp(player, amount);
-        // Actionbar feedback so gains are visible; trickle is silent.
+        // Real gains pop the XP HUD bar; trickle stays silent so the bar
+        // doesn't sit on screen permanently from ambient XP.
         if (source != Source.TRICKLE) {
-            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                    "tensuraagriculture.prodigy_tree.xp_gain",
-                    (long) amount, source.configKey()), true);
+            com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(player, true);
         }
         return amount;
     }

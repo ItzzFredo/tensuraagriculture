@@ -43,6 +43,11 @@ public class TensuraAgricultureClient {
                     });
                 });
 
+        // Transient golden Prodigy XP bar above the vanilla XP bar.
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                (net.neoforged.neoforge.client.event.RenderGuiEvent.Post event) ->
+                        com.example.tensuraagriculture.client.ProdigyHud.render(event));
+
         // Shift-tooltips for buff-granting apples (Tensura silver apples,
         // vanilla golden apples), mirroring the Magicium apple.
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
