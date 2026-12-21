@@ -15,14 +15,15 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /**
- * Top-tier food: 24 food with 9 buffs for 20 minutes. Every effect sits one
+ * Top-tier food: 24 food with 9 buffs for 3 minutes (same duration as
+ * Insanium's apples). Every effect sits one
  * amplifier above the strongest other apple (Insanium's six at II -> III,
  * Absorption IV -> V, Magicule Regeneration IV -> V, Fire Resistance I ->
  * II) plus Night Vision, which no other apple grants. The buff
  * list is shown on shift-hover, matching Agradditions' essence apples.
  */
 public class MagiciumAppleItem extends Item {
-    private static final int DURATION = 24000; // 20:00
+    private static final int DURATION = 3600; // 3:00, same as Insanium's apples
 
     private static final List<MobEffectInstance> EFFECTS = effects();
 

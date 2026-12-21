@@ -78,7 +78,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 
 - [ ] `magicium_ingot` = prosperity ingot + 2 magicium essence; `magicium_gemstone` = prosperity gemstone + 2 essence; nugget + storage blocks craft/uncraft correctly.
 - [ ] `magicium_coal` burns 153,600 ticks in a furnace (2x Insanium); `magicium_coal_block` 1,382,400.
-- [ ] `magicium_apple` gives 24 food + 9 buffs for 20 min, each one amplifier above the best other apple: Absorption V, Magicule Regeneration V, Speed/Resistance/Regen/Damage Boost/Dig Speed III, Fire Resistance II, Night Vision II (`tensura:magicule_regeneration`). Compare: Insanium apple = its six at II but only ~3 min (180s config); enchanted silver gives Magicule Regen IV for 1 min.
+- [ ] `magicium_apple` gives 24 food + 9 buffs for 3 min (same as Insanium's duration), each one amplifier above the best other apple: Absorption V, Magicule Regeneration V, Speed/Resistance/Regen/Damage Boost/Dig Speed III, Fire Resistance II, Night Vision II (`tensura:magicule_regeneration`). Compare: Insanium apple = its six at II but only ~3 min (180s config); enchanted silver gives Magicule Regen IV for 1 min.
 
 ## Soulium Spawner mob recipes
 
