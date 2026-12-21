@@ -1,9 +1,12 @@
 package com.example.tensuraagriculture;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -12,21 +15,32 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 /**
- * Top-tier food: 24 food with 8 buffs for 20 minutes. The buff list is shown
- * on shift-hover, matching Agradditions' essence apples.
+ * Top-tier food: 24 food with 9 buffs for 20 minutes. Covers every Insanium
+ * apple effect at level II (Insanium only lasts ~3 minutes) plus Night
+ * Vision, Fire Resistance and Tensura's Magicule Regeneration. The buff
+ * list is shown on shift-hover, matching Agradditions' essence apples.
  */
 public class MagiciumAppleItem extends Item {
     private static final int DURATION = 24000; // 20:00
+    private static final int AMPLIFIER = 1; // level II, same as Insanium's apples
 
-    private static final List<MobEffectInstance> EFFECTS = List.of(
-            new MobEffectInstance(MobEffects.ABSORPTION, DURATION),
-            new MobEffectInstance(MobEffects.MOVEMENT_SPEED, DURATION),
-            new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, DURATION),
-            new MobEffectInstance(MobEffects.REGENERATION, DURATION),
-            new MobEffectInstance(MobEffects.DAMAGE_BOOST, DURATION),
-            new MobEffectInstance(MobEffects.DIG_SPEED, DURATION),
-            new MobEffectInstance(MobEffects.NIGHT_VISION, DURATION),
-            new MobEffectInstance(MobEffects.FIRE_RESISTANCE, DURATION));
+    private static final List<MobEffectInstance> EFFECTS = effects();
+
+    private static List<MobEffectInstance> effects() {
+        List<MobEffectInstance> effects = new ArrayList<>(List.of(
+                new MobEffectInstance(MobEffects.ABSORPTION, DURATION, AMPLIFIER),
+                new MobEffectInstance(MobEffects.MOVEMENT_SPEED, DURATION, AMPLIFIER),
+                new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, DURATION, AMPLIFIER),
+                new MobEffectInstance(MobEffects.REGENERATION, DURATION, AMPLIFIER),
+                new MobEffectInstance(MobEffects.DAMAGE_BOOST, DURATION, AMPLIFIER),
+                new MobEffectInstance(MobEffects.DIG_SPEED, DURATION, AMPLIFIER),
+                new MobEffectInstance(MobEffects.NIGHT_VISION, DURATION, AMPLIFIER),
+                new MobEffectInstance(MobEffects.FIRE_RESISTANCE, DURATION, AMPLIFIER)));
+        BuiltInRegistries.MOB_EFFECT
+                .getHolder(ResourceLocation.fromNamespaceAndPath("tensura", "magicule_regeneration"))
+                .ifPresent(effect -> effects.add(new MobEffectInstance(effect, DURATION, AMPLIFIER)));
+        return List.copyOf(effects);
+    }
 
     private static final FoodProperties FOOD = food();
 

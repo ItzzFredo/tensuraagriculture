@@ -76,7 +76,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 
 - [ ] `magicium_ingot` = prosperity ingot + 2 magicium essence; `magicium_gemstone` = prosperity gemstone + 2 essence; nugget + storage blocks craft/uncraft correctly.
 - [ ] `magicium_coal` burns 153,600 ticks in a furnace (2x Insanium); `magicium_coal_block` 1,382,400.
-- [ ] `magicium_apple` gives 24 food + all 8 buffs for 20 min. Hover shows "Hold SHIFT for info"; shift shows "Gives Buffs:" + 8 gray effect lines (name, roman numeral, MM:SS). Has enchant glint.
+- [ ] `magicium_apple` gives 24 food + 9 buffs for 20 min, all at level II: Insanium's six (Absorption, Speed, Resistance, Regen, Damage Boost, Dig Speed) + Night Vision, Fire Resistance, Magicule Regeneration (`tensura:magicule_regeneration`). Compare: Insanium apple = same six at level II but only ~3 min (180s config). Hover shows "Hold SHIFT for info"; shift shows "Gives Buffs:" + 9 gray effect lines (name, roman numeral, MM:SS). Has enchant glint.
 - [ ] `tensura:silver_apple` / `tensura:enchanted_silver_apple` show the same shift-tooltip (Magicule Regeneration, Dig Speed; enchanted adds Damage Resistance). Values mirror Tensura's food data — recheck if Tensura updates.
 - [ ] `minecraft:golden_apple` shows Regen II (0:05) + Absorption I (2:00); `minecraft:enchanted_golden_apple` shows Regen II (0:20), Damage Resistance I (5:00), Fire Resistance I (5:00), Absorption IV (2:00). Values mirror vanilla `Foods` — verify in-game.
 - [ ] Accelerator tooltip lines are gray (title stays white); range number stays red.
