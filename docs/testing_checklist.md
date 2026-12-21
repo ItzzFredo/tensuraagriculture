@@ -119,6 +119,18 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] `undertow.enabled=false` in config hides it from the list and strips the buff if toggled on.
 - [ ] Placeholder icon: `assets/tensura/textures/skill/extra/undertow.png` is a copy of ore_sense.png — needs real art.
 
+## Da Vinci, Lord of Polymathy (ultimate skill)
+
+- [ ] Does NOT appear as learnable until: Prodigy learned + `isMastered`, `IExistence.isTrueDemonLord() || isTrueHero()`, and 1,500,000 magicule learn cost (`da_vinci.acquire_ep_cost`). Prodigy is NOT consumed.
+- [ ] Toggle-on passives (all `[da_vinci]` configurable): +200% mastery gain / +100% learning gain (all skills), −30% magic cost, ~2.5x chant speed, +50% EP + aura gain, +150% EP/aura regen, analysis level/distance boost, +10% auto-dodge melee+projectile.
+- [ ] Polymath's Blessing: +2% EP gain per mastered skill, cap +40%.
+- [ ] Eureka: mastery gains echo at 10%→25% chance into a random other unmastered learned skill (excludes Da Vinci itself); actionbar message on proc.
+- [ ] Adaptive Intellect: first hit of an unlearned resistance's damage type teaches it instantly (shares Hard Lessons bookkeeping with Prodigy — no double-teach).
+- [ ] Toggle off / forget / death strips all 12 attribute modifiers; respawn re-applies if toggled.
+- [ ] Skill potions (all kinds) never grant Da Vinci — excluded alongside Prodigy/Undertow.
+- [ ] Da Vinci's own mastery does NOT benefit from its own Grand Learning bonus (self-exclusion like Prodigy).
+- [ ] Placeholder icon: `assets/tensuraagriculture/textures/skill/ultimate/da_vinci.png` is a copy of prodigy.png — needs real art.
+
 ## Needs real art — DONE
 
 All placeholder textures replaced with real art (delivered via

@@ -102,6 +102,7 @@ public final class FoxWikiCompat {
         put(merged, OreSenseData.SKILL_ID, "ore_sense");
         put(merged, ProdigySkill.PRODIGY_ID, "prodigy");
         put(merged, UndertowSkill.UNDERTOW_ID, "undertow");
+        put(merged, com.example.tensuraagriculture.skill.DaVinciSkill.DA_VINCI_ID, "da_vinci");
         entriesField.set(null, merged);
         if (!injected) {
             injected = true;
@@ -113,7 +114,9 @@ public final class FoxWikiCompat {
     private static boolean hasAll(Map<String, Object> entries) {
         return entries.containsKey(OreSenseData.SKILL_ID.toString())
                 && entries.containsKey(ProdigySkill.PRODIGY_ID.toString())
-                && entries.containsKey(UndertowSkill.UNDERTOW_ID.toString());
+                && entries.containsKey(UndertowSkill.UNDERTOW_ID.toString())
+                && entries.containsKey(com.example.tensuraagriculture.skill.DaVinciSkill
+                        .DA_VINCI_ID.toString());
     }
 
     private static void put(Map<String, Object> entries, ResourceLocation skillId, String path)

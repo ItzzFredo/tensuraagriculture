@@ -591,6 +591,79 @@ public class Config {
                 .defineInRange("learn_cost", 5000.0, 0.0, 1.0E9);
         BUILDER.pop();
 
+        BUILDER.push("da_vinci");
+        BUILDER.comment("Da Vinci, Lord of Polymathy ultimate skill: evolved from");
+        BUILDER.comment("Prodigy (max mastery + True Demon Lord/Hero). Toggle-on");
+        BUILDER.comment("passive kit; Eureka + Adaptive Intellect in DaVinciEvents.");
+        daVinciEnabled = BUILDER
+                .comment("Enable the Da Vinci skill.")
+                .define("enabled", true);
+        featureDefaults.put("da_vinci", true);
+        daVinciAcquireEpCost = BUILDER
+                .comment("Magicule cost to learn Da Vinci (the 1.5M EP gate).")
+                .defineInRange("acquire_ep_cost", 1500000.0, 0.0, 1.0E9);
+        daVinciLearnPointRequirement = BUILDER
+                .comment("Learn-point requirement to finish learning Da Vinci.")
+                .defineInRange("learn_point_requirement", 10, 1, 100000);
+        daVinciMasteryGainBonus = BUILDER
+                .comment("Grand Learning: bonus ABILITY_MASTERY_GAIN while toggled")
+                .comment("(added to the attribute; 2.0 = +200% mastery gain).")
+                .defineInRange("mastery_gain_bonus", 2.0, 0.0, 100.0);
+        daVinciLearningGainBonus = BUILDER
+                .comment("Grand Learning: bonus ABILITY_LEARNING_GAIN while toggled.")
+                .defineInRange("learning_gain_bonus", 1.0, 0.0, 100.0);
+        daVinciMagicCostReduction = BUILDER
+                .comment("Efficient Genius: fraction removed from magicule costs")
+                .comment("(0.30 = skills/magic cost 30% less).")
+                .defineInRange("magic_cost_reduction", 0.30, 0.0, 0.95);
+        daVinciChantSpeedBonus = BUILDER
+                .comment("Efficient Genius: CHANT_SPEED bonus (divisor on chant")
+                .comment("time; 1.5 makes chants ~2.5x faster).")
+                .defineInRange("chant_speed_bonus", 1.5, 0.0, 100.0);
+        daVinciMagiculeGainPercent = BUILDER
+                .comment("Polymath's Fortune: percent bonus to magicule (EP) gain.")
+                .defineInRange("magicule_gain_percent", 50.0, 0.0, 10000.0);
+        daVinciAuraGainPercent = BUILDER
+                .comment("Polymath's Fortune: percent bonus to aura gain.")
+                .defineInRange("aura_gain_percent", 50.0, 0.0, 10000.0);
+        daVinciMagiculeRegenBonus = BUILDER
+                .comment("Polymath's Fortune: magicule regeneration multiplier")
+                .comment("bonus (1.5 = +150% regen).")
+                .defineInRange("magicule_regen_bonus", 1.5, 0.0, 100.0);
+        daVinciAuraRegenBonus = BUILDER
+                .comment("Polymath's Fortune: aura regeneration multiplier")
+                .comment("bonus (1.5 = +150% regen).")
+                .defineInRange("aura_regen_bonus", 1.5, 0.0, 100.0);
+        daVinciAnalysisLevelBonus = BUILDER
+                .comment("Omniscience: bonus ANALYSIS_LEVEL while toggled.")
+                .defineInRange("analysis_level_bonus", 4.0, 0.0, 100.0);
+        daVinciAnalysisDistanceBonus = BUILDER
+                .comment("Omniscience: bonus ANALYSIS_DISTANCE while toggled.")
+                .defineInRange("analysis_distance_bonus", 32.0, 0.0, 10000.0);
+        daVinciDodgeChanceBonus = BUILDER
+                .comment("Auto-dodge chance bonus for melee and projectile hits")
+                .comment("(0.10 = +10% each).")
+                .defineInRange("dodge_chance_bonus", 0.10, 0.0, 1.0);
+        daVinciEurekaBaseChance = BUILDER
+                .comment("Eureka: base percent chance a skill mastery gain echoes")
+                .comment("into a random other learned skill.")
+                .defineInRange("eureka_base_chance", 10.0, 0.0, 100.0);
+        daVinciEurekaMasteryChance = BUILDER
+                .comment("Eureka: extra percent chance at max Da Vinci mastery")
+                .comment("(added on top of base, scaled by mastery fraction).")
+                .defineInRange("eureka_mastery_chance", 15.0, 0.0, 100.0);
+        daVinciEurekaEchoMult = BUILDER
+                .comment("Eureka: fraction of the mastery gain echoed to the")
+                .comment("random skill (1.0 = full mirror).")
+                .defineInRange("eureka_echo_mult", 1.0, 0.0, 100.0);
+        daVinciBlessingPerSkill = BUILDER
+                .comment("Polymath's Blessing: percent EP gain per mastered skill.")
+                .defineInRange("blessing_per_skill", 2.0, 0.0, 100.0);
+        daVinciBlessingCapPercent = BUILDER
+                .comment("Polymath's Blessing: cap on the stacked EP gain bonus.")
+                .defineInRange("blessing_cap_percent", 40.0, 0.0, 10000.0);
+        BUILDER.pop();
+
         BUILDER.push("gear_evolution");
         BUILDER.comment("Gear Evolution integration tuning.");
         fishingEpPerCatch = BUILDER
@@ -661,6 +734,25 @@ public class Config {
     private static ModConfigSpec.BooleanValue undertowEnabled;
     private static ModConfigSpec.DoubleValue undertowUnlockEp;
     private static ModConfigSpec.DoubleValue undertowLearnCost;
+    private static ModConfigSpec.BooleanValue daVinciEnabled;
+    private static ModConfigSpec.DoubleValue daVinciAcquireEpCost;
+    private static ModConfigSpec.IntValue daVinciLearnPointRequirement;
+    private static ModConfigSpec.DoubleValue daVinciMasteryGainBonus;
+    private static ModConfigSpec.DoubleValue daVinciLearningGainBonus;
+    private static ModConfigSpec.DoubleValue daVinciMagicCostReduction;
+    private static ModConfigSpec.DoubleValue daVinciChantSpeedBonus;
+    private static ModConfigSpec.DoubleValue daVinciMagiculeGainPercent;
+    private static ModConfigSpec.DoubleValue daVinciAuraGainPercent;
+    private static ModConfigSpec.DoubleValue daVinciMagiculeRegenBonus;
+    private static ModConfigSpec.DoubleValue daVinciAuraRegenBonus;
+    private static ModConfigSpec.DoubleValue daVinciAnalysisLevelBonus;
+    private static ModConfigSpec.DoubleValue daVinciAnalysisDistanceBonus;
+    private static ModConfigSpec.DoubleValue daVinciDodgeChanceBonus;
+    private static ModConfigSpec.DoubleValue daVinciEurekaBaseChance;
+    private static ModConfigSpec.DoubleValue daVinciEurekaMasteryChance;
+    private static ModConfigSpec.DoubleValue daVinciEurekaEchoMult;
+    private static ModConfigSpec.DoubleValue daVinciBlessingPerSkill;
+    private static ModConfigSpec.DoubleValue daVinciBlessingCapPercent;
 
     public static int oreSensePulseTicks() { return oreSensePulseTicks.get(); }
     public static int oreSensePulseCooldownSeconds() { return oreSensePulseCooldownSeconds.get(); }
@@ -803,6 +895,25 @@ public class Config {
     public static boolean undertowEnabled() { return undertowEnabled.get(); }
     public static double undertowUnlockEp() { return undertowUnlockEp.get(); }
     public static double undertowLearnCost() { return undertowLearnCost.get(); }
+    public static boolean daVinciEnabled() { return daVinciEnabled.get(); }
+    public static double daVinciAcquireEpCost() { return daVinciAcquireEpCost.get(); }
+    public static int daVinciLearnPointRequirement() { return daVinciLearnPointRequirement.get(); }
+    public static double daVinciMasteryGainBonus() { return daVinciMasteryGainBonus.get(); }
+    public static double daVinciLearningGainBonus() { return daVinciLearningGainBonus.get(); }
+    public static double daVinciMagicCostReduction() { return daVinciMagicCostReduction.get(); }
+    public static double daVinciChantSpeedBonus() { return daVinciChantSpeedBonus.get(); }
+    public static double daVinciMagiculeGainPercent() { return daVinciMagiculeGainPercent.get(); }
+    public static double daVinciAuraGainPercent() { return daVinciAuraGainPercent.get(); }
+    public static double daVinciMagiculeRegenBonus() { return daVinciMagiculeRegenBonus.get(); }
+    public static double daVinciAuraRegenBonus() { return daVinciAuraRegenBonus.get(); }
+    public static double daVinciAnalysisLevelBonus() { return daVinciAnalysisLevelBonus.get(); }
+    public static double daVinciAnalysisDistanceBonus() { return daVinciAnalysisDistanceBonus.get(); }
+    public static double daVinciDodgeChanceBonus() { return daVinciDodgeChanceBonus.get(); }
+    public static double daVinciEurekaBaseChance() { return daVinciEurekaBaseChance.get(); }
+    public static double daVinciEurekaMasteryChance() { return daVinciEurekaMasteryChance.get(); }
+    public static double daVinciEurekaEchoMult() { return daVinciEurekaEchoMult.get(); }
+    public static double daVinciBlessingPerSkill() { return daVinciBlessingPerSkill.get(); }
+    public static double daVinciBlessingCapPercent() { return daVinciBlessingCapPercent.get(); }
 
     /**
      * Raw toggle behind a feature key (ignores cross-feature dependencies

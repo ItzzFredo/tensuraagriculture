@@ -146,18 +146,30 @@ public final class ProdigyEvents {
         if (hits < Config.prodigyHardLessonHits()) {
             return;
         }
+        learnResistanceForDamage(player, source);
+    }
+
+    /**
+     * Teaches the resistance skill matching this damage source, if one
+     * exists and hasn't been taught yet (Hard Lessons bookkeeping is
+     * shared, so Prodigy and Da Vinci's Adaptive Intellect never
+     * double-teach the same skill).
+     *
+     * @return true if a resistance skill was learned from this hit.
+     */
+    public static boolean learnResistanceForDamage(ServerPlayer player, DamageSource source) {
         ManasSkill match = findMatchingResistance(player, source);
         if (match == null) {
-            return;
+            return false;
         }
         String skillId = match.getRegistryName().toString();
         if (ProdigyData.isHardLessonLearned(player, skillId)) {
-            return;
+            return false;
         }
         Skills storage = SkillAPI.getSkillsFrom(player);
         if (storage.getSkill(match.getRegistryName()).isPresent()
                 || !storage.learnSkill(match)) {
-            return;
+            return false;
         }
         ProdigyData.markHardLessonLearned(player, skillId);
         // Head start on the skill's learn progress so the lesson isn't
@@ -173,6 +185,7 @@ public final class ProdigyEvents {
         });
         player.sendSystemMessage(Component.translatable(
                 "tensuraagriculture.prodigy.hard_lesson.learned", match.getName()));
+        return true;
     }
 
     /** First unmastered-or-unowned resistance skill that resists this damage. */

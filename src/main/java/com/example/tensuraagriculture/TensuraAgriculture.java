@@ -53,8 +53,15 @@ public class TensuraAgriculture {
             io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry()
                     .register(com.example.tensuraagriculture.skill.UndertowSkill.UNDERTOW_ID,
                             com.example.tensuraagriculture.skill.UndertowSkill::new);
+            // Da Vinci ultimate skill: acquisition gated inside the skill
+            // (maxed Prodigy + True Demon Lord/Hero + EP cost).
+            io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry()
+                    .register(com.example.tensuraagriculture.skill.DaVinciSkill.DA_VINCI_ID,
+                            com.example.tensuraagriculture.skill.DaVinciSkill::new);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onIncomingDamage);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.davinci.DaVinciEvents::onIncomingDamage);
             // LivingDeathEvent at LOWEST priority receiving canceled events:
             // Tensura cancels death events for some of its entities, and a
             // normal listener would never see those kills.
@@ -97,6 +104,8 @@ public class TensuraAgriculture {
             // Scholar/XP hooks on the manascore + Tensura skill events.
             io.github.manasmods.manascore.skill.api.SkillEvents.SKILL_MASTERY.register(
                     com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillMastery);
+            io.github.manasmods.manascore.skill.api.SkillEvents.SKILL_MASTERY.register(
+                    com.example.tensuraagriculture.davinci.DaVinciEvents::onSkillMastery);
             io.github.manasmods.manascore.skill.api.SkillEvents.UNLOCK_SKILL.register(
                     com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillUnlock);
             io.github.manasmods.tensura.event.TensuraSkillEvents.SKILL_LEARNING.register(
