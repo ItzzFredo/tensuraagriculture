@@ -3,19 +3,19 @@
  "essences": [
   {
    "id": "mysticalagriculture:air_essence",
-   "count": 80
+   "count": 64
   },
   {
    "id": "mysticalagriculture:earth_essence",
-   "count": 80
+   "count": 64
   },
   {
    "id": "mysticalagriculture:water_essence",
-   "count": 80
+   "count": 64
   },
   {
    "id": "mysticalagriculture:fire_essence",
-   "count": 80
+   "count": 64
   }
  ],
  "input": {
