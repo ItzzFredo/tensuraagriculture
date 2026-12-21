@@ -205,7 +205,7 @@ References: vanilla `farmland.png`/`farmland_moist.png` (the templates),
 `references/mysticalagriculture/` accelerator textures for the tier-7
 palette.
 
-## Magicium gear line placeholders (10 PNGs)
+## Magicium gear line placeholders (9 PNGs)
 
 New Magicium items ship with **placeholder art** borrowed from
 MA/Agradditions/our own paxels until real art arrives.
@@ -222,7 +222,6 @@ target paths below.
 | `item/magicium_coal.png` | Insanium coal | same path |
 | `item/magicium_apple.png` | Insanium apple | same path |
 | `item/magicium_upgrade.png` | Awakened Supremium upgrade | same path |
-| `item/magicium_paxel.png` | Hihi'Irokane paxel | same path |
 | `block/magicium_coal_block.png` | Insanium coal block | same path |
 | `block/magicium_ingot_block.png` | Awakened Supremium ingot block | same path |
 | `block/magicium_gemstone_block.png` | Awakened Supremium gemstone block | same path |
@@ -247,7 +246,6 @@ target paths below.
 - [ ] magicium_coal.png (placeholder: insanium coal)
 - [ ] magicium_apple.png (placeholder: insanium apple)
 - [ ] magicium_upgrade.png (placeholder: awakened supremium upgrade)
-- [ ] magicium_paxel.png (placeholder: hihiirokane paxel)
 - [ ] magicium_coal_block.png (placeholder: insanium coal block)
 - [ ] magicium_ingot_block.png (placeholder: awakened supremium ingot block)
 - [ ] magicium_gemstone_block.png (placeholder: awakened supremium gemstone block)

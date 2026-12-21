@@ -57,7 +57,6 @@ public class ModItems {
     public static DeferredItem<BurnTimeItem> MAGICIUM_COAL;
     public static DeferredItem<Item> MAGICIUM_APPLE;
     public static DeferredItem<MagiciumUpgradeItem> MAGICIUM_UPGRADE;
-    public static DeferredItem<TensuraPaxelItem> MAGICIUM_PAXEL;
     public static DeferredItem<LifeBottleItem> EP_BOTTLE;
     public static DeferredItem<LifeBottleItem> MAGICULE_BOTTLE;
     public static DeferredItem<LifeBottleItem> AURA_BOTTLE;
@@ -107,8 +106,6 @@ public class ModItems {
                         .build())));
         MAGICIUM_UPGRADE = ITEMS.register("magicium_upgrade",
                 () -> new MagiciumUpgradeItem(new Item.Properties().stacksTo(16)));
-        MAGICIUM_PAXEL = ITEMS.register("magicium_paxel",
-                () -> new TensuraPaxelItem(MagiciumToolTier.INSTANCE, new Item.Properties()));
         ITEMS.register("magicium_farmland", () -> new net.minecraft.world.item.BlockItem(
                 ModBlocks.MAGICIUM_FARMLAND.get(), new Item.Properties()));
         ITEMS.register("magicium_growth_accelerator", () -> new net.minecraft.world.item.BlockItem(
@@ -143,7 +140,6 @@ public class ModItems {
                 PAXEL_ITEMS.values().forEach(event::accept);
             }
             if (Config.magiciumGearEnabled()) {
-                event.accept(MAGICIUM_PAXEL);
                 event.accept(MAGICIUM_UPGRADE);
             }
         }

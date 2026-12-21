@@ -343,6 +343,5 @@
   "item.tensuraagriculture.magicium_upgrade": "Magicium Machine Upgrade",
   "item.tensuraagriculture.magicium_upgrade.line1": "Machine upgrade: one step above Awakened Supremium",
   "item.tensuraagriculture.magicium_upgrade.line2": "Same speed, 2/3 fuel use, bigger buffer, +4 range",
-  "item.tensuraagriculture.magicium_upgrade.line3": "For Essence Furnace, Harvester, Reprocessor, Soul Extractor, Soulium Spawner",
-  "item.tensuraagriculture.magicium_paxel": "Magicium Paxel"
+  "item.tensuraagriculture.magicium_upgrade.line3": "For Essence Furnace, Harvester, Reprocessor, Soul Extractor, Soulium Spawner"
 }

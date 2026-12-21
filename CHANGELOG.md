@@ -12,9 +12,6 @@
     `magicium_coal_block` (1,382,400 ticks = 9x).
   - `magicium_apple`: 24 food, 1.0 saturation, 8 stacking buffs for 20
     minutes (Insanium's six + Night Vision + Fire Resistance).
-  - `magicium_paxel`: new top tool tier (5,000 uses, 32 speed, +90 damage
-    bonus vs Hihi'Irokane's 3,600/27/+76), crafted from 2 gemstones + 1
-    ingot + stick.
   - `magicium_upgrade`: crafted in the Awakening Altar from an
     Awakened Supremium upgrade + 4 Magicium Ingots + 80 of each elemental
     essence. Applies to all five MA machines (Essence Furnace, Harvester,

@@ -15,7 +15,6 @@ All textures are **16×16 PNG**.
 | `magicium_nugget_TEMPLATE.png` | `magicium_nugget.png` | Small chunk. |
 | `magicium_coal_TEMPLATE.png` | `magicium_coal.png` | Fuel item — should read as "coal" (dark, lumpy), maybe with a magic glow. |
 | `magicium_apple_TEMPLATE.png` | `magicium_apple.png` | Food item; golden-apple style base is fine. |
-| `magicium_paxel_TEMPLATE.png` | `magicium_paxel.png` | Pickaxe head + axe blade + shovel? Match the other paxels' style (see `references/ours/` or existing paxel textures in `textures/item/`). |
 | `magicium_upgrade_TEMPLATE.png` | `magicium_upgrade.png` | Machine upgrade — MA upgrade items are small chips/cores; ours should look a tier above `awakened_supremium_upgrade`. |
 
 ## Block textures → `src/main/resources/assets/tensuraagriculture/textures/block/`
