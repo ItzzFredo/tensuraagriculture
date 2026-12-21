@@ -3,8 +3,8 @@
 > **STATUS: COMPLETE** for the 26 crop/Magicium textures (delivered via
 > `texture_reference/finished-textures/` and integrated into
 > `src/main/resources/assets/tensuraagriculture/textures/`).
-> **Magicium Farmland:** DONE — dry (pale violet soil, vanilla furrow
-> grooves, faint glints) + moist (deep indigo, glowing violet veins).
+> **Magicium Farmland:** DONE — dry + moist tops AND dry + moist side
+> textures, all integrated (violet theme throughout).
 > This document is kept as the record of what was needed and which
 > references were used.
 

@@ -4,15 +4,17 @@ Magicium Farmland has its own model now (it no longer borrows MA's orange
 `infused_farmland` look). It needs **two 16×16 PNGs** — the top face of the
 block in its dry and moist states. The sides use vanilla dirt automatically.
 
-## Files to paint
+## Files delivered
 
-| Template (paint over this) | Final destination |
+| File | Purpose |
 |---|---|
-| `magicium_farmland_dry_TEMPLATE.png` | `src/main/resources/assets/tensuraagriculture/textures/block/magicium_farmland.png` |
-| `magicium_farmland_moist_TEMPLATE.png` | `src/main/resources/assets/tensuraagriculture/textures/block/magicium_farmland_moist.png` |
+| `magicium_farmland.png` (finished-textures) | dry top → `textures/block/magicium_farmland.png` |
+| `magicium_farmland_moist.png` | moist top → `textures/block/magicium_farmland_moist.png` |
+| `magicium_farmland_side.png` | dry sides+particle → `textures/block/magicium_farmland_side.png` |
+| `magicium_farmland_moist_side.png` | moist sides+particle → `textures/block/magicium_farmland_moist_side.png` |
 
-The templates are vanilla farmland textures — same UV layout as the model
-expects (top face fills the whole 16×16). Just recolor/redesign over them.
+All four are integrated. Models use the side textures for the four vertical
+faces and break particles; vanilla dirt is no longer used anywhere.
 
 ## Notes
 
