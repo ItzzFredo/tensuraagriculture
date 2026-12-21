@@ -115,7 +115,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] Learning costs `undertow.learn_cost` (5,000) magicule on top of the unlock requirement.
 - [ ] Toggling on grants +250% magicule + aura regen (scales to +400% at max mastery); toggling off removes it. Buff only applies while toggled.
 - [ ] Mastery accrues while toggled on (Tensura's standard cadence).
-- [ ] Skill potions (all kinds) never grant Undertow — same exclusion as Prodigy.
+- [ ] Skill potions (all kinds) never grant Undertow — same exclusion as Da Vinci. (Prodigy IS potion-grantable by request.)
 - [ ] `undertow.enabled=false` in config hides it from the list and strips the buff if toggled on.
 - [ ] Placeholder icon: `assets/tensura/textures/skill/extra/undertow.png` is a copy of ore_sense.png — needs real art.
 
@@ -127,7 +127,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 - [ ] Eureka: mastery gains echo at 10%→25% chance into a random other unmastered learned skill (excludes Da Vinci itself); actionbar message on proc.
 - [ ] Adaptive Intellect: first hit of an unlearned resistance's damage type teaches it instantly (shares Hard Lessons bookkeeping with Prodigy — no double-teach).
 - [ ] Toggle off / forget / death strips all 12 attribute modifiers; respawn re-applies if toggled.
-- [ ] Skill potions (all kinds) never grant Da Vinci — excluded alongside Prodigy/Undertow.
+- [ ] Skill potions (all kinds) never grant Da Vinci — excluded alongside Undertow.
 - [ ] Da Vinci's own mastery does NOT benefit from its own Grand Learning bonus (self-exclusion like Prodigy).
 - [ ] Placeholder icon: `assets/tensuraagriculture/textures/skill/ultimate/da_vinci.png` is a copy of prodigy.png — needs real art.
 
