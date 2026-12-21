@@ -1,6 +1,7 @@
 # WIP — Textures Needed
 
-Boss-mod crops (tensura_neb) + the Undertow skill icon. Drop finished
+Boss-mod crops (tensura_neb) + skill icons: **Undertow**, **Ore Sense**
+(redesign) and **Da Vinci, Lord of Polymathy**. Drop finished
 files into `texture_reference/finished/` mirroring the target
 paths, or directly into `src/main/resources/` — then rebuild, no code
 changes needed (`customTextures=true` is already set on all three crops).
@@ -12,8 +13,10 @@ References live in `texture_reference/wip/references/`:
   crop textures are 16×16, so steal the **palette and motif**, not the
   resolution.
 - `references/ours/` — finished crop triples from crops that already
-  have final art (`daemon`, `charybdis`, `moonlight`, `ruhk`). All are
-  Magicium/high-tier crops — match this style.
+  have final art (`daemon`, `charybdis`, `moonlight`, `ruhk`) plus
+  `prodigy_skill_icon.png` (finished skill-icon style reference) and
+  `ore_sense_current.png` (the icon being redesigned). All are
+  Magicium/high-tier — match this style.
 
 ## Crop textures (3 files per crop)
 
@@ -71,6 +74,66 @@ Style: match `ore_sense.png` (32×32, centered subject, dark outline,
 readable scaled to 16×16 in the skill list). Palette cues from the boss
 skins in `references/tensura_neb/` (Valentine = pink/dark, Carrion =
 gold/brown, Rimuru = slime blue-green).
+
+## Ore Sense skill icon (redesign)
+
+| File | Size | Target |
+|---|---|---|
+| `ore_sense.png` | **32×32** | `src/main/resources/assets/tensura/textures/skill/extra/ore_sense.png` |
+
+Same **tensura** namespace rule as Undertow — skill icons resolve
+there. Current version is in `references/ours/ore_sense_current.png`
+for comparison; the redesign should read *better* at a glance.
+
+Theme: x-ray "sixth sense" for ores — every ore you've ever mined is
+recorded and glows through walls when tracked. Ideas:
+
+- **Eye + ore gem** — an eye whose pupil is a faceted ore gem (gold/
+  teal), maybe with a faint radar/sonar ring around it
+- **Pickaxe silhouette in a scanning cone** — cone of light revealing
+  gem-colored ore dots inside
+- **Radar/sonar dish** — sweeping arc over a field of small ore
+  specks, one highlighted
+- **Crystal cluster seen through rock** — dark stone block with
+  glowing ore veins showing through (literal x-ray)
+- **Compass-needle over gem** — a sense/divination motif pointing at
+  a hidden ore
+
+Style notes: it sits next to Undertow in the Extra Skills list — keep
+the same visual language (centered subject, dark outline, bold simple
+shapes). Cool mineral palette (stone grey, ore gold/teal) contrasts
+nicely with Undertow's water blues.
+
+## Da Vinci, Lord of Polymathy skill icon
+
+| File | Size | Target |
+|---|---|---|
+| `da_vinci.png` | **32×32** | `src/main/resources/assets/tensuraagriculture/textures/skill/ultimate/da_vinci.png` |
+
+This one lives in **our** namespace (`tensuraagriculture`) — the skill
+overrides `getSkillIcon()` to point here. Currently a placeholder copy
+of `prodigy.png`; see `references/ours/prodigy_skill_icon.png` for the
+house style of skill icons (they should feel like siblings).
+
+Theme: the ultimate skill — a Renaissance polymath who has mastered
+every discipline. It must read as *apex-tier*, grander than Prodigy's
+book/gear motif. Ideas:
+
+- **Vitruvian Man + gear** — Da Vinci's iconic proportional figure
+  inside a gear or circle of symbols (anatomy + invention in one)
+- **Palette + open book + gear** — the three disciplines (art,
+  science, craft) fused into one emblem
+- **Monochrome + gold** — a classical marble-white/gold Renaissance
+  palette; laurel wreath around a central symbol
+- **Many-armed sketch** — a figure with multiple arms each holding a
+  different tool (sword, staff, brush, gear) — literal polymathy
+- **Compass/astrolabe eye** — divine-proportion geometry (golden
+  spiral or vesica piscis) around a calm eye/face
+
+Style notes: ultimate = the flashiest icon in the list. Gold/white/
+deep crimson Renaissance palette; more detail is OK at 32×32 since
+it's the capstone, but keep the silhouette readable. Prodigy's icon
+is the style anchor — same line weight and centering.
 
 ## Excluded (for reference only)
 
