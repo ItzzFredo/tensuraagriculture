@@ -279,19 +279,33 @@ public class SkillPotionItem extends Item {
                     "tensuraagriculture.skill_potion.spirit_failed"), true);
             return false;
         }
-        Element element = elements.get(random.nextInt(elements.size()));
         SpiritualMagic.SpiritLevel rolled = rollSpiritRank(random);
 
         ISpiritWielder spirits = TensuraStorages.getSpiritFrom(player);
+        // Prefer elements the player does not have yet; only upgrade spirits
+        // once every common element is contracted, so potions never waste a
+        // roll on a duplicate while unowned spirits remain.
+        List<Element> unowned = new ArrayList<>();
+        List<Element> upgradeable = new ArrayList<>();
+        for (Element e : elements) {
+            SpiritualMagic.SpiritLevel lvl = spirits.getSpiritLevel(e);
+            if (lvl == null) {
+                unowned.add(e);
+            } else if (lvl.ordinal() < SpiritualMagic.SpiritLevel.LORD.ordinal()) {
+                upgradeable.add(e);
+            }
+        }
+        List<Element> pool = !unowned.isEmpty() ? unowned : upgradeable;
+        if (pool.isEmpty()) {
+            player.displayClientMessage(Component.translatable(
+                    "tensuraagriculture.skill_potion.spirit_all_max"), true);
+            return false;
+        }
+        Element element = pool.get(random.nextInt(pool.size()));
         SpiritualMagic.SpiritLevel current = spirits.getSpiritLevel(element);
         SpiritualMagic.SpiritLevel target;
         if (current == null) {
             target = rolled;
-        } else if (current.ordinal() >= SpiritualMagic.SpiritLevel.LORD.ordinal()) {
-            player.displayClientMessage(Component.translatable(
-                    "tensuraagriculture.skill_potion.spirit_max",
-                    current.getSpiritName(element)), true);
-            return false;
         } else {
             int next = Math.min(current.ordinal() + 1, SpiritualMagic.SpiritLevel.LORD.ordinal());
             target = SpiritualMagic.SpiritLevel.values()[Math.max(next, rolled.ordinal())];

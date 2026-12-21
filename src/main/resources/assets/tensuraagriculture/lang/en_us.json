@@ -192,6 +192,7 @@
   "tensuraagriculture.skill_potion.level_up": "Your %s skill grew stronger!",
   "tensuraagriculture.skill_potion.spirit_gained": "%s answers your call!",
   "tensuraagriculture.skill_potion.spirit_max": "Your %s spirit is already at its peak.",
+  "tensuraagriculture.skill_potion.spirit_all_max": "All of your spirits are already at their peak.",
   "tensuraagriculture.skill_potion.spirit_failed": "The spirit rejects the offering.",
   "tensuraagriculture.skill_potion.mastery_gained": "%s gained mastery!",
   "tensuraagriculture.skill_potion.mastery_learned": "You learned %s and it gained mastery!",
