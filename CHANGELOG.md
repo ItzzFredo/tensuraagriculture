@@ -30,6 +30,12 @@
     stats: same operation speed (already at the one-tick floor), 2/3 fuel
     usage per tick, 960,000 energy buffer (vs 560,000), and +4 Harvester
     scan range. It can replace an installed Awakened Supremium upgrade.
+- **Magicium Essence converts farmland on use**: right-clicking farmland
+  with it turns the block into Magicium Farmland (consumes 1 essence),
+  and it converts between essence-farmland tiers both ways like MA's tier
+  essences — e.g. magicium essence on Supremium Farmland upgrades it, a
+  lower-tier essence downgrades it (25% chance to pop the old tier's
+  essence). Respects MA's `essenceFarmlandConversion` config.
 - **Magicium Farmland hoe-till recipe**: any hoe + Magicium Essence +
   dirt converts to Magicium Farmland, same `farmland_till` recipe type
   MA/Agradditions use for their tiers.

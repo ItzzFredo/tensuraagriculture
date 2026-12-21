@@ -24,6 +24,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 ## Magicium (Phase D1–D3)
 
 - [ ] Craft `magicium_essence` (4 awakened_supremium essence + high magic crystal — raised from supremium to gate the tier) and `magicium_farmland` (farmland + magicium essence + high magic crystal).
+- [ ] Right-click vanilla farmland with `magicium_essence`: converts to Magicium Farmland, consumes 1 essence, preserves moisture (needs MA's `essenceFarmlandConversion` config on, default). Also works tier-to-tier: magicium essence on lower-tier essence farmland upgrades it; lower-tier essence on magicium farmland downgrades (25% pops old essence).
 - [ ] Hoe-till `magicium_farmland`: any hoe + magicium essence + dirt (MA `farmland_till` recipe type, same as other tiers).
 - [ ] Infuse a Hihi'Irokane seed (4 magicium essence in infusion altar), plant on magicium farmland: grows. (By default it also grows on ANY farmland — see farmland note below.)
 - [ ] Break magicium farmland in survival: drops itself with silk touch, dirt + essence chance otherwise; mines at shovel speed.

@@ -48,7 +48,7 @@ public class ModItems {
     public static DeferredItem<HihiirokaneBottleItem> HIHIIROKANE_BOTTLE;
     public static DeferredItem<HihiirokaneBottleItem> HIHIIROKANE_BOTTLE_FILLED;
     /** Shared tier essence for Magicium seeds, like MA's supremium_essence. */
-    public static DeferredItem<Item> MAGICIUM_ESSENCE;
+    public static DeferredItem<MagiciumEssenceItem> MAGICIUM_ESSENCE;
     // Magicium gear line: prosperity-derived ingot/gemstone feed the paxel,
     // upgrade, storage blocks and (via coal/apple) the rest of the set.
     public static DeferredItem<Item> MAGICIUM_INGOT;
@@ -76,7 +76,7 @@ public class ModItems {
                 () -> new LifeBottleItem(new Item.Properties(), LifeBottleItem.Type.MAGICULE));
         AURA_BOTTLE = ITEMS.register("aura_bottle",
                 () -> new LifeBottleItem(new Item.Properties(), LifeBottleItem.Type.AURA));
-        MAGICIUM_ESSENCE = ITEMS.register("magicium_essence", () -> new Item(new Item.Properties()));
+        MAGICIUM_ESSENCE = ITEMS.register("magicium_essence", () -> new MagiciumEssenceItem(new Item.Properties()));
         MAGICIUM_INGOT = ITEMS.register("magicium_ingot", () -> new Item(new Item.Properties()));
         MAGICIUM_GEMSTONE = ITEMS.register("magicium_gemstone", () -> new Item(new Item.Properties()));
         MAGICIUM_NUGGET = ITEMS.register("magicium_nugget", () -> new Item(new Item.Properties()));
