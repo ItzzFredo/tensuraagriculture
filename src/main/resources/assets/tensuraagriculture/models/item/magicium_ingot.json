@@ -1,0 +1,6 @@
+{
+ "parent": "item/generated",
+ "textures": {
+  "layer0": "tensuraagriculture:item/magicium_ingot"
+ }
+}

@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+- **Magicium gear line** (new `features.magicium_gear_enabled` toggle,
+  default on): prosperity-derived materials and top-tier tools, all above
+  Agradditions' Insanium / MA's Awakened Supremium.
+  - `magicium_ingot` / `magicium_gemstone` (prosperity ingot/gemstone + 2
+    Magicium Essence), `magicium_nugget`, plus `magicium_ingot_block` and
+    `magicium_gemstone_block` storage blocks.
+  - `magicium_coal` (153,600 ticks = 2x Insanium coal) and
+    `magicium_coal_block` (1,382,400 ticks = 9x).
+  - `magicium_apple`: 24 food, 1.0 saturation, 8 stacking buffs for 20
+    minutes (Insanium's six + Night Vision + Fire Resistance).
+  - `magicium_paxel`: new top tool tier (5,000 uses, 32 speed, +90 damage
+    bonus vs Hihi'Irokane's 3,600/27/+76), crafted from 2 gemstones + 1
+    ingot + stick.
+  - `magicium_upgrade`: crafted in the Awakening Altar from an
+    Awakened Supremium upgrade + 4 Magicium Ingots + 80 of each elemental
+    essence. Applies to all five MA machines (Essence Furnace, Harvester,
+    Reprocessor, Soul Extractor, Soulium Spawner). Since MA's
+    `MachineUpgradeTier` enum is closed, the item reports
+    AWAKENED_SUPREMIUM through the API and mixins substitute Magicium
+    stats: same operation speed (already at the one-tick floor), 2/3 fuel
+    usage per tick, 960,000 energy buffer (vs 560,000), and +4 Harvester
+    scan range. It can replace an installed Awakened Supremium upgrade.
 - **Everything is now opt-out**: all crops (including Life and Skill) and
   the Prodigy skill default to enabled for new installs — disable any of
   them in the config if unwanted. Note: existing configs keep their stored

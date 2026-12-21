@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "###",
+  "###",
+  "###"
+ ],
+ "key": {
+  "#": {
+   "item": "tensuraagriculture:magicium_nugget"
+  }
+ },
+ "result": {
+  "id": "tensuraagriculture:magicium_ingot",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "magicium_gear"
+  }
+ ]
+}

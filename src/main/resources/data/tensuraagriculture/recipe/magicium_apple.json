@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " E ",
+  "EAE",
+  " E "
+ ],
+ "key": {
+  "A": {
+   "item": "minecraft:golden_apple"
+  },
+  "E": {
+   "item": "tensuraagriculture:magicium_essence"
+  }
+ },
+ "result": {
+  "id": "tensuraagriculture:magicium_apple",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "magicium_gear"
+  }
+ ]
+}

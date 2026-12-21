@@ -124,6 +124,10 @@ dependencies {
     compileOnly "maven.modrinth:mystical-agriculture:4Wc9oVPI"
     localRuntime "maven.modrinth:mystical-agriculture:4Wc9oVPI"
 
+    // Cucumber Library types appear in MA's tile-entity signatures
+    // (DynamicEnergyStorage etc.) used by the machine-upgrade mixins.
+    compileOnly "maven.modrinth:cucumber:8421rqFF"
+
     // Tensura: Reincarnated supplies the crop material items. Only needed at runtime.
     compileOnly "maven.modrinth:tensura-reincarnated:WuoYFS45"
     localRuntime "maven.modrinth:tensura-reincarnated:WuoYFS45"

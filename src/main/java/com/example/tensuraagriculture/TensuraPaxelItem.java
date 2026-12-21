@@ -44,6 +44,7 @@ public class TensuraPaxelItem extends TieredItem {
     // and vanilla's own axe modifiers for vanilla tiers.
     private static float axeDamage(Tier tier) {
         if (tier == TensuraToolTiers.SILVER) return 6.0F;
+        if (tier == MagiciumToolTier.INSTANCE) return 5.0F;
         if (tier instanceof TensuraToolTiers) return 5.0F;
         if (tier instanceof Tiers v) {
             return switch (v) {
@@ -65,6 +66,7 @@ public class TensuraPaxelItem extends TieredItem {
                 case HIHIIROKANE -> -2.7F;
             };
         }
+        if (tier == MagiciumToolTier.INSTANCE) return -2.6F;
         if (tier instanceof Tiers v) {
             return switch (v) {
                 case WOOD, STONE -> -3.2F;

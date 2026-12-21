@@ -49,6 +49,15 @@ public class ModItems {
     public static DeferredItem<HihiirokaneBottleItem> HIHIIROKANE_BOTTLE_FILLED;
     /** Shared tier essence for Magicium seeds, like MA's supremium_essence. */
     public static DeferredItem<Item> MAGICIUM_ESSENCE;
+    // Magicium gear line: prosperity-derived ingot/gemstone feed the paxel,
+    // upgrade, storage blocks and (via coal/apple) the rest of the set.
+    public static DeferredItem<Item> MAGICIUM_INGOT;
+    public static DeferredItem<Item> MAGICIUM_GEMSTONE;
+    public static DeferredItem<Item> MAGICIUM_NUGGET;
+    public static DeferredItem<BurnTimeItem> MAGICIUM_COAL;
+    public static DeferredItem<Item> MAGICIUM_APPLE;
+    public static DeferredItem<MagiciumUpgradeItem> MAGICIUM_UPGRADE;
+    public static DeferredItem<TensuraPaxelItem> MAGICIUM_PAXEL;
     public static DeferredItem<LifeBottleItem> EP_BOTTLE;
     public static DeferredItem<LifeBottleItem> MAGICULE_BOTTLE;
     public static DeferredItem<LifeBottleItem> AURA_BOTTLE;
@@ -69,10 +78,48 @@ public class ModItems {
         AURA_BOTTLE = ITEMS.register("aura_bottle",
                 () -> new LifeBottleItem(new Item.Properties(), LifeBottleItem.Type.AURA));
         MAGICIUM_ESSENCE = ITEMS.register("magicium_essence", () -> new Item(new Item.Properties()));
+        MAGICIUM_INGOT = ITEMS.register("magicium_ingot", () -> new Item(new Item.Properties()));
+        MAGICIUM_GEMSTONE = ITEMS.register("magicium_gemstone", () -> new Item(new Item.Properties()));
+        MAGICIUM_NUGGET = ITEMS.register("magicium_nugget", () -> new Item(new Item.Properties()));
+        // 153,600 ticks = 2x Agradditions' Insanium coal (76,800).
+        MAGICIUM_COAL = ITEMS.register("magicium_coal",
+                () -> new BurnTimeItem(153_600, new Item.Properties()));
+        MAGICIUM_APPLE = ITEMS.register("magicium_apple", () -> new Item(new Item.Properties()
+                .food(new net.minecraft.world.food.FoodProperties.Builder()
+                        .nutrition(24)
+                        .saturationModifier(1.0F)
+                        .effect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.ABSORPTION, 24000), 1.0F)
+                        .effect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 24000), 1.0F)
+                        .effect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 24000), 1.0F)
+                        .effect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.REGENERATION, 24000), 1.0F)
+                        .effect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.DAMAGE_BOOST, 24000), 1.0F)
+                        .effect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.DIG_SPEED, 24000), 1.0F)
+                        .effect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.NIGHT_VISION, 24000), 1.0F)
+                        .effect(new net.minecraft.world.effect.MobEffectInstance(
+                                net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 24000), 1.0F)
+                        .build())));
+        MAGICIUM_UPGRADE = ITEMS.register("magicium_upgrade",
+                () -> new MagiciumUpgradeItem(new Item.Properties().stacksTo(16)));
+        MAGICIUM_PAXEL = ITEMS.register("magicium_paxel",
+                () -> new TensuraPaxelItem(MagiciumToolTier.INSTANCE, new Item.Properties()));
         ITEMS.register("magicium_farmland", () -> new net.minecraft.world.item.BlockItem(
                 ModBlocks.MAGICIUM_FARMLAND.get(), new Item.Properties()));
         ITEMS.register("magicium_growth_accelerator", () -> new net.minecraft.world.item.BlockItem(
                 ModBlocks.MAGICIUM_GROWTH_ACCELERATOR.get(), new Item.Properties()));
+        // Coal block burns 9x the single coal, matching Agradditions' blocks.
+        ITEMS.register("magicium_coal_block", () -> new BurnTimeBlockItem(
+                ModBlocks.MAGICIUM_COAL_BLOCK.get(), 1_382_400, new Item.Properties()));
+        ITEMS.register("magicium_ingot_block", () -> new net.minecraft.world.item.BlockItem(
+                ModBlocks.MAGICIUM_INGOT_BLOCK.get(), new Item.Properties()));
+        ITEMS.register("magicium_gemstone_block", () -> new net.minecraft.world.item.BlockItem(
+                ModBlocks.MAGICIUM_GEMSTONE_BLOCK.get(), new Item.Properties()));
 
         for (SkillPotionItem.Kind kind : SkillPotionItem.Kind.values()) {
             SKILL_POTIONS.put(kind, ITEMS.register(kind.configName() + "_potion",
@@ -91,12 +138,30 @@ public class ModItems {
 
     private static void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES
-                && Config.paxelsEnabled()
-                && ModList.get().isLoaded("mysticalagradditions")) {
-            PAXEL_ITEMS.values().forEach(event::accept);
+                && Config.paxelsEnabled()) {
+            if (ModList.get().isLoaded("mysticalagradditions")) {
+                PAXEL_ITEMS.values().forEach(event::accept);
+            }
+            if (Config.magiciumGearEnabled()) {
+                event.accept(MAGICIUM_PAXEL);
+                event.accept(MAGICIUM_UPGRADE);
+            }
+        }
+        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS
+                && Config.magiciumGearEnabled()) {
+            event.accept(MAGICIUM_APPLE);
         }
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(MAGICIUM_ESSENCE);
+            if (Config.magiciumGearEnabled()) {
+                event.accept(MAGICIUM_INGOT);
+                event.accept(MAGICIUM_GEMSTONE);
+                event.accept(MAGICIUM_NUGGET);
+                event.accept(MAGICIUM_COAL);
+                event.accept(ModBlocks.MAGICIUM_COAL_BLOCK.get().asItem());
+                event.accept(ModBlocks.MAGICIUM_INGOT_BLOCK.get().asItem());
+                event.accept(ModBlocks.MAGICIUM_GEMSTONE_BLOCK.get().asItem());
+            }
             event.accept(ModBlocks.MAGICIUM_FARMLAND.get().asItem());
             if (Config.growthAcceleratorEnabled()) {
                 event.accept(ModBlocks.MAGICIUM_GROWTH_ACCELERATOR.get().asItem());

@@ -205,6 +205,24 @@ References: vanilla `farmland.png`/`farmland_moist.png` (the templates),
 `references/mysticalagriculture/` accelerator textures for the tier-7
 palette.
 
+## Magicium gear line placeholders (10 PNGs)
+
+New Magicium items ship with **placeholder art** borrowed from
+MA/Agradditions/our own paxels until real art arrives:
+
+| Placeholder (in `src/main/resources/assets/tensuraagriculture/textures/`) | Currently shows | Real art goes to |
+|---|---|---|
+| `item/magicium_ingot.png` | Awakened Supremium ingot | same path |
+| `item/magicium_gemstone.png` | Awakened Supremium gemstone | same path |
+| `item/magicium_nugget.png` | Awakened Supremium nugget | same path |
+| `item/magicium_coal.png` | Insanium coal | same path |
+| `item/magicium_apple.png` | Insanium apple | same path |
+| `item/magicium_upgrade.png` | Awakened Supremium upgrade | same path |
+| `item/magicium_paxel.png` | Hihi'Irokane paxel | same path |
+| `block/magicium_coal_block.png` | Insanium coal block | same path |
+| `block/magicium_ingot_block.png` | Awakened Supremium ingot block | same path |
+| `block/magicium_gemstone_block.png` | Awakened Supremium gemstone block | same path |
+
 ## Checklist
 
 - [x] magic_stone flower / essence / seeds
@@ -219,6 +237,16 @@ palette.
 - [x] magicium_growth_accelerator.png
 - [x] magicium_farmland.png (dry) — pale violet, delivered
 - [x] magicium_farmland_moist.png (moist) — deep indigo, delivered
+- [ ] magicium_ingot.png (placeholder: awakened supremium ingot)
+- [ ] magicium_gemstone.png (placeholder: awakened supremium gemstone)
+- [ ] magicium_nugget.png (placeholder: awakened supremium nugget)
+- [ ] magicium_coal.png (placeholder: insanium coal)
+- [ ] magicium_apple.png (placeholder: insanium apple)
+- [ ] magicium_upgrade.png (placeholder: awakened supremium upgrade)
+- [ ] magicium_paxel.png (placeholder: hihiirokane paxel)
+- [ ] magicium_coal_block.png (placeholder: insanium coal block)
+- [ ] magicium_ingot_block.png (placeholder: awakened supremium ingot block)
+- [ ] magicium_gemstone_block.png (placeholder: awakened supremium gemstone block)
 
-(26 PNGs total. Mirrors the "Needs real art" section of
+(36 PNGs total. Mirrors the "Needs real art" section of
 `docs/testing_checklist.md`.)

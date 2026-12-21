@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "minecraft:coal"
+  },
+  {
+   "item": "tensuraagriculture:magicium_essence"
+  },
+  {
+   "item": "tensuraagriculture:magicium_essence"
+  }
+ ],
+ "result": {
+  "id": "tensuraagriculture:magicium_coal",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "magicium_gear"
+  }
+ ]
+}

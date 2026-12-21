@@ -331,5 +331,18 @@
   "tensuraagriculture.prodigy_node.warrior_duelist.desc": "+10% attack speed, +5% crit chance",
   "tensuraagriculture.prodigy_node.warrior_tyrant.name": "Tyrant",
   "tensuraagriculture.prodigy_node.warrior_tyrant.desc": "Battlewill mastery +40%, momentum cap 20, Spell Weave chains twice",
-  "tensuraagriculture.prodigy_tree.xp_gain": "+%s Prodigy XP (%s)"
+  "tensuraagriculture.prodigy_tree.xp_gain": "+%s Prodigy XP (%s)",
+  "item.tensuraagriculture.magicium_ingot": "Magicium Ingot",
+  "item.tensuraagriculture.magicium_gemstone": "Magicium Gemstone",
+  "item.tensuraagriculture.magicium_nugget": "Magicium Nugget",
+  "item.tensuraagriculture.magicium_coal": "Magicium Coal",
+  "item.tensuraagriculture.magicium_coal_block": "Magicium Coal Block",
+  "item.tensuraagriculture.magicium_ingot_block": "Magicium Ingot Block",
+  "item.tensuraagriculture.magicium_gemstone_block": "Magicium Gemstone Block",
+  "item.tensuraagriculture.magicium_apple": "Magicium Apple",
+  "item.tensuraagriculture.magicium_upgrade": "Magicium Machine Upgrade",
+  "item.tensuraagriculture.magicium_upgrade.line1": "Machine upgrade: one step above Awakened Supremium",
+  "item.tensuraagriculture.magicium_upgrade.line2": "Same speed, 2/3 fuel use, bigger buffer, +4 range",
+  "item.tensuraagriculture.magicium_upgrade.line3": "For Essence Furnace, Harvester, Reprocessor, Soul Extractor, Soulium Spawner",
+  "item.tensuraagriculture.magicium_paxel": "Magicium Paxel"
 }

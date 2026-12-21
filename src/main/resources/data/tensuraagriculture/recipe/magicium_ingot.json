@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shapeless",
+ "ingredients": [
+  {
+   "item": "mysticalagriculture:prosperity_ingot"
+  },
+  {
+   "item": "tensuraagriculture:magicium_essence"
+  },
+  {
+   "item": "tensuraagriculture:magicium_essence"
+  }
+ ],
+ "result": {
+  "id": "tensuraagriculture:magicium_ingot",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "magicium_gear"
+  }
+ ]
+}

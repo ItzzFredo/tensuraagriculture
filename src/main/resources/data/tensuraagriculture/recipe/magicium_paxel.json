@@ -1,0 +1,34 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "category": "equipment",
+ "pattern": [
+  "GIG",
+  " S ",
+  " S "
+ ],
+ "key": {
+  "G": {
+   "item": "tensuraagriculture:magicium_gemstone"
+  },
+  "I": {
+   "item": "tensuraagriculture:magicium_ingot"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "id": "tensuraagriculture:magicium_paxel",
+  "count": 1
+ },
+ "neoforge:conditions": [
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "paxels"
+  },
+  {
+   "type": "tensuraagriculture:feature_enabled",
+   "feature": "magicium_gear"
+  }
+ ]
+}

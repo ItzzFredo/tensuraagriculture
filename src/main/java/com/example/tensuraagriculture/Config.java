@@ -430,6 +430,13 @@ public class Config {
                 .comment("Enable the Magicium Growth Accelerator block and recipe.")
                 .define("growth_accelerator_enabled", true);
         featureDefaults.put("growth_accelerator", true);
+        magiciumGearEnabled = BUILDER
+                .comment("Enable the Magicium gear line: ingot, gemstone, nugget,")
+                .comment("coal, coal block, storage blocks, apple, machine upgrade")
+                .comment("and paxel. Recipes are hidden and the machine upgrade")
+                .comment("stops working when disabled.")
+                .define("magicium_gear_enabled", true);
+        featureDefaults.put("magicium_gear", true);
         BUILDER.pop();
 
         BUILDER.push("prodigy");
@@ -545,6 +552,7 @@ public class Config {
     private static ModConfigSpec.DoubleValue lifeBottleDiminishingFactor;
     private static ModConfigSpec.BooleanValue magiciumStrictFarmland;
     private static ModConfigSpec.BooleanValue growthAcceleratorEnabled;
+    private static ModConfigSpec.BooleanValue magiciumGearEnabled;
     private static ModConfigSpec.IntValue growthAcceleratorRange;
     private static ModConfigSpec.IntValue growthAcceleratorGrowthMultiplier;
     private static ModConfigSpec.IntValue growthAcceleratorTickSeconds;
@@ -601,6 +609,7 @@ public class Config {
     public static double lifeBottleDiminishingFactor() { return lifeBottleDiminishingFactor.get(); }
     public static boolean magiciumStrictFarmland() { return magiciumStrictFarmland.get(); }
     public static boolean growthAcceleratorEnabled() { return growthAcceleratorEnabled.get(); }
+    public static boolean magiciumGearEnabled() { return magiciumGearEnabled.get(); }
     public static int growthAcceleratorRange() { return growthAcceleratorRange.get(); }
     public static int growthAcceleratorGrowthMultiplier() { return growthAcceleratorGrowthMultiplier.get(); }
     public static int growthAcceleratorTickSeconds() { return growthAcceleratorTickSeconds.get(); }
@@ -752,6 +761,7 @@ public class Config {
             case "ore_sense" -> oreSenseEnabled;
             case "prodigy" -> prodigyEnabled;
             case "growth_accelerator", "growth_core" -> growthAcceleratorEnabled;
+            case "magicium_gear" -> magiciumGearEnabled;
             default -> null;
         };
     }
@@ -788,6 +798,7 @@ public class Config {
         keys.add("ore_sense");
         keys.add("prodigy");
         keys.add("growth_accelerator");
+        keys.add("magicium_gear");
         return keys;
     }
 

@@ -20,6 +20,26 @@ public class ModBlocks {
             "magicium_farmland",
             () -> new InfusedFarmlandBlock(TensuraCrops.MAGICIUM));
 
+    /** Storage blocks for the Magicium gear line (coal, ingot, gemstone). */
+    public static final DeferredBlock<Block> MAGICIUM_COAL_BLOCK = BLOCKS.register(
+            "magicium_coal_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .strength(5.0F, 6.0F)
+                    .sound(net.minecraft.world.level.block.SoundType.STONE)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> MAGICIUM_INGOT_BLOCK = BLOCKS.register(
+            "magicium_ingot_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .strength(5.0F, 6.0F)
+                    .sound(net.minecraft.world.level.block.SoundType.METAL)
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<Block> MAGICIUM_GEMSTONE_BLOCK = BLOCKS.register(
+            "magicium_gemstone_block",
+            () -> new Block(BlockBehaviour.Properties.of()
+                    .strength(5.0F, 6.0F)
+                    .sound(net.minecraft.world.level.block.SoundType.GLASS)
+                    .requiresCorrectToolForDrops()));
+
     /** Magicium-tier growth accelerator powered by an internal magicule buffer. */
     public static final DeferredBlock<MagiciumGrowthAcceleratorBlock> MAGICIUM_GROWTH_ACCELERATOR = BLOCKS.register(
             "magicium_growth_accelerator",

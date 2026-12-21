@@ -4,6 +4,11 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ge.GearEvolutionEnchantMixin",
+    "machine.EssenceFurnaceUpgradeMixin",
+    "machine.HarvesterUpgradeMixin",
+    "machine.ReprocessorUpgradeMixin",
+    "machine.SoulExtractorUpgradeMixin",
+    "machine.SouliumSpawnerUpgradeMixin",
     "prodigy.ItemStackDurabilityMixin",
     "prodigy.AbstractFurnaceBlockEntityAccessor"
   ],
