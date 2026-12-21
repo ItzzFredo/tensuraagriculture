@@ -62,9 +62,6 @@ public final class ProdigyHud {
     public static void onSync(boolean a, int lvl, double c, double n,
             float p, boolean animate) {
         long now = nowMs();
-        com.example.tensuraagriculture.TensuraAgriculture.LOGGER.info(
-                "[ProdigyHud] sync animate={} a={} lvl={} p={} remainingMs={}",
-                animate, a, lvl, p, showUntilMs - now);
         if (animate && a) {
             // Sweep from whatever the fill currently displays — gains
             // chain smoothly even when they arrive faster than FILL_MS.
@@ -114,15 +111,16 @@ public final class ProdigyHud {
 
         // Fade in fast once per streak; fade out over FADE_OUT_MS measured
         // from the anchored gain — monotonic regardless of extensions.
-        float fadeIn = Math.min(1f, (now - streakStartMs) / 150f);
+        float fadeIn = Math.min(1f, Math.max(0f, (now - streakStartMs) / 150f));
         float fadeOut = 1f;
         if (fadeAnchorGainMs >= 0) {
-            fadeOut = Math.min(1f,
-                    (fadeAnchorGainMs + SHOW_MS - now) / (float) FADE_OUT_MS);
-            fadeOut = Math.max(0f, fadeOut);
+            fadeOut = Math.min(1f, Math.max(0f,
+                    (fadeAnchorGainMs + SHOW_MS - now) / (float) FADE_OUT_MS));
         }
         int a8 = Math.round(fadeIn * fadeOut * 255f);
-        if (a8 <= 0) {
+        // Font.adjustColor treats alpha 0-3 as fully opaque — drawing at
+        // those values makes the text flash solid on the last fade frames.
+        if (a8 < 4) {
             return;
         }
 
@@ -146,7 +144,7 @@ public final class ProdigyHud {
         // The bright gold label stays perceptible at alphas where the
         // dark bar is already invisible — fade it out ahead of the bar.
         int textA8 = Math.round(a8 * Math.min(1f, fadeOut * 1.6f));
-        if (textA8 > 0) {
+        if (textA8 >= 4) {
             String curStr = num(cur);
             String needStr = num(need);
             Component label = Component.translatable(
