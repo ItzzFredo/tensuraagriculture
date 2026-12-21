@@ -35,6 +35,7 @@ public final class ProdigyHud {
     /** Start of the current visible streak — retriggers don't reset it. */
     private static long streakStartMs;
     private static long showUntilMs;
+    private static int prevA8 = -1;
 
     private ProdigyHud() {}
 
@@ -52,6 +53,9 @@ public final class ProdigyHud {
     public static void onSync(boolean a, int lvl, double c, double n,
             float p, boolean animate) {
         long now = nowMs();
+        com.example.tensuraagriculture.TensuraAgriculture.LOGGER.info(
+                "[ProdigyHud] sync animate={} a={} lvl={} p={} remainingMs={}",
+                animate, a, lvl, p, showUntilMs - now);
         if (animate && a) {
             // Once the fade-out has begun the bar is on its way out —
             // touching anything now would make it flicker back. Let the
@@ -98,6 +102,14 @@ public final class ProdigyHud {
         float fadeIn = Math.min(1f, (now - streakStartMs) / 150f);
         float fadeOut = Math.min(1f, (showUntilMs - now) / (float) FADE_OUT_MS);
         int a8 = Math.round(fadeIn * fadeOut * 255f);
+        // DEBUG: alpha must never rise once fade-out has started.
+        if (a8 > 0 && prevA8 > 0 && a8 > prevA8 + 40
+                && showUntilMs - now < FADE_OUT_MS) {
+            com.example.tensuraagriculture.TensuraAgriculture.LOGGER.warn(
+                    "[ProdigyHud] ALPHA SPIKE a8 {} -> {}, remaining {}ms, p={}, fill={}",
+                    prevA8, a8, showUntilMs - now, progress, shownAt(now));
+        }
+        prevA8 = a8;
         if (a8 <= 0) {
             return;
         }
