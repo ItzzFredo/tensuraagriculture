@@ -29,6 +29,10 @@ public final class ProdigyXp {
     /** player -> source -> {timestamp, amount} pairs granted in the window. */
     private static final Map<UUID, Map<Source, Deque<double[]>>> HISTORY = new HashMap<>();
 
+    /** Last XP-HUD packet send per player — throttles burst gains (e.g. Ultimine). */
+    private static final Map<UUID, Long> HUD_LAST_SEND = new HashMap<>();
+    private static final long HUD_SEND_MS = 150;
+
     private ProdigyXp() {}
 
     public static boolean hasProdigy(ServerPlayer player) {
@@ -71,8 +75,10 @@ public final class ProdigyXp {
         }
         ProdigyData.addXp(player, amount);
         // Real gains pop the XP HUD bar; trickle stays silent so the bar
-        // doesn't sit on screen permanently from ambient XP.
-        if (source != Source.TRICKLE) {
+        // doesn't sit on screen permanently from ambient XP. Bursty
+        // sources (Ultimine, vein miner) are throttled — the XP itself
+        // is never lost, only the HUD refresh rate is capped.
+        if (source != Source.TRICKLE && hudReady(player)) {
             com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(player, true);
         }
         return amount;
@@ -83,8 +89,19 @@ public final class ProdigyXp {
                 .computeIfAbsent(source, k -> new ArrayDeque<>());
     }
 
+    private static boolean hudReady(ServerPlayer player) {
+        long now = System.currentTimeMillis();
+        Long last = HUD_LAST_SEND.get(player.getUUID());
+        if (last != null && now - last < HUD_SEND_MS) {
+            return false;
+        }
+        HUD_LAST_SEND.put(player.getUUID(), now);
+        return true;
+    }
+
     public static void clearPlayer(UUID id) {
         HISTORY.remove(id);
+        HUD_LAST_SEND.remove(id);
     }
 
     // ---------- named amounts (first-pass defaults, tune later) ----------
