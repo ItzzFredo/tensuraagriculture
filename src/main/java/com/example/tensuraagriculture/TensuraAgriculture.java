@@ -60,6 +60,17 @@ public class TensuraAgriculture {
                             com.example.tensuraagriculture.skill.DaVinciSkill::new);
             // Plant race line (Sproutling -> Yggdrasilian). Registered
             // unconditionally; Config.plantRaceEnabled() gates effects.
+            // The solo-trial flag is mirrored into a custom stat because
+            // the evolution menu reads requirement progress client-side;
+            // Stats.CUSTOM.get() requires the id in custom_stat registry.
+            var customStats = net.neoforged.neoforge.registries.DeferredRegister
+                    .<net.minecraft.resources.ResourceLocation>create(
+                            net.minecraft.core.registries.Registries.CUSTOM_STAT,
+                            TensuraAgriculture.MODID);
+            customStats.register("solo_trial",
+                    () -> net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                            TensuraAgriculture.MODID, "solo_trial"));
+            customStats.register(modEventBus);
             com.example.tensuraagriculture.race.PlantRaces.register();
             com.example.tensuraagriculture.race.PlantSkills.register();
             // Add Sproutling to Tensura's starting race pools once configs
