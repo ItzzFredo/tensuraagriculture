@@ -266,11 +266,13 @@ public class Config {
             new LinkedHashMap<>();
 
     private static double plantEvolutionEpDefault(String stage) {
+        // Must stay <= the PREVIOUS stage's minimum EP pool (magicule
+        // + aura base values) or evolution soft-locks.
         return switch (stage) {
-            case "saplingkin" -> 500.0;
-            case "treant" -> 50000.0;
-            case "elder_treant" -> 200000.0;
-            case "yggdrasilian" -> 800000.0;
+            case "saplingkin" -> 750.0;   // sproutling min: 500 MP + 250 AP
+            case "treant" -> 40000.0;     // saplingkin min: 25k MP + 15k AP
+            case "elder_treant" -> 180000.0; // treant min: 100k MP + 80k AP
+            case "yggdrasilian" -> 800000.0; // elder min: 450k MP + 350k AP
             default -> 0.0;
         };
     }
@@ -287,10 +289,10 @@ public class Config {
 
     private static int plantEvolutionItemCountDefault(String stage) {
         return switch (stage) {
-            case "saplingkin" -> 16;
-            case "treant" -> 32;
+            case "saplingkin" -> 8;
+            case "treant" -> 8;
             case "elder_treant" -> 8;
-            case "yggdrasilian" -> 4;
+            case "yggdrasilian" -> 8;
             default -> 0;
         };
     }
@@ -317,25 +319,36 @@ public class Config {
     private static double plantStatDefault(String stage, String stat) {
         // Rows: sproutling, saplingkin, treant, elder_treant, yggdrasilian.
         return switch (stage + "." + stat) {
-            // EP/aura pools (EP = magicule + aura; sproutling starts
-            // deliberately tiny: 250-500 each = 500-1000 total EP)
-            case "sproutling.min_aura", "sproutling.min_magicule" -> 250.0;
-            case "sproutling.max_aura", "sproutling.max_magicule" -> 500.0;
-            case "saplingkin.min_aura", "saplingkin.max_aura",
-                 "saplingkin.min_magicule", "saplingkin.max_magicule" -> 30000.0;
-            case "treant.min_aura", "treant.max_aura",
-                 "treant.min_magicule", "treant.max_magicule" -> 120000.0;
-            case "elder_treant.min_aura", "elder_treant.max_aura",
-                 "elder_treant.min_magicule", "elder_treant.max_magicule" -> 500000.0;
-            case "yggdrasilian.min_aura", "yggdrasilian.max_aura",
-                 "yggdrasilian.min_magicule", "yggdrasilian.max_magicule" -> 2000000.0;
+            // EP/aura pools (EP = magicule + aura; min/max roll
+            // independently at character creation)
+            case "sproutling.min_aura" -> 250.0;
+            case "sproutling.max_aura" -> 500.0;
+            case "sproutling.min_magicule" -> 500.0;
+            case "sproutling.max_magicule" -> 750.0;
+            case "saplingkin.min_aura" -> 15000.0;
+            case "saplingkin.max_aura" -> 20000.0;
+            case "saplingkin.min_magicule" -> 25000.0;
+            case "saplingkin.max_magicule" -> 30000.0;
+            case "treant.min_aura" -> 80000.0;
+            case "treant.max_aura" -> 100000.0;
+            case "treant.min_magicule" -> 100000.0;
+            case "treant.max_magicule" -> 120000.0;
+            case "elder_treant.min_aura" -> 350000.0;
+            case "elder_treant.max_aura" -> 500000.0;
+            case "elder_treant.min_magicule" -> 450000.0;
+            case "elder_treant.max_magicule" -> 600000.0;
+            case "yggdrasilian.min_aura" -> 700000.0;
+            case "yggdrasilian.max_aura" -> 900000.0;
+            case "yggdrasilian.min_magicule" -> 850000.0;
+            case "yggdrasilian.max_magicule" -> 1000000.0;
             // size
             case "sproutling.size" -> -0.30;
             case "saplingkin.size" -> -0.15;
             case "treant.size" -> 0.0;
             case "elder_treant.size" -> 0.25;
             case "yggdrasilian.size" -> 0.75;
-            // max health (bonus; sproutling is deliberately frail = 0)
+            // max health (bonus; sproutling is deliberately frail)
+            case "sproutling.max_health" -> -10.0;
             case "saplingkin.max_health" -> 60.0;
             case "treant.max_health" -> 250.0;
             case "elder_treant.max_health" -> 600.0;

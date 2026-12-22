@@ -10,46 +10,46 @@ EP = magicule (MP) + aura (AP) combined.
 --------------------------------------------------------------------------------
 STAGE 1 — SPROUTLING          [tensuraagriculture:sproutling]
 --------------------------------------------------------------------------------
-- MP: 250-500   AP: 250-500   (500-1000 EP total, rolled at creation)
-- HP: +0 (base 20, frail on purpose)   Size: -30%
+- MP: 500-750   AP: 250-500   (750-1250 EP total, rolled at creation)
+- HP: -10 (base 20, frail on purpose)   Size: -30%
 - Attack: +0.5   Move speed: -10%   Spirit HP: +50
 - Skills: Photosynthesis (sunlight regen, toggleable)
 - Weakness: +50% fire damage
-- Evolve to Saplingkin: EP pool 500+ and 16x Hipokute Grass
+- Evolve to Saplingkin: EP pool 750+ and 8x Hipokute Grass
 
 --------------------------------------------------------------------------------
 STAGE 2 — SAPLINGKIN         [tensuraagriculture:saplingkin]
 --------------------------------------------------------------------------------
-- MP: 30,000   AP: 30,000   (60,000 EP)
+- MP: 25,000-30,000   AP: 15,000-20,000   (40,000-50,000 EP)
 - HP: +60   Size: -15%   Attack: +1.0   Atk speed: +0.1
 - Move speed: -5%   KBR: 10%   Swim: +0.05   Spirit HP: +400
 - Skills: + Bark Skin (10% physical DR)
-- Evolve to Treant: EP pool 50,000+ and 32x Magic Stone
+- Evolve to Treant: EP pool 40,000+ and 8x Magic Stone
 
 --------------------------------------------------------------------------------
 STAGE 3 — TREANT             [tensuraagriculture:treant]
 --------------------------------------------------------------------------------
-- MP: 120,000   AP: 120,000   (240,000 EP)
+- MP: 100,000-120,000   AP: 80,000-100,000   (180,000-220,000 EP)
 - HP: +250   Size: 0%   Attack: +2.0   Atk speed: +0.3
 - Move speed: 0%   KBR: 30%   Swim: +0.2   Spirit HP: +1800
 - Skills: + Deep Roots (stand still on soil = DR + regen)
-- Evolve to Elder Treant: EP pool 200,000+ and 8x Elemental Essence
+- Evolve to Elder Treant: EP pool 180,000+ and 8x Elemental Essence
 
 --------------------------------------------------------------------------------
 STAGE 4 — ELDER TREANT       [tensuraagriculture:elder_treant]
 --------------------------------------------------------------------------------
-- MP: 500,000   AP: 500,000   (1,000,000 EP)
+- MP: 450,000-600,000   AP: 350,000-500,000   (800,000-1,100,000 EP)
 - HP: +600   Size: +25%   Attack: +4.0   Atk speed: +0.5
 - Move speed: +10%   KBR: 60%   Swim: +0.4   Spirit HP: +4500
 - Skills: + Verdant Touch (nearby crops grow fast, shares Growth
   Accelerator budget)
-- Evolve to Yggdrasilian: EP pool 800,000+ and 4x Dragon Essence
+- Evolve to Yggdrasilian: EP pool 800,000+ and 8x Dragon Essence
   AND the solo trial (kill a tagged superboss alone)
 
 --------------------------------------------------------------------------------
 STAGE 5 — YGGDRASILIAN       [tensuraagriculture:yggdrasilian]
 --------------------------------------------------------------------------------
-- MP: 1,000,000   AP: 1,000,000   (2,000,000 EP)
+- MP: 850,000-1,000,000   AP: 700,000-900,000   (1,550,000-1,900,000 EP)
 - HP: +1600   Size: +75%   Attack: +9.0   Atk speed: +0.8
 - Move speed: +20%   KBR: 100%   Swim: +0.8   Spirit HP: +10000
 - Skills: World Tree's Light (replaces Photosynthesis), World Root
