@@ -1079,6 +1079,15 @@ public class Config {
         plantSizeAdjustStep = BUILDER
                 .comment("Size change per mouse-wheel notch.")
                 .defineInRange("adjust_step", 0.1, 0.01, 1.0);
+        plantSizeStealthEnabled = BUILDER
+                .comment("At max Plant Size mastery, shrinking below x1.0")
+                .comment("shrinks the range at which mobs detect you.")
+                .define("stealth_enabled", true);
+        plantSizeStealthRangeFactor = BUILDER
+                .comment("Stealth: allowed detection range = mob follow")
+                .comment("range * size * this factor. 1.0 = range scales")
+                .comment("linearly with size; 0.5 halves it again.")
+                .defineInRange("stealth_range_factor", 1.0, 0.0, 4.0);
         BUILDER.pop();
 
         BUILDER.pop();
@@ -1275,6 +1284,8 @@ public class Config {
     private static ModConfigSpec.DoubleValue plantSizeMinScale;
     private static ModConfigSpec.DoubleValue plantSizeMaxScale;
     private static ModConfigSpec.DoubleValue plantSizeAdjustStep;
+    private static ModConfigSpec.BooleanValue plantSizeStealthEnabled;
+    private static ModConfigSpec.DoubleValue plantSizeStealthRangeFactor;
     private static ModConfigSpec.DoubleValue plantJumpStrengthBonus;
 
     /**
@@ -1574,6 +1585,8 @@ public class Config {
     public static double plantSizeMinScale() { return plantSizeMinScale.get(); }
     public static double plantSizeMaxScale() { return plantSizeMaxScale.get(); }
     public static double plantSizeAdjustStep() { return plantSizeAdjustStep.get(); }
+    public static boolean plantSizeStealthEnabled() { return plantSizeStealthEnabled.get(); }
+    public static double plantSizeStealthRangeFactor() { return plantSizeStealthRangeFactor.get(); }
     public static double plantJumpStrengthBonus() { return plantJumpStrengthBonus.get(); }
 
     /**

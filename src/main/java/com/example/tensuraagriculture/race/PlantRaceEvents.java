@@ -29,6 +29,8 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
@@ -47,6 +49,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.core.particles.ParticleTypes;
+import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
@@ -314,6 +317,45 @@ public final class PlantRaceEvents {
         PlantRaceData.setRevivalReadyAt(player, now + cooldown);
         player.sendSystemMessage(Component.translatable(
                 "tensuraagriculture.plant_race.seed_revival"));
+    }
+
+    /**
+     * Plant Size stealth: at max mastery, a player shrunk below x1.0 is
+     * harder for mobs to detect — target acquisition is cancelled when
+     * the mob sits beyond {@code followRange * size * stealth_range_factor}.
+     * Mobs that recently hurt the player may still retaliate, and the
+     * check only applies to mobs (players/tamed entities unaffected).
+     */
+    public static void onLivingChangeTarget(LivingChangeTargetEvent event) {
+        if (!enabled() || !Config.plantSkillEnabled("plant_size")
+                || !Config.plantSizeStealthEnabled()) {
+            return;
+        }
+        if (!(event.getEntity() instanceof Mob mob)
+                || !(event.getNewAboutToBeSetTarget() instanceof ServerPlayer player)) {
+            return;
+        }
+        double scale = PlantSizeData.getScaleMultiplier(player);
+        if (scale >= 1.0 - 1.0E-6) {
+            return;
+        }
+        if (masteryFraction(player, PlantSkills.PLANT_SIZE_ID) < 0.999) {
+            return;
+        }
+        // A mob the player recently attacked may still retaliate.
+        if (mob.getLastHurtByMob() == player
+                && mob.tickCount - mob.getLastHurtByMobTimestamp() < 200) {
+            return;
+        }
+        double followRange = mob.getAttributeValue(Attributes.FOLLOW_RANGE);
+        if (followRange <= 0.0) {
+            return;
+        }
+        double allowed = followRange * scale
+                * Config.plantSizeStealthRangeFactor();
+        if (mob.distanceTo(player) > allowed) {
+            event.setCanceled(true);
+        }
     }
 
     /**

@@ -127,6 +127,10 @@ public class TensuraAgriculture {
             // respawn and End return; isWasDeath distinguishes them).
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onPlayerClone);
+            // Plant Size stealth: shrunk players at max mastery are
+            // harder for mobs to detect.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onLivingChangeTarget);
             com.example.tensuraagriculture.network.PlantSizeNetwork.register(modEventBus);
             // Solo trial boss kills at LOWEST: runs after other mods, so a
             // death cancelled later (boss revival) never credits the trial.
