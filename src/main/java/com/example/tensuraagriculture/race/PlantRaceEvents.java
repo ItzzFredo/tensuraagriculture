@@ -637,8 +637,14 @@ public final class PlantRaceEvents {
             s.growthTarget = findBonemealable(level, center, radius);
             s.growthTargetCycle = s.growthReadyAt;
             if (s.growthTarget == null) {
+                TensuraAgriculture.LOGGER.info(
+                        "Verdant Touch: no growable block within {} of {}",
+                        radius, player.getGameProfile().getName());
                 return;
             }
+            TensuraAgriculture.LOGGER.info(
+                    "Verdant Touch: target {} budget {} mastery {}",
+                    s.growthTarget, s.growthBudget, growthMastery(player));
         }
         if (!consumeGrowthTick(player, now, growthMastery(player))) {
             return;
