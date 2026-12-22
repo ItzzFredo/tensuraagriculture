@@ -1,0 +1,167 @@
+================================================================================
+TENSURA AGRICULTURE — PLANT RACE LINE ("Verdant Line")
+================================================================================
+Namespace: tensuraagriculture | Mod version tracked per-commit jar name
+Status: Phases 1-2 shipped (skeleton + stages 1-4 passives + toggles/mastery)
+
+--------------------------------------------------------------------------------
+1. EVOLUTION LINE
+--------------------------------------------------------------------------------
+Single straight line, no branches. Registry ids under tensuraagriculture:
+
+  Stage  Registry id            Title          Difficulty
+  -----  ---------------------  -------------  ----------
+  1      tensuraagriculture:sproutling      Sproutling     EASY
+  2      tensuraagriculture:saplingkin     Saplingkin    EASY
+  3      tensuraagriculture:treant         Treant        INTERMEDIATE
+  4      tensuraagriculture:elder_treant   Elder Treant  HARD
+  5      tensuraagriculture:yggdrasilian   Yggdrasilian  EXTREME
+
+Design goal: frail early game, absurdly strong endgame. Stage 5 is
+intentionally above every Tensura final race. All passives, no
+abilities to activate.
+
+--------------------------------------------------------------------------------
+2. STATS (per stage, all configurable)
+--------------------------------------------------------------------------------
+Config: [plant_race.stats.<stage>] in tensuraagriculture-common.toml
+Backed by: race/PlantRaceStats.java -> RaceConfig$Default -> Tensura's own
+attribute pipeline (same as vanilla races).
+
+EP NOTE: Tensura "EP" = magicule + aura COMBINED.
+  - min/max_magicule and min/max_aura each roll independently at
+    character creation (resetExistenceData) -> total EP is a range.
+  - The EP evolution requirement checks the POOL CAP
+    (getBaseMaxEP = attribute base values), NOT current EP.
+  - Current EP/aura regenerate continuously (Tensura energy_config):
+      magicule += 1% of chunk magicule pool per 0.5s (capped at max)
+      aura     += 5 flat per 0.5s
+  - Evolution itself does NOT grant EP; it raises the caps via
+    triggerEvolutionRewards and current EP refills via regen.
+
+Your live values (instance config):
+  Stage          Magicule      Aura      Total EP pool   HP bonus  Atk
+  Sproutling     250-500       250-500   500-1000         +0         +0.5
+  Saplingkin     30,000        30,000    60,000           +60        +1.0
+  Treant         120,000       120,000   240,000          +250       +2.0
+  Elder Treant   500,000       500,000   1,000,000        +600       +4.0
+  Yggdrasilian   1,000,000     1,000,000 2,000,000        +1600      +9.0
+
+Other per-stage stats: size, max_spiritual_health, attack_speed,
+knockback_resistance, movement_speed, swim_speed, min/max pools.
+Full table: Config.plantStatDefault() rows in Config.java.
+
+--------------------------------------------------------------------------------
+3. EVOLUTION REQUIREMENTS
+--------------------------------------------------------------------------------
+Config: [plant_race.evolution.<stage>] — checked on the TARGET stage.
+
+  Into          EP req (pool)   Items consumed     Extra
+  ------------  -------------   ----------------  -------------------
+  Saplingkin    500             hipokute_grass x16  -
+  Treant        50,000          magic_stone x32      -
+  Elder Treant  200,000         elemental_essence x8 -
+  Yggdrasilian  800,000         dragon_essence x4    SoloTrialRequirement
+
+- EP req compares your EP POOL CAP, not current EP (Tensura behavior).
+- Items are CONSUMED on evolution (custom requirement, not Tensura's
+  carry-only check). Fires in PlantRace.onRaceEvolution — resolved from
+  the EVOLVED instance (ManasCore calls it on the old race).
+- Solo trial (Yggdrasilian): kill a boss from tag
+  tensuraagriculture:yggdrasil_trial_bosses with no player subordinates
+  within ~24 blocks; flag set by LivingDeathEvent, checked by requirement.
+  Requirement text warns that evolving releases subordinates.
+
+--------------------------------------------------------------------------------
+4. PASSIVE SKILLS (all intrinsic, all player-toggleable, auto-ON)
+--------------------------------------------------------------------------------
+Registered: race/PlantSkills.java (ids plant_*), class skill/PlantRaceSkill.java
+Granted cumulatively via PlantRace.getIntrinsicSkills -> Tensura's
+learnIntrinsicSkills (auto-toggles ON when canBeToggled).
+
+Mastery: accrues while toggled on (Tensura standard cadence,
+  masteryActivateTime ticks -> addMasteryPoint). Effects scale with
+  mastery fraction via config mastery_bonus keys.
+
+  Skill              Unlocked    Effect                                  Mastery scaling
+  -----------------  ----------  -------------------------------------  -------------------------
+  plant_photosynthesis  S1-S4    Sun+sky: +food/sat/magicule per 5s;     x(1+frac*bonus),
+                                   rain/water: +HP                        bonus def 1.0 (2x at max)
+  plant_bark_skin       S2+      Physical DR 10/20/30/40% per stage       DR x(1+frac*0.5)
+  plant_deep_roots      S3+      Still on soil: DR+regen, 10s build/     DR+regen x(1+frac*0.5)
+                                   5s decay
+  plant_verdant_touch   S4+      Crops in radius grow faster; shares     radius +4 at max
+                                   Growth Accelerator budget               (8 -> 12)
+  plant_world_tree_light S5      (Phase 3) replaces Photosynthesis
+  plant_world_root       S5      (Phase 3) 32r domain, up to 80% DR
+  plant_one_and_only     S5      (Phase 3) immunities, revival, no subs
+
+Damage rules:
+  - Bark Skin: physical hits only (Tensura is_physical tag)
+  - Deep Roots: all damage, scales with stillness buildup
+  - World Root (P3): joins same calculation
+  - COMBINED DR capped at plant_race.max_damage_reduction (0.9 = never
+    below 10% damage taken)
+  - Stages 1-4 take +50% fire/magic-fire damage (removed at S5)
+
+Config: [plant_race.skills] — <skill>_enabled toggles (all 7, P3 ones
+  early) + per-skill tuning subsections (interval_seconds, reductions
+  per stage, ramp/decay/pulse, radius, mastery knobs).
+
+Toggles are enforced in TWO places: PlantRaceSkill.canBeToggled (menu)
+and PlantRaceEvents.skillToggled (effect gate). Mastery accrual in
+PlantRaceSkill.onTick (only while toggled).
+
+--------------------------------------------------------------------------------
+5. FILE MAP
+--------------------------------------------------------------------------------
+  race/PlantStage.java        enum: 5 stages, ids, difficulties
+  race/PlantStageStats?       -> Config.PlantStageStats (inner class)
+  race/PlantRaceStats.java    RaceConfig$Default backed by our config
+  race/PlantRace.java         the race class (one class, stage param)
+  race/PlantRaces.java        registry + lookup helpers
+  race/PlantSkills.java       skill registration + stage mapping
+  race/PlantRequirements.java EPRequirement usage, ConsumeItemRequirement,
+                              SoloTrialRequirement
+  race/PlantRaceEvents.java   ALL effect logic (tick/damage/logout)
+  race/PlantRaceSelection.java reincarnation_config.toml injector
+                              (Sproutling after tensura:giant)
+  skill/PlantRaceSkill.java   shared intrinsic skill class
+  command/TensuraAgricultureCommand.java  /tensuraagriculture race
+                              <stage> [player], race trial [player]
+
+Config file: config/tensuraagriculture-common.toml
+  [plant_race]                enabled, subordinate_restriction_enabled,
+                              fire_vulnerability, max_damage_reduction
+  [plant_race.skills.*]       toggles + tuning (see section 4)
+  [plant_race.evolution.*]    ep_requirement, item, item_count
+  [plant_race.stats.*]        all stat values per stage
+
+--------------------------------------------------------------------------------
+6. GOTCHAS / TRAPS
+--------------------------------------------------------------------------------
+- Race objects construct during RegisterEvent BEFORE common config load:
+  never read ConfigValue there (crash). Stats apply lazily on first
+  addAttributeModifiers.
+- Config keys: "<skill>" is a TABLE (tuning), toggle is "<skill>_enabled"
+  — a bare boolean + table with same name crashes NightConfig.
+- ReincarnationConfig lists get wiped by ManasCore config sync: the
+  Sproutling injection must WRITE to tensura/reincarnation_config.toml,
+  not just mutate in memory.
+- Race selection menu is a one-at-a-time carousel — appended entries
+  are invisible unless you click through; position matters.
+- onRaceEvolution fires on the OLD race instance; evolved stage comes
+  from the 3rd argument (ManasRaceInstance of the NEW race).
+- EP requirement = pool cap check (Tensura built-in), not current EP.
+- min==max stats make resetExistenceData deterministic (no roll).
+- Skill potion exclusion list lives in SkillPotionItem (2 sites).
+- Wiki descriptions: lang keys wiki.skill.plant_*.
+
+--------------------------------------------------------------------------------
+7. TEST COMMANDS
+--------------------------------------------------------------------------------
+  /tensuraagriculture race sproutling|saplingkin|treant|elder_treant|yggdrasilian [player]
+  /tensuraagriculture race trial [player]     # grant solo-trial flag
+  /tensuraagriculture config list             # feature toggles
+
+In-game checklist: docs/testing_checklist.md

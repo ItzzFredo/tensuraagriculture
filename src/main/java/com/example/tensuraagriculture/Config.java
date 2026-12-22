@@ -267,7 +267,7 @@ public class Config {
 
     private static double plantEvolutionEpDefault(String stage) {
         return switch (stage) {
-            case "saplingkin" -> 10000.0;
+            case "saplingkin" -> 500.0;
             case "treant" -> 50000.0;
             case "elder_treant" -> 200000.0;
             case "yggdrasilian" -> 800000.0;
@@ -317,9 +317,10 @@ public class Config {
     private static double plantStatDefault(String stage, String stat) {
         // Rows: sproutling, saplingkin, treant, elder_treant, yggdrasilian.
         return switch (stage + "." + stat) {
-            // EP/aura pools
-            case "sproutling.min_aura", "sproutling.max_aura",
-                 "sproutling.min_magicule", "sproutling.max_magicule" -> 5000.0;
+            // EP/aura pools (EP = magicule + aura; sproutling starts
+            // deliberately tiny: 250-500 each = 500-1000 total EP)
+            case "sproutling.min_aura", "sproutling.min_magicule" -> 250.0;
+            case "sproutling.max_aura", "sproutling.max_magicule" -> 500.0;
             case "saplingkin.min_aura", "saplingkin.max_aura",
                  "saplingkin.min_magicule", "saplingkin.max_magicule" -> 30000.0;
             case "treant.min_aura", "treant.max_aura",
