@@ -56,11 +56,6 @@ public final class PlantSizeData {
         ADJUSTING.put(player.getUUID(), player.level().getGameTime());
         double step = Config.plantSizeAdjustStep();
         setScaleMultiplier(player, getScaleMultiplier(player) + scrollDelta * step);
-        // Size readout first: the mastery grant's actionbar message
-        // ("closer to mastering") must be the last thing displayed.
-        player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                "tensuraagriculture.plant_race.size_value",
-                String.format(java.util.Locale.ROOT, "%.2f", getScaleMultiplier(player))), true);
         grantMastery(player);
     }
 
