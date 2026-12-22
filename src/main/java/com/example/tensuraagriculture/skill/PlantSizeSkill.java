@@ -56,26 +56,9 @@ public class PlantSizeSkill extends Skill {
         return Config.plantRaceEnabled() && Config.plantSkillEnabled("plant_size");
     }
 
-    @Override
-    public boolean canTick(ManasSkillInstance instance, LivingEntity entity) {
-        return Config.plantRaceEnabled() && Config.plantSkillEnabled("plant_size")
-                && instance.isToggled();
-    }
-
-    @Override
-    public void onTick(ManasSkillInstance instance, LivingEntity entity) {
-        if (!(entity instanceof ServerPlayer player) || player.level().isClientSide()) {
-            return;
-        }
-        // Mastery accrues while toggled on — same cadence as the other
-        // plant skills (needed for the max-mastery stealth bonus).
-        var tag = instance.getOrCreateTag();
-        int ticks = tag.getInt("plant_size_ticks") + 1;
-        tag.putInt("plant_size_ticks", ticks);
-        if (ticks % BASE_CONFIG.Mastery.masteryActivateTime == 0) {
-            instance.addMasteryPoint(player);
-        }
-    }
+    // No canTick/onTick: mastery is granted per resize in
+    // PlantSizeData.adjustScale (rate-limited by plant_size
+    // mastery_cooldown_seconds), not by passive ticking.
 
     @Override
     public double getMagiculeCost(LivingEntity entity, ManasSkillInstance instance, int mode) {

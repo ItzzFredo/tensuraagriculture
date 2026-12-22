@@ -25,6 +25,7 @@ public final class PlantSizeData {
     private PlantSizeData() {}
 
     private static final String NBT_SCALE = "plant_size_scale";
+    private static final String NBT_MASTERY_READY = "plant_size_mastery_ready";
     private static final ResourceLocation SCALE_MOD =
             ResourceLocation.fromNamespaceAndPath(TensuraAgriculture.MODID, "plant_size_scale");
     private static final ResourceLocation JUMP_MOD =
@@ -55,9 +56,29 @@ public final class PlantSizeData {
         ADJUSTING.put(player.getUUID(), player.level().getGameTime());
         double step = Config.plantSizeAdjustStep();
         setScaleMultiplier(player, getScaleMultiplier(player) + scrollDelta * step);
+        grantMastery(player);
         player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                 "tensuraagriculture.plant_race.size_value",
                 String.format(java.util.Locale.ROOT, "%.2f", getScaleMultiplier(player))), true);
+    }
+
+    /**
+     * Mastery is earned by actually resizing: one mastery point per
+     * plant_size.mastery_cooldown_seconds of adjust activity. The
+     * ready-time is stored in persistent NBT so relogging doesn't
+     * reset the cooldown.
+     */
+    private static void grantMastery(ServerPlayer player) {
+        long now = player.level().getGameTime();
+        CompoundTag tag = player.getPersistentData();
+        if (now < tag.getLong(NBT_MASTERY_READY)) {
+            return;
+        }
+        tag.putLong(NBT_MASTERY_READY,
+                now + Config.plantSizeMasteryCooldownTicks());
+        io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(player)
+                .getSkill(com.example.tensuraagriculture.race.PlantSkills.PLANT_SIZE_ID)
+                .ifPresent(instance -> instance.addMasteryPoint(player));
     }
 
     public static double clamp(double scale) {

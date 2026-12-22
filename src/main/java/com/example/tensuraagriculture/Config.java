@@ -1088,6 +1088,10 @@ public class Config {
                 .comment("range * size * this factor. 1.0 = range scales")
                 .comment("linearly with size; 0.5 halves it again.")
                 .defineInRange("stealth_range_factor", 1.0, 0.0, 4.0);
+        plantSizeMasteryCooldownSeconds = BUILDER
+                .comment("Mastery: one mastery point per resize, at most")
+                .comment("once per this many seconds of adjusting.")
+                .defineInRange("mastery_cooldown_seconds", 10.0, 0.1, 600.0);
         BUILDER.pop();
 
         BUILDER.pop();
@@ -1286,6 +1290,7 @@ public class Config {
     private static ModConfigSpec.DoubleValue plantSizeAdjustStep;
     private static ModConfigSpec.BooleanValue plantSizeStealthEnabled;
     private static ModConfigSpec.DoubleValue plantSizeStealthRangeFactor;
+    private static ModConfigSpec.DoubleValue plantSizeMasteryCooldownSeconds;
     private static ModConfigSpec.DoubleValue plantJumpStrengthBonus;
 
     /**
@@ -1587,6 +1592,9 @@ public class Config {
     public static double plantSizeAdjustStep() { return plantSizeAdjustStep.get(); }
     public static boolean plantSizeStealthEnabled() { return plantSizeStealthEnabled.get(); }
     public static double plantSizeStealthRangeFactor() { return plantSizeStealthRangeFactor.get(); }
+    public static long plantSizeMasteryCooldownTicks() {
+        return (long) Math.round(plantSizeMasteryCooldownSeconds.get() * 20);
+    }
     public static double plantJumpStrengthBonus() { return plantJumpStrengthBonus.get(); }
 
     /**
