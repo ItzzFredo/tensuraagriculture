@@ -67,10 +67,14 @@ public final class ProdigyHud {
             // chain smoothly even when they arrive faster than FILL_MS.
             animFrom = Math.min(shownAt(now), p);
             animStartMs = now;
-            // Only restart the fade-in when the bar was actually hidden;
-            // otherwise a straggler gain mid-window would blink it out
-            // and back in.
-            if (now >= showUntilMs) {
+            // Restart the fade-in when the bar was actually hidden or its
+            // fade has fully completed; otherwise a straggler gain mid-window
+            // would blink it out and back in. Without the faded-out check,
+            // gains that keep extending showUntilMs would leave the stale
+            // anchor latched forever and the bar could never reappear.
+            boolean fadedOut = fadeAnchorGainMs >= 0
+                    && now >= fadeAnchorGainMs + SHOW_MS;
+            if (now >= showUntilMs || fadedOut) {
                 streakStartMs = now;
                 fadeAnchorGainMs = -1;
             }

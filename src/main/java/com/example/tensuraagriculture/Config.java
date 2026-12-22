@@ -608,9 +608,6 @@ public class Config {
                 .comment("Magicule cost to learn Da Vinci when require_ep_cost is")
                 .comment("true (the 1.5M EP gate).")
                 .defineInRange("acquire_ep_cost", 1500000.0, 0.0, 1.0E9);
-        daVinciLearnPointRequirement = BUILDER
-                .comment("Learn-point requirement to finish learning Da Vinci.")
-                .defineInRange("learn_point_requirement", 10, 1, 100000);
         daVinciMasteryGainBonus = BUILDER
                 .comment("Grand Learning: bonus ABILITY_MASTERY_GAIN while toggled")
                 .comment("(added to the attribute; 2.0 = +200% mastery gain).")
@@ -743,7 +740,6 @@ public class Config {
     private static ModConfigSpec.BooleanValue daVinciEnabled;
     private static ModConfigSpec.BooleanValue daVinciRequireEpCost;
     private static ModConfigSpec.DoubleValue daVinciAcquireEpCost;
-    private static ModConfigSpec.IntValue daVinciLearnPointRequirement;
     private static ModConfigSpec.DoubleValue daVinciMasteryGainBonus;
     private static ModConfigSpec.DoubleValue daVinciLearningGainBonus;
     private static ModConfigSpec.DoubleValue daVinciMagicCostReduction;
@@ -905,7 +901,6 @@ public class Config {
     public static boolean daVinciEnabled() { return daVinciEnabled.get(); }
     public static boolean daVinciRequireEpCost() { return daVinciRequireEpCost.get(); }
     public static double daVinciAcquireEpCost() { return daVinciAcquireEpCost.get(); }
-    public static int daVinciLearnPointRequirement() { return daVinciLearnPointRequirement.get(); }
     public static double daVinciMasteryGainBonus() { return daVinciMasteryGainBonus.get(); }
     public static double daVinciLearningGainBonus() { return daVinciLearningGainBonus.get(); }
     public static double daVinciMagicCostReduction() { return daVinciMagicCostReduction.get(); }

@@ -93,7 +93,7 @@ public class DaVinciSkill extends Skill {
     @Override
     public double getLearningPointRequirement(ManasSkillInstance instance,
             LivingEntity entity, int mode) {
-        return Config.daVinciLearnPointRequirement();
+        return 0.0;
     }
 
     // --- Mode (no tree — single passive stance) ---
