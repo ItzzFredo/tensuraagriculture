@@ -876,6 +876,10 @@ public class Config {
         plantPhotoHealth = BUILDER
                 .comment("Health restored per pulse while in rain or water.")
                 .defineInRange("health", 1.0, 0.0, 100.0);
+        plantPhotoMasteryBonus = BUILDER
+                .comment("Mastery scaling: all restore amounts are multiplied")
+                .comment("by 1 + mastery_fraction * bonus (1.0 = double at max).")
+                .defineInRange("mastery_bonus", 1.0, 0.0, 100.0);
         BUILDER.pop();
 
         BUILDER.push("bark_skin");
@@ -889,6 +893,10 @@ public class Config {
                     .defineInRange("reduction", plantBarkSkinDefault(stage), 0.0, 0.95));
             BUILDER.pop();
         }
+        plantBarkSkinMasteryBonus = BUILDER
+                .comment("Mastery scaling: damage reduction is multiplied by")
+                .comment("1 + mastery_fraction * bonus (0.5 = +50% DR at max).")
+                .defineInRange("mastery_bonus", 0.5, 0.0, 100.0);
         BUILDER.pop();
 
         BUILDER.push("deep_roots");
@@ -913,6 +921,10 @@ public class Config {
                     .defineInRange("reduction", plantDeepRootsDefault(stage), 0.0, 0.95));
             BUILDER.pop();
         }
+        plantDeepRootsMasteryBonus = BUILDER
+                .comment("Mastery scaling: damage reduction and regen are")
+                .comment("multiplied by 1 + mastery_fraction * bonus.")
+                .defineInRange("mastery_bonus", 0.5, 0.0, 100.0);
         BUILDER.pop();
 
         BUILDER.push("verdant_touch");
@@ -923,6 +935,9 @@ public class Config {
         plantVerdantRadius = BUILDER
                 .comment("Radius around the player scanned for crops.")
                 .defineInRange("radius", 8, 1, 32);
+        plantVerdantMasteryRadiusBonus = BUILDER
+                .comment("Mastery scaling: extra scan radius at max mastery.")
+                .defineInRange("mastery_radius_bonus", 4, 0, 64);
         BUILDER.pop();
         BUILDER.pop(); // skills
 
@@ -1070,11 +1085,15 @@ public class Config {
     private static ModConfigSpec.DoubleValue plantPhotoSaturation;
     private static ModConfigSpec.DoubleValue plantPhotoMagicule;
     private static ModConfigSpec.DoubleValue plantPhotoHealth;
+    private static ModConfigSpec.DoubleValue plantPhotoMasteryBonus;
+    private static ModConfigSpec.DoubleValue plantBarkSkinMasteryBonus;
+    private static ModConfigSpec.DoubleValue plantDeepRootsMasteryBonus;
     private static ModConfigSpec.DoubleValue plantRootsRampSeconds;
     private static ModConfigSpec.DoubleValue plantRootsDecaySeconds;
     private static ModConfigSpec.DoubleValue plantRootsPulseSeconds;
     private static ModConfigSpec.DoubleValue plantRootsRegen;
     private static ModConfigSpec.IntValue plantVerdantRadius;
+    private static ModConfigSpec.IntValue plantVerdantMasteryRadiusBonus;
 
     /**
      * Race objects are constructed during RegisterEvent, before COMMON
@@ -1311,6 +1330,9 @@ public class Config {
     public static float plantPhotoSaturation() { return plantPhotoSaturation.get().floatValue(); }
     public static double plantPhotoMagicule() { return plantPhotoMagicule.get(); }
     public static float plantPhotoHealth() { return plantPhotoHealth.get().floatValue(); }
+    public static double plantPhotoMasteryBonus() { return plantPhotoMasteryBonus.get(); }
+    public static double plantBarkSkinMasteryBonus() { return plantBarkSkinMasteryBonus.get(); }
+    public static double plantDeepRootsMasteryBonus() { return plantDeepRootsMasteryBonus.get(); }
     public static double plantBarkSkinReduction(String stage) {
         ModConfigSpec.DoubleValue v = plantBarkSkinReduction.get(stage);
         return v == null ? 0.0 : v.get();
@@ -1330,6 +1352,7 @@ public class Config {
         return v == null ? 0.0 : v.get();
     }
     public static int plantVerdantRadius() { return plantVerdantRadius.get(); }
+    public static int plantVerdantMasteryRadiusBonus() { return plantVerdantMasteryRadiusBonus.get(); }
 
     /**
      * Raw toggle behind a feature key (ignores cross-feature dependencies

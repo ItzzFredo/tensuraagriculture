@@ -6,6 +6,8 @@ import java.util.UUID;
 
 import com.example.tensuraagriculture.Config;
 
+import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
 import io.github.manasmods.tensura.data.TensuraTags;
 import io.github.manasmods.tensura.registry.attribute.TensuraAttributes;
 import io.github.manasmods.tensura.storage.TensuraStorages;
@@ -22,6 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
@@ -64,27 +67,32 @@ public final class PlantRaceEvents {
         long now = player.level().getGameTime();
 
         // Photosynthesis: stages 1-4 (World Tree's Light replaces it at 5).
-        // Player-toggleable via its intrinsic skill instance.
         if (stage.index() <= PlantStage.ELDER_TREANT.index()
                 && Config.plantSkillEnabled("photosynthesis")
-                && photosynthesisToggled(player)
+                && skillToggled(player, PlantSkills.PHOTOSYNTHESIS_ID)
                 && s.tick % Config.plantPhotoIntervalTicks() == 0) {
-            photosynthesisPulse(player);
+            photosynthesisPulse(player,
+                    masteryScale(player, PlantSkills.PHOTOSYNTHESIS_ID,
+                            Config.plantPhotoMasteryBonus()));
         }
 
         // Deep Roots: stages 3+.
         if (stage.index() >= PlantStage.TREANT.index()
-                && Config.plantSkillEnabled("deep_roots")) {
+                && Config.plantSkillEnabled("deep_roots")
+                && skillToggled(player, PlantSkills.DEEP_ROOTS_ID)) {
             updateRoots(player, stage, s);
             if (s.rootsBuildup > 0 && s.tick % Config.plantRootsPulseTicks() == 0) {
-                player.heal(Config.plantRootsRegen() * (float) s.rootsBuildup);
+                player.heal(Config.plantRootsRegen() * (float) s.rootsBuildup
+                        * (float) masteryScale(player, PlantSkills.DEEP_ROOTS_ID,
+                                Config.plantDeepRootsMasteryBonus()));
             }
         }
 
         // Verdant Touch: stages 4+. Spreads its growth budget over the
         // cycle so crops tick steadily instead of bursting.
         if (stage.index() >= PlantStage.ELDER_TREANT.index()
-                && Config.plantSkillEnabled("verdant_touch")) {
+                && Config.plantSkillEnabled("verdant_touch")
+                && skillToggled(player, PlantSkills.VERDANT_TOUCH_ID)) {
             int interval = growthIntervalTicks();
             int multiplier = Math.max(1, Config.growthAcceleratorGrowthMultiplier());
             int spread = Math.max(1, interval / multiplier);
@@ -141,36 +149,56 @@ public final class PlantRaceEvents {
         return Config.plantRaceEnabled();
     }
 
-    // --- Photosynthesis ---
+    // --- Skill instance helpers ---
 
     /** The intrinsic skill instance's toggle state; fail-open if unlearned. */
-    private static boolean photosynthesisToggled(ServerPlayer player) {
-        return io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(player)
-                .getSkill(PlantSkills.PHOTOSYNTHESIS_ID)
-                .map(io.github.manasmods.manascore.skill.api.ManasSkillInstance::isToggled)
+    private static boolean skillToggled(ServerPlayer player, ResourceLocation id) {
+        return SkillAPI.getSkillsFrom(player).getSkill(id)
+                .map(ManasSkillInstance::isToggled)
                 .orElse(true);
     }
 
-    private static void photosynthesisPulse(ServerPlayer player) {
+    /** Mastery fraction 0..1 of the player's instance; 0 if unlearned. */
+    private static double masteryFraction(ServerPlayer player, ResourceLocation id) {
+        return SkillAPI.getSkillsFrom(player).getSkill(id)
+                .map(instance -> {
+                    int max = instance.getMaxMastery();
+                    return max <= 0
+                            ? (instance.getMastery() >= 0 ? 1.0 : 0.0)
+                            : Math.min(1.0, Math.max(0.0,
+                                    instance.getMastery() / (double) max));
+                })
+                .orElse(0.0);
+    }
+
+    /** Output multiplier from mastery: 1 + mastery_fraction * bonus. */
+    private static double masteryScale(ServerPlayer player, ResourceLocation id,
+            double bonus) {
+        return 1.0 + masteryFraction(player, id) * bonus;
+    }
+
+    // --- Photosynthesis ---
+
+    private static void photosynthesisPulse(ServerPlayer player, double scale) {
         Level level = player.level();
         BlockPos pos = player.blockPosition();
         if (!level.canSeeSky(pos)) {
             return; // nothing in darkness / indoors
         }
         if (level.isDay()) {
-            int hunger = Config.plantPhotoHunger();
+            int hunger = (int) Math.round(Config.plantPhotoHunger() * scale);
             if (hunger > 0) {
                 FoodData food = player.getFoodData();
-                food.eat(hunger, Config.plantPhotoSaturation());
+                food.eat(hunger, Config.plantPhotoSaturation() * (float) scale);
             }
-            double magicule = Config.plantPhotoMagicule();
+            double magicule = Config.plantPhotoMagicule() * scale;
             if (magicule > 0) {
                 var existence = TensuraStorages.getExistenceFrom(player);
                 double max = player.getAttributeValue(TensuraAttributes.MAX_MAGICULE);
                 existence.setMagicule(Math.min(max, existence.getMagicule() + magicule));
             }
         }
-        float health = Config.plantPhotoHealth();
+        float health = Config.plantPhotoHealth() * (float) scale;
         if (health > 0 && (level.isRaining() || level.isRainingAt(pos) || player.isInWater())) {
             player.heal(health);
         }
@@ -212,15 +240,21 @@ public final class PlantRaceEvents {
             DamageSource source) {
         double bark = 0.0;
         if (Config.plantSkillEnabled("bark_skin")
+                && skillToggled(player, PlantSkills.BARK_SKIN_ID)
                 && source.is(TensuraTags.DamageTypes.IS_PHYSICAL)) {
-            bark = Config.plantBarkSkinReduction(stage.path());
+            bark = Config.plantBarkSkinReduction(stage.path())
+                    * masteryScale(player, PlantSkills.BARK_SKIN_ID,
+                            Config.plantBarkSkinMasteryBonus());
         }
         double roots = 0.0;
         if (Config.plantSkillEnabled("deep_roots")
-                && stage.index() >= PlantStage.TREANT.index()) {
+                && stage.index() >= PlantStage.TREANT.index()
+                && skillToggled(player, PlantSkills.DEEP_ROOTS_ID)) {
             PassiveState s = STATES.get(player.getUUID());
             if (s != null && s.rootsBuildup > 0) {
-                roots = Config.plantDeepRootsReduction(stage.path()) * s.rootsBuildup;
+                roots = Config.plantDeepRootsReduction(stage.path()) * s.rootsBuildup
+                        * masteryScale(player, PlantSkills.DEEP_ROOTS_ID,
+                                Config.plantDeepRootsMasteryBonus());
             }
         }
         double remaining = (1.0 - bark) * (1.0 - roots);
@@ -263,7 +297,9 @@ public final class PlantRaceEvents {
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
-        int radius = Config.plantVerdantRadius();
+        int radius = Config.plantVerdantRadius()
+                + (int) Math.round(masteryFraction(player, PlantSkills.VERDANT_TOUCH_ID)
+                        * Config.plantVerdantMasteryRadiusBonus());
         BlockPos center = player.blockPosition();
         for (int attempt = 0; attempt < 24; attempt++) {
             BlockPos pos = center.offset(
