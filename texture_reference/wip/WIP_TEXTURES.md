@@ -1,8 +1,10 @@
 # WIP — Textures Needed
 
-Remaining placeholder art for the plant race: **8 skill icons** and
-**5 race stage icons**. Everything else (boss crops, Undertow, Ore
-Sense, Da Vinci, logo, all item/block textures) is finished — see
+Remaining placeholder art for the plant race: **4 skill icons**
+(the Verdant Touch + Yggdrasilian set). The 5 race stage icons and
+the 4 early-stage skill icons are **done** — already wired into
+`src/`. Everything else (boss crops, Undertow, Ore Sense, Da Vinci,
+logo, all item/block textures) is finished — see
 `texture_reference/finished/`.
 
 Drop finished files into `texture_reference/finished/` mirroring the
@@ -12,24 +14,25 @@ no code changes needed.
 ## References
 
 `references/skill_icons/` — finished skill icons to match for style
-(all 32×32 unless noted):
+(all 32×32):
 
+- `plant_photosynthesis.png`, `plant_bark_skin.png`,
+  `plant_deep_roots.png`, `plant_size.png` — **the newest plant set**;
+  the four icons below must match THESE, not the older four
 - `plant_verdant_touch.png`, `plant_world_root.png`,
-  `plant_world_tree_light.png`, `plant_one_and_only.png` — the plant
-  skill set; the four icons below should feel like siblings of these
+  `plant_world_tree_light.png`, `plant_one_and_only.png` — the older
+  plant icons being replaced (keep for comparison only)
 - `prodigy.png` — Unique skill style anchor
 - `da_vinci.png` — Ultimate skill style anchor (apex-tier flashiness)
 - `undertow.png`, `ore_sense.png` — Extra skills (tensura namespace)
 - `../logo.png` — mod logo, pastoral slime-and-flower mood
 
-There are **no race-icon references** — Tensura ships none and our
-five are placeholders. Match the skill-icon style (centered subject,
-dark outline, bold simple shapes) and read `docs/PLANT_RACE.txt` for
-each stage's fantasy.
+`references/race_icons/` — the finished 16×16 stage icons, for style
+reference if the skill icons need to echo them.
 
 ---
 
-## Plant skill icons (8 × 32×32 PNG, RGBA)
+## Plant skill icons (32×32 PNG, RGBA)
 
 Target root:
 `src/main/resources/assets/tensuraagriculture/textures/skill/intrinsic/`
@@ -38,18 +41,17 @@ live under `tensura/`).
 
 | File | Status | Skill |
 |---|---|---|
-| `plant_photosynthesis.png` | placeholder | Photosynthesis — sunlight regen (early) |
-| `plant_bark_skin.png` | placeholder | Bark Skin — physical damage reduction |
-| `plant_deep_roots.png` | placeholder | Deep Roots — stillness on soil = DR + regen |
-| `plant_verdant_touch.png` | **existing** | Verdant Touch — nearby crops grow fast |
-| `plant_size.png` | placeholder | Plant Size — active resize (Elder Treant+) |
-| `plant_world_tree_light.png` | **existing** | World Tree's Light — regen anywhere, 2× in sun |
-| `plant_world_root.png` | **existing** | World Root — 32-block domain, mass DR |
-| `plant_one_and_only.png` | **existing** | One and Only — immunities + revival (Yggdrasilian) |
+| `plant_photosynthesis.png` | done | Photosynthesis — sunlight regen (early) |
+| `plant_bark_skin.png` | done | Bark Skin — physical damage reduction |
+| `plant_deep_roots.png` | done | Deep Roots — stillness on soil = DR + regen |
+| `plant_verdant_touch.png` | **needed** | Verdant Touch — nearby crops grow fast |
+| `plant_size.png` | done | Plant Size — active resize (Elder Treant+) |
+| `plant_world_tree_light.png` | **needed** | World Tree's Light — regen anywhere, 2× in sun |
+| `plant_world_root.png` | **needed** | World Root — 32-block domain, mass DR |
+| `plant_one_and_only.png` | **needed** | One and Only — immunities + revival (Yggdrasilian) |
 
-The four "existing" icons work but were drawn early — **optional
-refresh**: if the art pass does the whole set, redo them so all eight
-share one style. Required regardless: the four placeholders.
+The four "needed" icons are the existing early-drawn art — they work
+but predate the new set's style, so redo them to match.
 
 ### Themes per skill
 
@@ -86,13 +88,10 @@ the skill list, so keep their silhouettes distinct.
 
 ---
 
-## Plant race stage icons (5 × 16×16 PNG, RGBA)
+## Plant race stage icons — DONE (5 × 16×16 PNG)
 
-Target root:
-`src/main/resources/assets/tensuraagriculture/textures/icons/races/`
-
-All five currently share **one identical placeholder image**. They
-appear in race selection / evolution UI.
+All five were identical placeholders; finished art is now wired in.
+Kept here for reference — do not regenerate unless replacing the set.
 
 | File | Stage | Fantasy |
 |---|---|---|
