@@ -57,6 +57,19 @@ public class PlantRace extends DefaultRace {
         return stage;
     }
 
+    /**
+     * Intrinsic passives granted by this stage (cumulative up the line).
+     * They are auto-learned by Tensura's race pipeline; the actual
+     * effects live in {@link PlantRaceEvents}.
+     */
+    @Override
+    public List<io.github.manasmods.manascore.skill.api.ManasSkill> getIntrinsicSkills(
+            ManasRaceInstance instance, LivingEntity entity) {
+        return Config.plantRaceEnabled()
+                ? PlantSkills.intrinsicSkillsFor(stage)
+                : List.of();
+    }
+
     @Override
     public RaceConfig.Default getDefaultConfig() {
         return stats;

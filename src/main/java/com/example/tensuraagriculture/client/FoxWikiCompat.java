@@ -103,6 +103,14 @@ public final class FoxWikiCompat {
         put(merged, ProdigySkill.PRODIGY_ID, "prodigy");
         put(merged, UndertowSkill.UNDERTOW_ID, "undertow");
         put(merged, com.example.tensuraagriculture.skill.DaVinciSkill.DA_VINCI_ID, "da_vinci");
+        put(merged, com.example.tensuraagriculture.race.PlantSkills.PHOTOSYNTHESIS_ID,
+                "plant_photosynthesis");
+        put(merged, com.example.tensuraagriculture.race.PlantSkills.BARK_SKIN_ID,
+                "plant_bark_skin");
+        put(merged, com.example.tensuraagriculture.race.PlantSkills.DEEP_ROOTS_ID,
+                "plant_deep_roots");
+        put(merged, com.example.tensuraagriculture.race.PlantSkills.VERDANT_TOUCH_ID,
+                "plant_verdant_touch");
         entriesField.set(null, merged);
         if (!injected) {
             injected = true;
@@ -116,7 +124,15 @@ public final class FoxWikiCompat {
                 && entries.containsKey(ProdigySkill.PRODIGY_ID.toString())
                 && entries.containsKey(UndertowSkill.UNDERTOW_ID.toString())
                 && entries.containsKey(com.example.tensuraagriculture.skill.DaVinciSkill
-                        .DA_VINCI_ID.toString());
+                        .DA_VINCI_ID.toString())
+                && entries.containsKey(com.example.tensuraagriculture.race.PlantSkills
+                        .PHOTOSYNTHESIS_ID.toString())
+                && entries.containsKey(com.example.tensuraagriculture.race.PlantSkills
+                        .BARK_SKIN_ID.toString())
+                && entries.containsKey(com.example.tensuraagriculture.race.PlantSkills
+                        .DEEP_ROOTS_ID.toString())
+                && entries.containsKey(com.example.tensuraagriculture.race.PlantSkills
+                        .VERDANT_TOUCH_ID.toString());
     }
 
     private static void put(Map<String, Object> entries, ResourceLocation skillId, String path)

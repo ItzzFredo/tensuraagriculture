@@ -61,6 +61,7 @@ public class TensuraAgriculture {
             // Plant race line (Sproutling -> Yggdrasilian). Registered
             // unconditionally; Config.plantRaceEnabled() gates effects.
             com.example.tensuraagriculture.race.PlantRaces.register();
+            com.example.tensuraagriculture.race.PlantSkills.register();
             // Add Sproutling to Tensura's starting race pools once configs
             // are loaded (the lists are read live by the race menu).
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
@@ -92,6 +93,14 @@ public class TensuraAgriculture {
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onAnvilUpdate);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onPlayerLoggedIn);
+            // Plant race passives (Photosynthesis, Bark Skin, Deep Roots,
+            // Verdant Touch) + fire weakness — all automatic, stage-gated.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onPlayerTick);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onIncomingDamage);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onPlayerLoggedOut);
             com.example.tensuraagriculture.network.ProdigyNetwork.register(modEventBus);
             // Talent-tree node definitions: datapack JSON, reloadable.
             // AddReloadListenerEvent is a game event — it goes on the

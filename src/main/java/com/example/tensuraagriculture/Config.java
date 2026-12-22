@@ -1,5 +1,6 @@
 package com.example.tensuraagriculture;
 
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -242,8 +243,27 @@ public class Config {
     private static final String[] PLANT_RACE_STAGES = {
         "sproutling", "saplingkin", "treant", "elder_treant", "yggdrasilian" };
 
+    /** All plant race skill toggles under plant_race.skills (Phase 3+ included early). */
+    private static final String[] PLANT_SKILLS = {
+        "photosynthesis", "bark_skin", "deep_roots", "verdant_touch",
+        "world_tree_light", "world_root", "one_and_only" };
+
+    /** Stages where each early passive applies. */
+    private static final String[] PLANT_BARK_SKIN_STAGES = {
+        "saplingkin", "treant", "elder_treant", "yggdrasilian" };
+    private static final String[] PLANT_DEEP_ROOTS_STAGES = {
+        "treant", "elder_treant", "yggdrasilian" };
+
     private static final Map<String, PlantStageStats> plantStageStats = new LinkedHashMap<>();
     private static final Map<String, PlantEvolutionCost> plantEvolutionCosts = new LinkedHashMap<>();
+    // Declared before the spec builder: the builder calls .put() on these,
+    // which is an illegal forward reference if they were declared later.
+    private static final Map<String, ModConfigSpec.BooleanValue> plantSkillToggles =
+            new HashMap<>();
+    private static final Map<String, ModConfigSpec.DoubleValue> plantBarkSkinReduction =
+            new LinkedHashMap<>();
+    private static final Map<String, ModConfigSpec.DoubleValue> plantDeepRootsReduction =
+            new LinkedHashMap<>();
 
     private static double plantEvolutionEpDefault(String stage) {
         return switch (stage) {
@@ -272,6 +292,25 @@ public class Config {
             case "elder_treant" -> 8;
             case "yggdrasilian" -> 4;
             default -> 0;
+        };
+    }
+
+    private static double plantBarkSkinDefault(String stage) {
+        return switch (stage) {
+            case "saplingkin" -> 0.10;
+            case "treant" -> 0.20;
+            case "elder_treant" -> 0.30;
+            case "yggdrasilian" -> 0.40;
+            default -> 0.0;
+        };
+    }
+
+    private static double plantDeepRootsDefault(String stage) {
+        return switch (stage) {
+            case "treant" -> 0.10;
+            case "elder_treant" -> 0.20;
+            case "yggdrasilian" -> 0.30;
+            default -> 0.0;
         };
     }
 
@@ -805,6 +844,86 @@ public class Config {
                 .comment("damage taken, no stacking to immunity).")
                 .defineInRange("max_damage_reduction", 0.9, 0.0, 1.0);
 
+        BUILDER.push("skills");
+        BUILDER.comment("Per-skill toggles for the plant race passives.")
+                .comment("world_tree_light, world_root and one_and_only take")
+                .comment("effect in a later phase; their toggles are here early.");
+        for (String skill : PLANT_SKILLS) {
+            plantSkillToggles.put(skill, BUILDER
+                    .comment("Enable the " + skill.replace('_', ' ') + " passive.")
+                    .define(skill, true));
+        }
+
+        BUILDER.push("photosynthesis");
+        BUILDER.comment("Stages 1-4 only (replaced by World Tree's Light at")
+                .comment("Yggdrasilian). Requires direct sky access; hunger and")
+                .comment("magicule pulses also need daytime. Rain or water adds")
+                .comment("the health pulse. Nothing works without sky access.");
+        plantPhotoIntervalSeconds = BUILDER
+                .comment("Seconds between effect pulses.")
+                .defineInRange("interval_seconds", 5.0, 1.0, 600.0);
+        plantPhotoHunger = BUILDER
+                .comment("Food points restored per pulse in sunlight.")
+                .defineInRange("hunger", 1.0, 0.0, 20.0);
+        plantPhotoSaturation = BUILDER
+                .comment("Saturation restored per pulse in sunlight.")
+                .defineInRange("saturation", 0.5, 0.0, 20.0);
+        plantPhotoMagicule = BUILDER
+                .comment("Magicule restored per pulse in sunlight.")
+                .defineInRange("magicule", 10.0, 0.0, 1.0E7);
+        plantPhotoHealth = BUILDER
+                .comment("Health restored per pulse while in rain or water.")
+                .defineInRange("health", 1.0, 0.0, 100.0);
+        BUILDER.pop();
+
+        BUILDER.push("bark_skin");
+        BUILDER.comment("Physical damage reduction per stage (fraction; 0.3 =")
+                .comment("take 70% physical damage). Stacks with Deep Roots under")
+                .comment("the combined max_damage_reduction cap.");
+        for (String stage : PLANT_BARK_SKIN_STAGES) {
+            BUILDER.push(stage);
+            plantBarkSkinReduction.put(stage, BUILDER
+                    .comment("Physical damage reduction at this stage.")
+                    .defineInRange("reduction", plantBarkSkinDefault(stage), 0.0, 0.95));
+            BUILDER.pop();
+        }
+        BUILDER.pop();
+
+        BUILDER.push("deep_roots");
+        BUILDER.comment("Stages 3+. Standing still on soil builds a defence")
+                .comment("bonus (all damage) and regen; it decays after moving.");
+        plantRootsRampSeconds = BUILDER
+                .comment("Seconds of stillness on soil to reach full bonus.")
+                .defineInRange("ramp_seconds", 10.0, 1.0, 600.0);
+        plantRootsDecaySeconds = BUILDER
+                .comment("Seconds for the bonus to fully decay once moving.")
+                .defineInRange("decay_seconds", 5.0, 1.0, 600.0);
+        plantRootsPulseSeconds = BUILDER
+                .comment("Seconds between regen pulses while rooted.")
+                .defineInRange("pulse_seconds", 2.0, 1.0, 600.0);
+        plantRootsRegen = BUILDER
+                .comment("Health restored per pulse at full buildup.")
+                .defineInRange("regen", 0.5, 0.0, 100.0);
+        BUILDER.comment("Damage reduction per stage at full buildup.");
+        for (String stage : PLANT_DEEP_ROOTS_STAGES) {
+            BUILDER.push(stage);
+            plantDeepRootsReduction.put(stage, BUILDER
+                    .defineInRange("reduction", plantDeepRootsDefault(stage), 0.0, 0.95));
+            BUILDER.pop();
+        }
+        BUILDER.pop();
+
+        BUILDER.push("verdant_touch");
+        BUILDER.comment("Stages 4+. Nearby bonemealable blocks get random growth")
+                .comment("ticks. Output shares ONE per-player budget with World")
+                .comment("Root: growth_accelerator.growth_multiplier ticks per")
+                .comment("growth_accelerator.tick_seconds cycle, combined cap.");
+        plantVerdantRadius = BUILDER
+                .comment("Radius around the player scanned for crops.")
+                .defineInRange("radius", 8, 1, 32);
+        BUILDER.pop();
+        BUILDER.pop(); // skills
+
         BUILDER.push("evolution");
         for (String stage : PLANT_RACE_STAGES) {
             if ("sproutling".equals(stage)) {
@@ -944,6 +1063,16 @@ public class Config {
     private static ModConfigSpec.BooleanValue plantRaceSubordinateRestriction;
     private static ModConfigSpec.DoubleValue plantRaceFireVulnerability;
     private static ModConfigSpec.DoubleValue plantRaceMaxDamageReduction;
+    private static ModConfigSpec.DoubleValue plantPhotoIntervalSeconds;
+    private static ModConfigSpec.DoubleValue plantPhotoHunger;
+    private static ModConfigSpec.DoubleValue plantPhotoSaturation;
+    private static ModConfigSpec.DoubleValue plantPhotoMagicule;
+    private static ModConfigSpec.DoubleValue plantPhotoHealth;
+    private static ModConfigSpec.DoubleValue plantRootsRampSeconds;
+    private static ModConfigSpec.DoubleValue plantRootsDecaySeconds;
+    private static ModConfigSpec.DoubleValue plantRootsPulseSeconds;
+    private static ModConfigSpec.DoubleValue plantRootsRegen;
+    private static ModConfigSpec.IntValue plantVerdantRadius;
 
     /**
      * Race objects are constructed during RegisterEvent, before COMMON
@@ -1167,6 +1296,38 @@ public class Config {
     public static double plantRaceMaxDamageReduction() { return plantRaceMaxDamageReduction.get(); }
     public static PlantStageStats plantRaceStats(String stage) { return plantStageStats.get(stage); }
     public static PlantEvolutionCost plantRaceEvolutionCost(String stage) { return plantEvolutionCosts.get(stage); }
+
+    // --- plant_race.skills ---
+    public static boolean plantSkillEnabled(String skill) {
+        ModConfigSpec.BooleanValue v = plantSkillToggles.get(skill);
+        return v == null || v.get();
+    }
+    public static int plantPhotoIntervalTicks() {
+        return (int) Math.round(plantPhotoIntervalSeconds.get() * 20);
+    }
+    public static int plantPhotoHunger() { return (int) Math.round(plantPhotoHunger.get()); }
+    public static float plantPhotoSaturation() { return plantPhotoSaturation.get().floatValue(); }
+    public static double plantPhotoMagicule() { return plantPhotoMagicule.get(); }
+    public static float plantPhotoHealth() { return plantPhotoHealth.get().floatValue(); }
+    public static double plantBarkSkinReduction(String stage) {
+        ModConfigSpec.DoubleValue v = plantBarkSkinReduction.get(stage);
+        return v == null ? 0.0 : v.get();
+    }
+    public static int plantRootsRampTicks() {
+        return (int) Math.round(plantRootsRampSeconds.get() * 20);
+    }
+    public static int plantRootsDecayTicks() {
+        return (int) Math.round(plantRootsDecaySeconds.get() * 20);
+    }
+    public static int plantRootsPulseTicks() {
+        return (int) Math.round(plantRootsPulseSeconds.get() * 20);
+    }
+    public static float plantRootsRegen() { return plantRootsRegen.get().floatValue(); }
+    public static double plantDeepRootsReduction(String stage) {
+        ModConfigSpec.DoubleValue v = plantDeepRootsReduction.get(stage);
+        return v == null ? 0.0 : v.get();
+    }
+    public static int plantVerdantRadius() { return plantVerdantRadius.get(); }
 
     /**
      * Raw toggle behind a feature key (ignores cross-feature dependencies
