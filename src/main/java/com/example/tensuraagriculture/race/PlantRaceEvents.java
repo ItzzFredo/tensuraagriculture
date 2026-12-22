@@ -286,8 +286,12 @@ public final class PlantRaceEvents {
         player.setHealth(player.getMaxHealth());
         player.removeAllEffects();
         player.clearFire();
-        PlantRaceData.setRevivalReadyAt(player,
-                now + Config.plantOneOnlyRevivalCooldownTicks());
+        // Mastery shortens the revival cooldown (up to the configured
+        // reduction at max mastery).
+        double frac = masteryFraction(player, PlantSkills.ONE_AND_ONLY_ID);
+        long cooldown = Math.round(Config.plantOneOnlyRevivalCooldownTicks()
+                * (1.0 - frac * Config.plantOneOnlyRevivalCooldownMasteryReduction()));
+        PlantRaceData.setRevivalReadyAt(player, now + cooldown);
         player.sendSystemMessage(Component.translatable(
                 "tensuraagriculture.plant_race.seed_revival"));
     }
@@ -690,9 +694,10 @@ public final class PlantRaceEvents {
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
-        int radius = Config.plantRootRadius();
-        double scale = masteryScale(player, PlantSkills.WORLD_ROOT_ID,
-                Config.plantRootMasteryBonus());
+        double frac = masteryFraction(player, PlantSkills.WORLD_ROOT_ID);
+        double scale = 1.0 + frac * Config.plantRootMasteryBonus();
+        int radius = Config.plantRootRadius()
+                + (int) Math.round(frac * Config.plantRootMasteryRadiusBonus());
         if (now - s.lastRootPulse >= Config.plantRootPulseTicks()) {
             s.lastRootPulse = now;
             rootStrikePulse(player, level, radius, scale);
@@ -714,7 +719,7 @@ public final class PlantRaceEvents {
         if (damage <= 0) {
             return;
         }
-        int slowTicks = Config.plantRootSlowTicks();
+        int slowTicks = (int) Math.round(Config.plantRootSlowTicks() * scale);
         var box = player.getBoundingBox().inflate(radius);
         for (Entity e : level.getEntities(player, box,
                 ent -> ent instanceof Enemy && ent instanceof LivingEntity

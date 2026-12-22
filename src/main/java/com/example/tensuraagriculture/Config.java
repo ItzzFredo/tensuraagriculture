@@ -1040,8 +1040,13 @@ public class Config {
                 .defineInRange("slow_seconds", 3.0, 0.0, 600.0);
         plantRootMasteryBonus = BUILDER
                 .comment("Mastery scaling: damage reduction and root")
-                .comment("damage are multiplied by 1 + frac * bonus.")
+                .comment("damage are multiplied by 1 + frac * bonus; the")
+                .comment("Slowness duration scales by the same factor.")
                 .defineInRange("mastery_bonus", 0.5, 0.0, 100.0);
+        plantRootMasteryRadiusBonus = BUILDER
+                .comment("Mastery scaling: extra domain radius at max")
+                .comment("mastery (frac * bonus blocks).")
+                .defineInRange("mastery_radius_bonus", 8, 0, 256);
         BUILDER.pop();
 
         BUILDER.push("one_and_only");
@@ -1052,6 +1057,11 @@ public class Config {
         plantOneOnlyRevivalSeconds = BUILDER
                 .comment("Seed revival cooldown in seconds (10 min).")
                 .defineInRange("revival_cooldown_seconds", 600.0, 1.0, 86400.0);
+        plantOneOnlyRevivalCooldownReduction = BUILDER
+                .comment("Mastery scaling: the revival cooldown is reduced")
+                .comment("by mastery_fraction * this (0.5 = half cooldown")
+                .comment("at max mastery).")
+                .defineInRange("revival_cooldown_mastery_reduction", 0.5, 0.0, 0.95);
         BUILDER.pop();
         BUILDER.pop(); // skills
 
@@ -1227,7 +1237,9 @@ public class Config {
     private static ModConfigSpec.DoubleValue plantRootDamageCap;
     private static ModConfigSpec.DoubleValue plantRootSlowSeconds;
     private static ModConfigSpec.DoubleValue plantRootMasteryBonus;
+    private static ModConfigSpec.IntValue plantRootMasteryRadiusBonus;
     private static ModConfigSpec.DoubleValue plantOneOnlyRevivalSeconds;
+    private static ModConfigSpec.DoubleValue plantOneOnlyRevivalCooldownReduction;
 
     /**
      * Race objects are constructed during RegisterEvent, before COMMON
@@ -1516,8 +1528,12 @@ public class Config {
         return (int) Math.round(plantRootSlowSeconds.get() * 20);
     }
     public static double plantRootMasteryBonus() { return plantRootMasteryBonus.get(); }
+    public static int plantRootMasteryRadiusBonus() { return plantRootMasteryRadiusBonus.get(); }
     public static long plantOneOnlyRevivalCooldownTicks() {
         return (long) Math.round(plantOneOnlyRevivalSeconds.get() * 20);
+    }
+    public static double plantOneOnlyRevivalCooldownMasteryReduction() {
+        return plantOneOnlyRevivalCooldownReduction.get();
     }
 
     /**
