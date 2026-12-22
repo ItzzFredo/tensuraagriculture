@@ -124,8 +124,10 @@ public final class PlantRaceEvents {
             int interval = growthIntervalTicks();
             int multiplier = Math.max(1, Config.growthAcceleratorGrowthMultiplier());
             int spread = Math.max(1, interval / multiplier);
-            if (s.tick % spread == 0 && consumeGrowthTick(player, now)) {
-                verdantRandomTick(player);
+            if (s.tick % spread == 0) {
+                verdantGrowthTick(player, Config.plantVerdantRadius()
+                        + (int) Math.round(masteryFraction(player, PlantSkills.VERDANT_TOUCH_ID)
+                                * Config.plantVerdantMasteryRadiusBonus()), now);
             }
         }
 
@@ -501,29 +503,53 @@ public final class PlantRaceEvents {
         return true;
     }
 
-    /** Applies one random growth tick to a random bonemealable block in radius. */
-    private static void verdantRandomTick(ServerPlayer player) {
-        verdantRandomTick(player, Config.plantVerdantRadius()
-                + (int) Math.round(masteryFraction(player, PlantSkills.VERDANT_TOUCH_ID)
-                        * Config.plantVerdantMasteryRadiusBonus()));
-    }
-
-    private static void verdantRandomTick(ServerPlayer player, int radius) {
+    /**
+     * Finds a real bonemealable block in radius and spends one shared
+     * growth-budget tick on it. The budget is only consumed when a target
+     * exists, so scans over empty ground don't burn the cycle's ticks.
+     */
+    private static void verdantGrowthTick(ServerPlayer player, int radius, long now) {
+        PassiveState s = STATES.get(player.getUUID());
+        if (s == null || (now < s.growthReadyAt && s.growthBudget <= 0)) {
+            return; // budget exhausted — skip the scan entirely
+        }
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
-        BlockPos center = player.blockPosition();
-        for (int attempt = 0; attempt < 24; attempt++) {
-            BlockPos pos = center.offset(
-                    player.getRandom().nextInt(radius * 2 + 1) - radius,
-                    player.getRandom().nextInt(radius * 2 + 1) - radius,
-                    player.getRandom().nextInt(radius * 2 + 1) - radius);
-            BlockState state = level.getBlockState(pos);
-            if (state.getBlock() instanceof BonemealableBlock && state.isRandomlyTicking()) {
-                state.randomTick(level, pos, level.getRandom());
-                return;
+        BlockPos target = findBonemealable(level, player.blockPosition(), radius);
+        if (target == null || !consumeGrowthTick(player, now)) {
+            return;
+        }
+        level.getBlockState(target).randomTick(level, target, level.getRandom());
+    }
+
+    /**
+     * Uniform-random bonemealable, randomly-ticking block in radius via
+     * reservoir sampling (no candidate list, unbiased). For large radii
+     * the vertical scan is limited — a full 65^3 scan every 2s is too
+     * expensive, and crops live near the surface anyway.
+     */
+    private static BlockPos findBonemealable(ServerLevel level, BlockPos center,
+            int radius) {
+        boolean limitedHeight = radius > 16;
+        int dyMin = limitedHeight ? -6 : -radius;
+        int dyMax = limitedHeight ? 10 : radius;
+        BlockPos selected = null;
+        int seen = 0;
+        for (int dx = -radius; dx <= radius; dx++) {
+            for (int dz = -radius; dz <= radius; dz++) {
+                for (int dy = dyMin; dy <= dyMax; dy++) {
+                    BlockPos pos = center.offset(dx, dy, dz);
+                    BlockState state = level.getBlockState(pos);
+                    if (state.getBlock() instanceof BonemealableBlock
+                            && state.isRandomlyTicking()
+                            && level.getRandom().nextInt(++seen) == 0) {
+                        selected = pos;
+                    }
+                }
             }
         }
+        return selected;
     }
 
     // --- World Tree's Light (Yggdrasilian) ---
@@ -592,8 +618,8 @@ public final class PlantRaceEvents {
         int interval = growthIntervalTicks();
         int multiplier = Math.max(1, Config.growthAcceleratorGrowthMultiplier());
         int spread = Math.max(1, interval / multiplier);
-        if (s.tick % spread == 0 && consumeGrowthTick(player, now)) {
-            verdantRandomTick(player, radius);
+        if (s.tick % spread == 0) {
+            verdantGrowthTick(player, radius, now);
         }
     }
 
