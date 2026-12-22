@@ -42,7 +42,8 @@ STAGE 4 — ELDER TREANT       [tensuraagriculture:elder_treant]
 - HP: +600   Size: +25%   Attack: +4.0   Atk speed: +0.5
 - Move speed: +10%   KBR: 60%   Swim: +0.4   Spirit HP: +4500
 - Skills: + Verdant Touch (nearby crops grow fast, shares Growth
-  Accelerator budget)
+  Accelerator budget), + Plant Size (active: hold skill key + scroll
+  to resize x0.1-x2.0; persists on relog, resets on death)
 - Evolve to Yggdrasilian: EP pool 1,400,000+ and 8x Dragon Essence
   AND the solo trial (kill a tagged superboss alone)
 
@@ -54,7 +55,8 @@ STAGE 5 — YGGDRASILIAN       [tensuraagriculture:yggdrasilian]
 - Move speed: +20%   KBR: 100%   Swim: +0.8   Spirit HP: +10000
 - Skills: World Tree's Light (replaces Photosynthesis), World Root
   (32-block domain, up to 80% DR), One and Only (immunities,
-  seed revival, cannot keep subordinates)
+  seed revival, cannot keep subordinates), Plant Size jump bonus
+  (2-block ledges while size is x1.0 or larger)
 - Weaknesses REMOVED (no fire vuln, full speed)
 - FINAL STAGE
 

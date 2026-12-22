@@ -139,6 +139,15 @@ public final class PlantRaceEvents {
             }
         }
 
+        // Plant Size: refresh SCALE/JUMP attributes and expire stale
+        // adjust sessions (Elder Treant+).
+        if (stage.index() >= PlantStage.ELDER_TREANT.index()) {
+            PlantSizeData.tick(player);
+            if (s.tick % 20 == 0) {
+                PlantSizeData.refresh(player);
+            }
+        }
+
         // --- Yggdrasilian kit ---
         if (stage == PlantStage.YGGDRASILIAN) {
             // World Tree's Light: replaces Photosynthesis — regen anywhere,
@@ -206,6 +215,15 @@ public final class PlantRaceEvents {
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
         if (event.getEntity() instanceof Player player) {
             STATES.remove(player.getUUID());
+            PlantSizeData.endAdjustQuietly(player.getUUID());
+        }
+    }
+
+    /** Respawn after death: Plant Size resets to x1.0 (relog keeps it). */
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        if (event.isWasDeath() && event.getEntity() instanceof ServerPlayer player
+                && enabled()) {
+            PlantSizeData.resetOnDeath(player);
         }
     }
 
@@ -213,6 +231,8 @@ public final class PlantRaceEvents {
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && enabled()) {
             PlantRaceData.syncSoloTrialStat(player);
+            // Reapply persisted Plant Size attributes after relog.
+            PlantSizeData.refresh(player);
             // Players who evolved to Yggdrasilian before Photosynthesis
             // removal shipped may still have it learned.
             if (PlantRaces.stageOf(player) == PlantStage.YGGDRASILIAN

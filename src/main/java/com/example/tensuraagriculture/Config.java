@@ -246,7 +246,7 @@ public class Config {
     /** All plant race skill toggles under plant_race.skills (Phase 3+ included early). */
     private static final String[] PLANT_SKILLS = {
         "photosynthesis", "bark_skin", "deep_roots", "verdant_touch",
-        "world_tree_light", "world_root", "one_and_only" };
+        "world_tree_light", "world_root", "one_and_only", "plant_size" };
 
     /** Stages where each early passive applies. */
     private static final String[] PLANT_BARK_SKIN_STAGES = {
@@ -1063,7 +1063,36 @@ public class Config {
                 .comment("at max mastery).")
                 .defineInRange("revival_cooldown_mastery_reduction", 0.5, 0.0, 0.95);
         BUILDER.pop();
-        BUILDER.pop(); // skills
+
+        BUILDER.push("plant_size");
+        BUILDER.comment("Elder Treant+. Active skill: hold the skill key and")
+                .comment("scroll to resize the player. The multiplier")
+                .comment("persists across relogging and resets on death.")
+                .comment("At Yggdrasilian, sizes x1.0 and larger also gain")
+                .comment("the jump bonus below.");
+        plantSizeMinScale = BUILDER
+                .comment("Smallest size multiplier.")
+                .defineInRange("min_scale", 0.1, 0.01, 1.0);
+        plantSizeMaxScale = BUILDER
+                .comment("Largest size multiplier.")
+                .defineInRange("max_scale", 2.0, 1.0, 10.0);
+        plantSizeAdjustStep = BUILDER
+                .comment("Size change per mouse-wheel notch.")
+                .defineInRange("adjust_step", 0.1, 0.01, 1.0);
+        BUILDER.pop();
+
+        BUILDER.pop();
+
+        BUILDER.push("jump");
+        BUILDER.comment("Yggdrasilian: jump bonus while Plant Size is x1.0")
+                .comment("or larger (shrinking below x1.0 disables it).")
+                .comment("Added to the player's jump_strength attribute;")
+                .comment("vanilla base is 0.42 (~1.25 blocks). 0.2 reaches")
+                .comment("roughly 2.4 blocks — enough for 2-high ledges.");
+        plantJumpStrengthBonus = BUILDER
+                .comment("Flat jump_strength bonus for Yggdrasilian.")
+                .defineInRange("strength_bonus", 0.2, 0.0, 2.0);
+        BUILDER.pop();
 
         BUILDER.push("evolution");
         for (String stage : PLANT_RACE_STAGES) {
@@ -1240,6 +1269,10 @@ public class Config {
     private static ModConfigSpec.IntValue plantRootMasteryRadiusBonus;
     private static ModConfigSpec.DoubleValue plantOneOnlyRevivalSeconds;
     private static ModConfigSpec.DoubleValue plantOneOnlyRevivalCooldownReduction;
+    private static ModConfigSpec.DoubleValue plantSizeMinScale;
+    private static ModConfigSpec.DoubleValue plantSizeMaxScale;
+    private static ModConfigSpec.DoubleValue plantSizeAdjustStep;
+    private static ModConfigSpec.DoubleValue plantJumpStrengthBonus;
 
     /**
      * Race objects are constructed during RegisterEvent, before COMMON
@@ -1535,6 +1568,10 @@ public class Config {
     public static double plantOneOnlyRevivalCooldownMasteryReduction() {
         return plantOneOnlyRevivalCooldownReduction.get();
     }
+    public static double plantSizeMinScale() { return plantSizeMinScale.get(); }
+    public static double plantSizeMaxScale() { return plantSizeMaxScale.get(); }
+    public static double plantSizeAdjustStep() { return plantSizeAdjustStep.get(); }
+    public static double plantJumpStrengthBonus() { return plantJumpStrengthBonus.get(); }
 
     /**
      * Raw toggle behind a feature key (ignores cross-feature dependencies

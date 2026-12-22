@@ -7,6 +7,7 @@ import java.util.Map;
 
 import com.example.tensuraagriculture.TensuraAgriculture;
 import com.example.tensuraagriculture.skill.PlantRaceSkill;
+import com.example.tensuraagriculture.skill.PlantSizeSkill;
 
 import dev.architectury.registry.registries.RegistrySupplier;
 import io.github.manasmods.manascore.skill.api.ManasSkill;
@@ -35,6 +36,8 @@ public final class PlantSkills {
             id("plant_world_root");
     public static final ResourceLocation ONE_AND_ONLY_ID =
             id("plant_one_and_only");
+    public static final ResourceLocation PLANT_SIZE_ID =
+            id("plant_size");
 
     private static final Map<ResourceLocation, RegistrySupplier<ManasSkill>> SUPPLIERS =
             new HashMap<>();
@@ -47,6 +50,8 @@ public final class PlantSkills {
         register(WORLD_TREE_LIGHT_ID);
         register(WORLD_ROOT_ID);
         register(ONE_AND_ONLY_ID);
+        SUPPLIERS.put(PLANT_SIZE_ID, SkillAPI.getSkillRegistry()
+                .register(PLANT_SIZE_ID, PlantSizeSkill::new));
     }
 
     private static void register(ResourceLocation id) {
@@ -85,6 +90,7 @@ public final class PlantSkills {
         }
         if (stage.index() >= PlantStage.ELDER_TREANT.index()) {
             add(skills, VERDANT_TOUCH_ID);
+            add(skills, PLANT_SIZE_ID);
         }
         if (stage == PlantStage.YGGDRASILIAN) {
             add(skills, WORLD_TREE_LIGHT_ID);
