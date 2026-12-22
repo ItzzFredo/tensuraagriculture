@@ -15,7 +15,7 @@ STAGE 1 — SPROUTLING          [tensuraagriculture:sproutling]
 - Attack: +0.5   Move speed: -10%   Spirit HP: +50
 - Skills: Photosynthesis (sunlight regen, toggleable)
 - Weakness: +50% fire damage
-- Evolve to Saplingkin: EP pool 750+ and 8x Hipokute Grass
+- Evolve to Saplingkin: EP pool 5,000+ and 8x Hipokute Grass
 
 --------------------------------------------------------------------------------
 STAGE 2 — SAPLINGKIN         [tensuraagriculture:saplingkin]
@@ -24,7 +24,7 @@ STAGE 2 — SAPLINGKIN         [tensuraagriculture:saplingkin]
 - HP: +60   Size: -15%   Attack: +1.0   Atk speed: +0.1
 - Move speed: -5%   KBR: 10%   Swim: +0.05   Spirit HP: +400
 - Skills: + Bark Skin (10% physical DR)
-- Evolve to Treant: EP pool 40,000+ and 8x Magic Stone
+- Evolve to Treant: EP pool 100,000+ and 8x Magic Stone
 
 --------------------------------------------------------------------------------
 STAGE 3 — TREANT             [tensuraagriculture:treant]
@@ -33,7 +33,7 @@ STAGE 3 — TREANT             [tensuraagriculture:treant]
 - HP: +250   Size: 0%   Attack: +2.0   Atk speed: +0.3
 - Move speed: 0%   KBR: 30%   Swim: +0.2   Spirit HP: +1800
 - Skills: + Deep Roots (stand still on soil = DR + regen)
-- Evolve to Elder Treant: EP pool 180,000+ and 8x Elemental Essence
+- Evolve to Elder Treant: EP pool 400,000+ and 8x Elemental Essence
 
 --------------------------------------------------------------------------------
 STAGE 4 — ELDER TREANT       [tensuraagriculture:elder_treant]
@@ -43,7 +43,7 @@ STAGE 4 — ELDER TREANT       [tensuraagriculture:elder_treant]
 - Move speed: +10%   KBR: 60%   Swim: +0.4   Spirit HP: +4500
 - Skills: + Verdant Touch (nearby crops grow fast, shares Growth
   Accelerator budget)
-- Evolve to Yggdrasilian: EP pool 800,000+ and 8x Dragon Essence
+- Evolve to Yggdrasilian: EP pool 1,400,000+ and 8x Dragon Essence
   AND the solo trial (kill a tagged superboss alone)
 
 --------------------------------------------------------------------------------
@@ -67,7 +67,9 @@ HOW IT WORKS
 - Damage reduction from Bark Skin + Deep Roots + World Root stacks
   but is capped at 90% combined.
 - Evolution consumes the listed items and checks your EP POOL CAP
-  (not current EP). Evolving to Yggdrasilian releases your subordinates.
+  (not current EP) — the cap grows with every kill, so EP requirements
+  above the stage's starting pool are earned by grinding. Evolving to
+  Yggdrasilian releases your subordinates.
 - Bosses that count for the solo trial: data/tensuraagriculture/tags/
   entity_type/yggdrasil_trial_bosses.json (edit the tag to change).
 

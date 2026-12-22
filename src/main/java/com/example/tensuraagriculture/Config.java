@@ -266,13 +266,14 @@ public class Config {
             new LinkedHashMap<>();
 
     private static double plantEvolutionEpDefault(String stage) {
-        // Must stay <= the PREVIOUS stage's minimum EP pool (magicule
-        // + aura base values) or evolution soft-locks.
+        // EPRequirement checks the player's EP POOL CAP (base max
+        // magicule + aura), which grows with every kill — so values
+        // above the stage's starting pool are grindable, not locks.
         return switch (stage) {
-            case "saplingkin" -> 750.0;   // sproutling min: 500 MP + 250 AP
-            case "treant" -> 40000.0;     // saplingkin min: 25k MP + 15k AP
-            case "elder_treant" -> 180000.0; // treant min: 100k MP + 80k AP
-            case "yggdrasilian" -> 800000.0; // elder min: 450k MP + 350k AP
+            case "saplingkin" -> 5000.0;
+            case "treant" -> 100000.0;
+            case "elder_treant" -> 400000.0;
+            case "yggdrasilian" -> 1400000.0;
             default -> 0.0;
         };
     }
