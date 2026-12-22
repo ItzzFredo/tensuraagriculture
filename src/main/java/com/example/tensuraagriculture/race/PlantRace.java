@@ -129,18 +129,26 @@ public class PlantRace extends DefaultRace {
     }
 
     /**
-     * Fires only on real evolution (not admin setRace): consume the
-     * configured evolution items and run stage-entry hooks.
+     * Fires only on real evolution (not admin setRace). ManasCore calls
+     * this on the OLD race instance and passes the NEW instance as the
+     * third argument, so the stage to consume items for is resolved
+     * from that instance — not from this race's own stage.
      */
     @Override
     public void onRaceEvolution(ManasRaceInstance instance, LivingEntity entity,
-            ManasRaceInstance previousInstance) {
-        super.onRaceEvolution(instance, entity, previousInstance);
-        if (entity instanceof Player player && Config.plantRaceEnabled()) {
-            PlantRequirements.consumeEvolutionItems(player, stage);
-            if (stage == PlantStage.YGGDRASILIAN) {
-                PlantRaceEvents.onBecameYggdrasilian(player);
-            }
+            ManasRaceInstance evolvedInstance) {
+        super.onRaceEvolution(instance, entity, evolvedInstance);
+        if (!(entity instanceof Player player) || !Config.plantRaceEnabled()
+                || evolvedInstance == null) {
+            return;
+        }
+        if (!(evolvedInstance.getRace() instanceof PlantRace evolved)
+                || evolved.stage == stage) {
+            return; // evolved outside the plant line, or same stage
+        }
+        PlantRequirements.consumeEvolutionItems(player, evolved.stage);
+        if (evolved.stage == PlantStage.YGGDRASILIAN) {
+            PlantRaceEvents.onBecameYggdrasilian(player);
         }
     }
 }
