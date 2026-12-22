@@ -199,6 +199,13 @@ public final class PlantRaceEvents {
         }
     }
 
+    /** Migrate pre-stat solo-trial flags into the synced custom stat. */
+    public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player && enabled()) {
+            PlantRaceData.syncSoloTrialStat(player);
+        }
+    }
+
     /** World Root: knockback immunity while the domain is up. */
     public static void onKnockBack(LivingKnockBackEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !enabled()) {

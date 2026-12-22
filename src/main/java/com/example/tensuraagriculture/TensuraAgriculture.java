@@ -101,6 +101,8 @@ public class TensuraAgriculture {
                     .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onIncomingDamage);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onPlayerLoggedOut);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onPlayerLoggedIn);
             // Yggdrasilian kit: World Root knockback immunity, One and
             // Only effect immunity + seed revival, subordinate naming ban.
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS

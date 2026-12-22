@@ -59,7 +59,10 @@ public final class PlantRequirements {
     public static final class SoloTrialRequirement extends EvolutionRequirement {
         @Override
         public float getProgress(ManasRaceInstance instance, LivingEntity entity) {
-            return PlantRaceData.hasSoloTrial((Player) entity) ? 1.0f : 0.0f;
+            // Runs client-side in EvolutionScreen — the stat read works
+            // there because stats sync; persistent data does not.
+            return entity instanceof Player player
+                    && PlantRaceData.hasSoloTrial(player) ? 1.0f : 0.0f;
         }
 
         @Override

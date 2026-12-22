@@ -1,16 +1,27 @@
 package com.example.tensuraagriculture.race;
 
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.stats.Stat;
+import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.player.Player;
 
 /**
- * Per-player plant-race persistence via Player#getPersistentData
- * (survives death, same pattern as ProdigyData).
+ * Per-player plant-race persistence.
+ *
+ * The solo-trial flag is mirrored into a custom stat because the
+ * evolution menu computes requirement progress on the CLIENT, where
+ * persistent data is empty — stats are the synced equivalent (same
+ * approach Tensura uses for its BOSS_DEFEATED stat). Persistent data
+ * is kept as a server-side fallback.
  */
 public final class PlantRaceData {
     private static final String DATA_KEY = "tensuraagriculture:plant_race";
     private static final String SOLO_TRIAL = "solo_trial";
     private static final String REVIVAL_READY_AT = "revival_ready_at";
+    private static final ResourceLocation SOLO_TRIAL_STAT =
+            ResourceLocation.fromNamespaceAndPath("tensuraagriculture", "solo_trial");
 
     private PlantRaceData() {}
 
@@ -22,9 +33,25 @@ public final class PlantRaceData {
         player.getPersistentData().put(DATA_KEY, data);
     }
 
+    private static Stat<ResourceLocation> soloTrialStat() {
+        return Stats.CUSTOM.get(SOLO_TRIAL_STAT);
+    }
+
     // --- Solo trial flag (set by PlantRaceEvents on the final blow) ---
 
     public static boolean hasSoloTrial(Player player) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            return serverPlayer.getStats().getValue(soloTrialStat()) > 0
+                    || data(player).getBoolean(SOLO_TRIAL);
+        }
+        // Client side (the evolution menu runs there): the synced custom
+        // stat is readable; persistent data is not. ClientStatAccess is
+        // only reached for the local player, so it never loads on servers.
+        if (player.isLocalPlayer()
+                && com.example.tensuraagriculture.client.ClientStatAccess
+                        .soloTrialValue(player) > 0) {
+            return true;
+        }
         return data(player).getBoolean(SOLO_TRIAL);
     }
 
@@ -32,10 +59,29 @@ public final class PlantRaceData {
         CompoundTag data = data(player);
         data.putBoolean(SOLO_TRIAL, value);
         save(player, data);
+        if (player instanceof ServerPlayer serverPlayer) {
+            if (value) {
+                serverPlayer.awardStat(soloTrialStat());
+            } else {
+                serverPlayer.getStats().setValue(serverPlayer, soloTrialStat(), 0);
+            }
+        }
     }
 
     public static void clearSoloTrial(Player player) {
         setSoloTrial(player, false);
+    }
+
+    /**
+     * One-time migration: flags earned before the custom stat existed
+     * live only in persistent data, which the client can't read. Award
+     * the stat so the evolution menu sees them. Called on login.
+     */
+    public static void syncSoloTrialStat(ServerPlayer player) {
+        if (data(player).getBoolean(SOLO_TRIAL)
+                && player.getStats().getValue(soloTrialStat()) == 0) {
+            player.awardStat(soloTrialStat());
+        }
     }
 
     // --- Seed revival cooldown (world time when revival is ready again) ---
