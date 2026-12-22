@@ -1089,9 +1089,14 @@ public class Config {
                 .comment("linearly with size; 0.5 halves it again.")
                 .defineInRange("stealth_range_factor", 1.0, 0.0, 4.0);
         plantSizeMasteryCooldownSeconds = BUILDER
-                .comment("Mastery: one mastery point per resize, at most")
-                .comment("once per this many seconds of adjusting.")
+                .comment("Mastery: mastery points are granted while")
+                .comment("resizing, at most once per this many seconds.")
                 .defineInRange("mastery_cooldown_seconds", 10.0, 0.1, 600.0);
+        plantSizeMasteryPoints = BUILDER
+                .comment("Mastery points granted per cooldown window.")
+                .comment("20 matches the passive accrual rate (1 point")
+                .comment("per 10 ticks) over a 10-second window.")
+                .defineInRange("mastery_points", 20, 1, 10000);
         BUILDER.pop();
 
         BUILDER.pop();
@@ -1291,6 +1296,7 @@ public class Config {
     private static ModConfigSpec.BooleanValue plantSizeStealthEnabled;
     private static ModConfigSpec.DoubleValue plantSizeStealthRangeFactor;
     private static ModConfigSpec.DoubleValue plantSizeMasteryCooldownSeconds;
+    private static ModConfigSpec.IntValue plantSizeMasteryPoints;
     private static ModConfigSpec.DoubleValue plantJumpStrengthBonus;
 
     /**
@@ -1595,6 +1601,7 @@ public class Config {
     public static long plantSizeMasteryCooldownTicks() {
         return (long) Math.round(plantSizeMasteryCooldownSeconds.get() * 20);
     }
+    public static double plantSizeMasteryPoints() { return plantSizeMasteryPoints.get(); }
     public static double plantJumpStrengthBonus() { return plantJumpStrengthBonus.get(); }
 
     /**

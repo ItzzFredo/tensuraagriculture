@@ -63,10 +63,10 @@ public final class PlantSizeData {
     }
 
     /**
-     * Mastery is earned by actually resizing: one mastery point per
-     * plant_size.mastery_cooldown_seconds of adjust activity. The
-     * ready-time is stored in persistent NBT so relogging doesn't
-     * reset the cooldown.
+     * Mastery is earned by actually resizing: a bundle of mastery
+     * points per plant_size.mastery_cooldown_seconds of adjust
+     * activity. The ready-time is stored in persistent NBT so
+     * relogging doesn't reset the cooldown.
      */
     private static void grantMastery(ServerPlayer player) {
         long now = player.level().getGameTime();
@@ -78,7 +78,8 @@ public final class PlantSizeData {
                 now + Config.plantSizeMasteryCooldownTicks());
         io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(player)
                 .getSkill(com.example.tensuraagriculture.race.PlantSkills.PLANT_SIZE_ID)
-                .ifPresent(instance -> instance.addMasteryPoint(player));
+                .ifPresent(instance -> instance.addMasteryPoint(player,
+                        Config.plantSizeMasteryPoints()));
     }
 
     public static double clamp(double scale) {
