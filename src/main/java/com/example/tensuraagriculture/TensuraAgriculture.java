@@ -58,6 +58,9 @@ public class TensuraAgriculture {
             io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry()
                     .register(com.example.tensuraagriculture.skill.DaVinciSkill.DA_VINCI_ID,
                             com.example.tensuraagriculture.skill.DaVinciSkill::new);
+            // Plant race line (Sproutling -> Yggdrasilian). Registered
+            // unconditionally; Config.plantRaceEnabled() gates effects.
+            com.example.tensuraagriculture.race.PlantRaces.register();
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onIncomingDamage);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS

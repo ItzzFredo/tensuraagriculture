@@ -361,5 +361,18 @@
   "item.tensuraagriculture.magicium_upgrade.stat_speed": "Operation Speed: %sx",
   "item.tensuraagriculture.magicium_upgrade.stat_fuel_rate": "Fuel Usage: %sx",
   "item.tensuraagriculture.magicium_upgrade.stat_fuel_capacity": "Fuel Capacity: %sx",
-  "item.tensuraagriculture.magicium_upgrade.stat_area": "Area: +%s"
+  "item.tensuraagriculture.magicium_upgrade.stat_area": "Area: +%s",
+  "tensuraagriculture.race.sproutling": "Sproutling",
+  "tensuraagriculture.race.sproutling.description": "A frail young shoot, little more than a promise of a tree. Slow and vulnerable, but already photosynthesizing.",
+  "tensuraagriculture.race.saplingkin": "Saplingkin",
+  "tensuraagriculture.race.saplingkin.description": "A sapling given legs. Still fragile, but its bark is beginning to harden.",
+  "tensuraagriculture.race.treant": "Treant",
+  "tensuraagriculture.race.treant.description": "A full-grown tree-spirit. Deep roots anchor it to the earth and lend it resilience.",
+  "tensuraagriculture.race.elder_treant": "Elder Treant",
+  "tensuraagriculture.race.elder_treant.description": "An ancient of the forest, its touch coaxing every seed to hurry. Nearly a World Tree in all but name.",
+  "tensuraagriculture.race.yggdrasilian": "Yggdrasilian",
+  "tensuraagriculture.race.yggdrasilian.description": "The one and only World Tree. Passive beyond mortal measure — light, roots and immunity beyond compare. There is only one.",
+  "tensuraagriculture.evolution_menu.consume_requirement": "Consume %s of %s",
+  "tensuraagriculture.evolution_menu.solo_trial_requirement": "Defeat a hero-tier boss alone (final blow, no subordinates nearby). Warning: evolving releases all your subordinates.",
+  "tensuraagriculture.plant_race.yggdrasilian_evolved": "You have become the Yggdrasilian. The one and only World Tree awakens."
 }

@@ -88,6 +88,31 @@ public final class TensuraAgricultureCommand {
                                                 IntegerArgumentType.getInteger(ctx, "points"),
                                                 EntityArgument.getPlayer(ctx, "player")))))));
 
+        root.then(Commands.literal("race")
+                .then(Commands.literal("trial")
+                        .executes(ctx -> raceTrial(ctx,
+                                (ServerPlayer) ctx.getSource().getEntityOrException()))
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> raceTrial(ctx,
+                                        EntityArgument.getPlayer(ctx, "player")))))
+                .then(Commands.argument("stage", StringArgumentType.word())
+                        .suggests((ctx, b) -> {
+                            for (com.example.tensuraagriculture.race.PlantStage s
+                                    : com.example.tensuraagriculture.race.PlantStage.values()) {
+                                if (s.path().startsWith(b.getRemaining().toLowerCase(Locale.ROOT))) {
+                                    b.suggest(s.path());
+                                }
+                            }
+                            return b.buildFuture();
+                        })
+                        .executes(ctx -> raceSet(ctx,
+                                StringArgumentType.getString(ctx, "stage"),
+                                (ServerPlayer) ctx.getSource().getEntityOrException()))
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> raceSet(ctx,
+                                        StringArgumentType.getString(ctx, "stage"),
+                                        EntityArgument.getPlayer(ctx, "player"))))));
+
         root.then(Commands.literal("config")
                 .then(Commands.literal("set")
                         .then(Commands.argument("input", StringArgumentType.greedyString())
@@ -119,8 +144,38 @@ public final class TensuraAgricultureCommand {
     private static int usage(CommandContext<CommandSourceStack> ctx) {
         feedback(ctx, "Subcommands: config set|get|list|all <true|false|default> | "
                 + "prodigy reset|xp|level|points [player] | "
-                + "oresense reset|unlock [player]");
+                + "oresense reset|unlock [player] | "
+                + "race <stage|trial> [player]");
         return 0;
+    }
+
+    private static int raceSet(CommandContext<CommandSourceStack> ctx, String stageName,
+            Player player) {
+        var stage = com.example.tensuraagriculture.race.PlantStage
+                .byPath(stageName.toLowerCase(Locale.ROOT));
+        if (stage == null) {
+            ctx.getSource().sendFailure(Component.literal(
+                    "Unknown plant stage '" + stageName + "' (sproutling|saplingkin|treant|elder_treant|yggdrasilian)"));
+            return 0;
+        }
+        var race = com.example.tensuraagriculture.race.PlantRaces.race(stage);
+        if (race == null) {
+            ctx.getSource().sendFailure(Component.literal("Plant race not registered"));
+            return 0;
+        }
+        io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(player).setRace(race, false);
+        if (race instanceof io.github.manasmods.tensura.race.TensuraRace tensuraRace) {
+            tensuraRace.resetExistenceData(player);
+        }
+        feedback(ctx, player.getName().getString() + " is now " + race.getName().getString());
+        return 1;
+    }
+
+    private static int raceTrial(CommandContext<CommandSourceStack> ctx, Player player) {
+        com.example.tensuraagriculture.race.PlantRaceData.setSoloTrial(player, true);
+        feedback(ctx, "Solo trial flag set for " + player.getName().getString()
+                + " (consumed on Yggdrasilian evolution)");
+        return 1;
     }
 
     private static int oreSense(CommandContext<CommandSourceStack> ctx, Player player,

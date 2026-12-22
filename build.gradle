@@ -146,6 +146,7 @@ dependencies {
     compileOnly files("libs/manascore-network-neoforge-4.0.0.2.jar")
     compileOnly files("libs/manascore-config-neoforge-4.0.0.2.jar")
     compileOnly files("libs/manascore-architectury-neoforge-4.0.0.2.jar")
+    compileOnly files("libs/manascore-race-neoforge-4.0.0.2.jar")
 
     // Paxels are only registered when Mystical Agradditions is present.
     localRuntime "maven.modrinth:pl0jGXIx:T2RK9Rzl"
@@ -268,6 +269,9 @@ tasks.register('syncTestInstances') {
     // touching TaskContainer/Configuration inside doLast.
     def modJar = tasks.named('jar').get().archiveFile.get().asFile
     def allDepJars = configurations.localRuntime.files.findAll { it.name.endsWith('.jar') }
+    def commitHash = providers.exec {
+        commandLine 'git', 'rev-parse', '--short', 'HEAD'
+    }.standardOutput.asText.get().trim()
     doLast {
         // FTB App instances get the full dep set — they are fresh test beds.
         def ftbDirs = ftbInstancesRoot.listFiles()?.findAll { dir ->
@@ -299,8 +303,10 @@ tasks.register('syncTestInstances') {
             } catch (Exception ignored) {
                 return false
             }
+            // Jars are named <commit>-tensuraagriculture-*.jar, so match on
+            // contains() — startsWith() misses the commit prefix.
             return modsDir.listFiles()?.any {
-                it.name.startsWith('tensuraagriculture-') && it.name.endsWith('.jar')
+                it.name.contains('tensuraagriculture-') && it.name.endsWith('.jar')
             } == true
         } ?: []
 
@@ -317,10 +323,16 @@ tasks.register('syncTestInstances') {
         cfDirs.each { instDir ->
             def modsDir = new File(instDir, 'mods')
             modsDir.mkdirs()
+            // Remove stale tensuraagriculture jars first — two copies of the
+            // mod crash the game on launch.
+            modsDir.listFiles()?.findAll {
+                it.name.contains('tensuraagriculture-') && it.name.endsWith('.jar')
+            }?.each { it.delete() }
+            def targetName = "${commitHash}-${modJar.name}"
             java.nio.file.Files.copy(modJar.toPath(),
-                    new File(modsDir, modJar.name).toPath(),
+                    new File(modsDir, targetName).toPath(),
                     java.nio.file.StandardCopyOption.REPLACE_EXISTING)
-            logger.lifecycle("syncTestInstances: ${modJar.name} -> CF:${instDir.name}/mods")
+            logger.lifecycle("syncTestInstances: ${targetName} -> CF:${instDir.name}/mods")
         }
         if (ftbDirs.isEmpty() && cfDirs.isEmpty()) {
             logger.lifecycle('syncTestInstances: no 1.21.1 test instances found, skipping')

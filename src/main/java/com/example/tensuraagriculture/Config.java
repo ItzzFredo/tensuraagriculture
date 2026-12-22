@@ -238,6 +238,108 @@ public class Config {
     // `config all default` can restore them without hardcoding twice.
     private static final Map<String, Boolean> featureDefaults = new LinkedHashMap<>();
 
+    /** Plant race stage paths, in evolution order (must match PlantStage). */
+    private static final String[] PLANT_RACE_STAGES = {
+        "sproutling", "saplingkin", "treant", "elder_treant", "yggdrasilian" };
+
+    private static final Map<String, PlantStageStats> plantStageStats = new LinkedHashMap<>();
+    private static final Map<String, PlantEvolutionCost> plantEvolutionCosts = new LinkedHashMap<>();
+
+    private static double plantEvolutionEpDefault(String stage) {
+        return switch (stage) {
+            case "saplingkin" -> 10000.0;
+            case "treant" -> 50000.0;
+            case "elder_treant" -> 200000.0;
+            case "yggdrasilian" -> 800000.0;
+            default -> 0.0;
+        };
+    }
+
+    private static String plantEvolutionItemDefault(String stage) {
+        return switch (stage) {
+            case "saplingkin" -> "tensura:hipokute_grass";
+            case "treant" -> "tensura:magic_stone";
+            case "elder_treant" -> "tensura:elemental_essence";
+            case "yggdrasilian" -> "tensura:dragon_essence";
+            default -> "";
+        };
+    }
+
+    private static int plantEvolutionItemCountDefault(String stage) {
+        return switch (stage) {
+            case "saplingkin" -> 16;
+            case "treant" -> 32;
+            case "elder_treant" -> 8;
+            case "yggdrasilian" -> 4;
+            default -> 0;
+        };
+    }
+
+    private static double plantStatDefault(String stage, String stat) {
+        // Rows: sproutling, saplingkin, treant, elder_treant, yggdrasilian.
+        return switch (stage + "." + stat) {
+            // EP/aura pools
+            case "sproutling.min_aura", "sproutling.max_aura",
+                 "sproutling.min_magicule", "sproutling.max_magicule" -> 5000.0;
+            case "saplingkin.min_aura", "saplingkin.max_aura",
+                 "saplingkin.min_magicule", "saplingkin.max_magicule" -> 30000.0;
+            case "treant.min_aura", "treant.max_aura",
+                 "treant.min_magicule", "treant.max_magicule" -> 120000.0;
+            case "elder_treant.min_aura", "elder_treant.max_aura",
+                 "elder_treant.min_magicule", "elder_treant.max_magicule" -> 500000.0;
+            case "yggdrasilian.min_aura", "yggdrasilian.max_aura",
+                 "yggdrasilian.min_magicule", "yggdrasilian.max_magicule" -> 2000000.0;
+            // size
+            case "sproutling.size" -> -0.30;
+            case "saplingkin.size" -> -0.15;
+            case "treant.size" -> 0.0;
+            case "elder_treant.size" -> 0.25;
+            case "yggdrasilian.size" -> 0.75;
+            // max health (bonus; sproutling is deliberately frail = 0)
+            case "saplingkin.max_health" -> 60.0;
+            case "treant.max_health" -> 250.0;
+            case "elder_treant.max_health" -> 600.0;
+            case "yggdrasilian.max_health" -> 1600.0;
+            // spiritual health
+            case "sproutling.max_spiritual_health" -> 50.0;
+            case "saplingkin.max_spiritual_health" -> 400.0;
+            case "treant.max_spiritual_health" -> 1800.0;
+            case "elder_treant.max_spiritual_health" -> 4500.0;
+            case "yggdrasilian.max_spiritual_health" -> 10000.0;
+            // attack damage
+            case "sproutling.attack" -> 0.5;
+            case "saplingkin.attack" -> 1.0;
+            case "treant.attack" -> 2.0;
+            case "elder_treant.attack" -> 4.0;
+            case "yggdrasilian.attack" -> 9.0;
+            // attack speed
+            case "saplingkin.attack_speed" -> 0.1;
+            case "treant.attack_speed" -> 0.3;
+            case "elder_treant.attack_speed" -> 0.5;
+            case "yggdrasilian.attack_speed" -> 0.8;
+            // knockback resistance
+            case "saplingkin.knockback_resistance" -> 0.1;
+            case "treant.knockback_resistance" -> 0.3;
+            case "elder_treant.knockback_resistance" -> 0.6;
+            case "yggdrasilian.knockback_resistance" -> 1.0;
+            // movement speed (ADD_VALUE on vanilla 0.1: -0.01 = -10%, +0.02 = +20%)
+            case "sproutling.movement_speed" -> -0.01;
+            case "saplingkin.movement_speed" -> -0.005;
+            case "elder_treant.movement_speed" -> 0.01;
+            case "yggdrasilian.movement_speed" -> 0.02;
+            // swim speed
+            case "saplingkin.swim_speed" -> 0.05;
+            case "treant.swim_speed" -> 0.2;
+            case "elder_treant.swim_speed" -> 0.4;
+            case "yggdrasilian.swim_speed" -> 0.8;
+            default -> 0.0;
+        };
+    }
+
+    private static ModConfigSpec.DoubleValue plantStatDouble(String key, double def) {
+        return BUILDER.defineInRange(key, def, -1000000.0, 1000000.0);
+    }
+
     static {
         BUILDER.push("crops");
         for (TensuraCrops.CropDefBase def : TensuraCrops.allDefs()) {
@@ -679,6 +781,73 @@ public class Config {
                 .defineInRange("blessing_cap_percent", 40.0, 0.0, 10000.0);
         BUILDER.pop();
 
+        BUILDER.push("plant_race");
+        BUILDER.comment("Plant race line: Sproutling -> Saplingkin -> Treant ->")
+                .comment("Elder Treant -> Yggdrasilian. Fully passive, single line.")
+                .comment("Stage stat blocks live under stats.<stage>; evolution")
+                .comment("costs (EP + items consumed on evolve) under evolution.<stage>.")
+                .comment("Stage names must match race/PlantStage.java paths.");
+        plantRaceEnabled = BUILDER
+                .comment("Enable the plant race line (registration, stats, passives).")
+                .define("enabled", true);
+        featureDefaults.put("plant_race", true);
+        plantRaceSubordinateRestriction = BUILDER
+                .comment("One and Only: Yggdrasilians cannot name or keep")
+                .comment("subordinates (naming cancelled, owned entities released).")
+                .define("subordinate_restriction", true);
+        plantRaceFireVulnerability = BUILDER
+                .comment("Stages 1-4 take extra fire damage (fraction added;")
+                .comment("0.5 = fire hits for 150%). Removed at Yggdrasilian.")
+                .defineInRange("fire_vulnerability", 0.5, 0.0, 10.0);
+        plantRaceMaxDamageReduction = BUILDER
+                .comment("Cap on the COMBINED damage reduction of Bark Skin,")
+                .comment("Deep Roots and World Root (0.9 = never below 10%")
+                .comment("damage taken, no stacking to immunity).")
+                .defineInRange("max_damage_reduction", 0.9, 0.0, 1.0);
+
+        BUILDER.push("evolution");
+        for (String stage : PLANT_RACE_STAGES) {
+            if ("sproutling".equals(stage)) {
+                continue; // starting stage has no incoming evolution
+            }
+            BUILDER.push(stage);
+            PlantEvolutionCost cost = new PlantEvolutionCost();
+            cost.epRequirement = BUILDER
+                    .comment("EP (max pool) required to evolve into this stage.")
+                    .defineInRange("ep_requirement", plantEvolutionEpDefault(stage), 0.0, 1.0E9);
+            cost.itemId = BUILDER
+                    .comment("Item consumed on evolution (namespaced id).")
+                    .define("item", plantEvolutionItemDefault(stage));
+            cost.itemCount = BUILDER
+                    .comment("How many of the item are consumed.")
+                    .defineInRange("item_count", plantEvolutionItemCountDefault(stage), 0, 100000);
+            plantEvolutionCosts.put(stage, cost);
+            BUILDER.pop();
+        }
+        BUILDER.pop();
+
+        BUILDER.push("stats");
+        for (String stage : PLANT_RACE_STAGES) {
+            BUILDER.push(stage);
+            PlantStageStats stats = new PlantStageStats();
+            stats.minAura = plantStatDouble("min_aura", plantStatDefault(stage, "min_aura"));
+            stats.maxAura = plantStatDouble("max_aura", plantStatDefault(stage, "max_aura"));
+            stats.minMagicule = plantStatDouble("min_magicule", plantStatDefault(stage, "min_magicule"));
+            stats.maxMagicule = plantStatDouble("max_magicule", plantStatDefault(stage, "max_magicule"));
+            stats.size = plantStatDouble("size", plantStatDefault(stage, "size"));
+            stats.maxHealth = plantStatDouble("max_health", plantStatDefault(stage, "max_health"));
+            stats.maxSpiritualHealth = plantStatDouble("max_spiritual_health", plantStatDefault(stage, "max_spiritual_health"));
+            stats.attack = plantStatDouble("attack", plantStatDefault(stage, "attack"));
+            stats.attackSpeed = plantStatDouble("attack_speed", plantStatDefault(stage, "attack_speed"));
+            stats.knockbackResistance = plantStatDouble("knockback_resistance", plantStatDefault(stage, "knockback_resistance"));
+            stats.movementSpeed = plantStatDouble("movement_speed", plantStatDefault(stage, "movement_speed"));
+            stats.swimSpeed = plantStatDouble("swim_speed", plantStatDefault(stage, "swim_speed"));
+            plantStageStats.put(stage, stats);
+            BUILDER.pop();
+        }
+        BUILDER.pop();
+        BUILDER.pop();
+
         BUILDER.push("gear_evolution");
         BUILDER.comment("Gear Evolution integration tuning.");
         fishingEpPerCatch = BUILDER
@@ -771,6 +940,50 @@ public class Config {
     private static ModConfigSpec.DoubleValue daVinciEurekaEchoMult;
     private static ModConfigSpec.DoubleValue daVinciBlessingPerSkill;
     private static ModConfigSpec.DoubleValue daVinciBlessingCapPercent;
+    private static ModConfigSpec.BooleanValue plantRaceEnabled;
+    private static ModConfigSpec.BooleanValue plantRaceSubordinateRestriction;
+    private static ModConfigSpec.DoubleValue plantRaceFireVulnerability;
+    private static ModConfigSpec.DoubleValue plantRaceMaxDamageReduction;
+
+    /** Per-stage race stat block, read live from plant_race.stats.<stage>. */
+    public static final class PlantStageStats {
+        private ModConfigSpec.DoubleValue minAura;
+        private ModConfigSpec.DoubleValue maxAura;
+        private ModConfigSpec.DoubleValue minMagicule;
+        private ModConfigSpec.DoubleValue maxMagicule;
+        private ModConfigSpec.DoubleValue size;
+        private ModConfigSpec.DoubleValue maxHealth;
+        private ModConfigSpec.DoubleValue maxSpiritualHealth;
+        private ModConfigSpec.DoubleValue attack;
+        private ModConfigSpec.DoubleValue attackSpeed;
+        private ModConfigSpec.DoubleValue knockbackResistance;
+        private ModConfigSpec.DoubleValue movementSpeed;
+        private ModConfigSpec.DoubleValue swimSpeed;
+
+        public double minAura() { return minAura.get(); }
+        public double maxAura() { return maxAura.get(); }
+        public double minMagicule() { return minMagicule.get(); }
+        public double maxMagicule() { return maxMagicule.get(); }
+        public double size() { return size.get(); }
+        public double maxHealth() { return maxHealth.get(); }
+        public double maxSpiritualHealth() { return maxSpiritualHealth.get(); }
+        public double attack() { return attack.get(); }
+        public double attackSpeed() { return attackSpeed.get(); }
+        public double knockbackResistance() { return knockbackResistance.get(); }
+        public double movementSpeed() { return movementSpeed.get(); }
+        public double swimSpeed() { return swimSpeed.get(); }
+    }
+
+    /** Evolution cost for one target stage (plant_race.evolution.<stage>). */
+    public static final class PlantEvolutionCost {
+        private ModConfigSpec.DoubleValue epRequirement;
+        private ModConfigSpec.ConfigValue<String> itemId;
+        private ModConfigSpec.IntValue itemCount;
+
+        public double epRequirement() { return epRequirement.get(); }
+        public String itemId() { return itemId.get(); }
+        public int itemCount() { return itemCount.get(); }
+    }
 
     public static int oreSensePulseTicks() { return oreSensePulseTicks.get(); }
     public static int oreSensePulseCooldownSeconds() { return oreSensePulseCooldownSeconds.get(); }
@@ -935,6 +1148,12 @@ public class Config {
     public static double daVinciEurekaEchoMult() { return daVinciEurekaEchoMult.get(); }
     public static double daVinciBlessingPerSkill() { return daVinciBlessingPerSkill.get(); }
     public static double daVinciBlessingCapPercent() { return daVinciBlessingCapPercent.get(); }
+    public static boolean plantRaceEnabled() { return plantRaceEnabled.get(); }
+    public static boolean plantRaceSubordinateRestriction() { return plantRaceSubordinateRestriction.get(); }
+    public static double plantRaceFireVulnerability() { return plantRaceFireVulnerability.get(); }
+    public static double plantRaceMaxDamageReduction() { return plantRaceMaxDamageReduction.get(); }
+    public static PlantStageStats plantRaceStats(String stage) { return plantStageStats.get(stage); }
+    public static PlantEvolutionCost plantRaceEvolutionCost(String stage) { return plantEvolutionCosts.get(stage); }
 
     /**
      * Raw toggle behind a feature key (ignores cross-feature dependencies
@@ -967,6 +1186,8 @@ public class Config {
             case "ore_sense" -> oreSenseEnabled;
             case "prodigy" -> prodigyEnabled;
             case "undertow" -> undertowEnabled;
+            case "da_vinci" -> daVinciEnabled;
+            case "plant_race" -> plantRaceEnabled;
             case "growth_accelerator", "growth_core" -> growthAcceleratorEnabled;
             case "magicium_gear" -> magiciumGearEnabled;
             default -> null;
@@ -1004,6 +1225,9 @@ public class Config {
         keys.add("hihiirokane_bottle");
         keys.add("ore_sense");
         keys.add("prodigy");
+        keys.add("undertow");
+        keys.add("da_vinci");
+        keys.add("plant_race");
         keys.add("growth_accelerator");
         keys.add("magicium_gear");
         return keys;

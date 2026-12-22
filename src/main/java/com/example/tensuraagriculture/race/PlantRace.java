@@ -1,0 +1,109 @@
+package com.example.tensuraagriculture.race;
+
+import java.util.List;
+import java.util.Map;
+
+import com.example.tensuraagriculture.Config;
+
+import io.github.manasmods.manascore.race.api.ManasRace;
+import io.github.manasmods.manascore.race.api.ManasRaceInstance;
+import io.github.manasmods.tensura.config.race.RaceConfig;
+import io.github.manasmods.tensura.race.template.DefaultRace;
+import io.github.manasmods.tensura.race.template.EvolutionRequirement;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+
+/**
+ * One parameterized race class for the whole plant line; the
+ * {@link PlantStage} distinguishes registry id, difficulty, stats and
+ * evolution requirements. Fully passive — no race ability.
+ */
+public class PlantRace extends DefaultRace {
+    private final PlantStage stage;
+    private final PlantRaceStats stats;
+
+    public PlantRace(PlantStage stage) {
+        super(stage.difficulty());
+        this.stage = stage;
+        this.stats = new PlantRaceStats(stage);
+        applyDefaultAttributeModifiers();
+    }
+
+    public PlantStage stage() {
+        return stage;
+    }
+
+    @Override
+    public RaceConfig.Default getDefaultConfig() {
+        return stats;
+    }
+
+    // --- Evolution tree: a single straight line ---
+
+    @Override
+    public List<ManasRace> getNextEvolutions(ManasRaceInstance instance, LivingEntity entity) {
+        PlantStage next = stage.next();
+        ManasRace race = next == null ? null : PlantRaces.race(next);
+        return race == null ? List.of() : List.of(race);
+    }
+
+    @Override
+    public List<ManasRace> getPreviousEvolutions(ManasRaceInstance instance, LivingEntity entity) {
+        PlantStage prev = stage.previous();
+        ManasRace race = prev == null ? null : PlantRaces.race(prev);
+        return race == null ? List.of() : List.of(race);
+    }
+
+    @Override
+    public ManasRace getDefaultEvolution(ManasRaceInstance instance, LivingEntity entity) {
+        PlantStage next = stage.next();
+        return next == null ? null : PlantRaces.race(next);
+    }
+
+    /**
+     * Requirements to evolve INTO this stage. Sproutling (the start of the
+     * line) has none; later stages need EP + consume-items, and
+     * Yggdrasilian adds the solo boss trial.
+     */
+    @Override
+    public Map<EvolutionRequirement, Float> getEvolutionRequirements(
+            ManasRaceInstance instance, LivingEntity entity) {
+        if (!Config.plantRaceEnabled() || stage.previous() == null) {
+            return Map.of();
+        }
+        java.util.List<EvolutionRequirement> reqs = new java.util.ArrayList<>();
+        double ep = PlantRequirements.epRequirement(stage);
+        if (ep > 0) {
+            reqs.add(new EvolutionRequirement.EPRequirement(ep));
+        }
+        PlantRequirements.ConsumeItemRequirement item = PlantRequirements.itemRequirement(stage);
+        if (item != null) {
+            reqs.add(item);
+        }
+        if (stage == PlantStage.YGGDRASILIAN) {
+            reqs.add(new PlantRequirements.SoloTrialRequirement());
+        }
+        java.util.Map<EvolutionRequirement, Float> map = new java.util.HashMap<>();
+        float weight = 100.0f / Math.max(1, reqs.size());
+        for (EvolutionRequirement req : reqs) {
+            map.put(req, weight);
+        }
+        return map;
+    }
+
+    /**
+     * Fires only on real evolution (not admin setRace): consume the
+     * configured evolution items and run stage-entry hooks.
+     */
+    @Override
+    public void onRaceEvolution(ManasRaceInstance instance, LivingEntity entity,
+            ManasRaceInstance previousInstance) {
+        super.onRaceEvolution(instance, entity, previousInstance);
+        if (entity instanceof Player player && Config.plantRaceEnabled()) {
+            PlantRequirements.consumeEvolutionItems(player, stage);
+            if (stage == PlantStage.YGGDRASILIAN) {
+                PlantRaceEvents.onBecameYggdrasilian(player);
+            }
+        }
+    }
+}
