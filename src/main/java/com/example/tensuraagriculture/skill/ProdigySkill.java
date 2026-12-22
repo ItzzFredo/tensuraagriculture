@@ -125,6 +125,9 @@ public class ProdigySkill extends Skill {
     @Override
     public void onToggleOn(ManasSkillInstance instance, LivingEntity entity) {
         applyPassives(instance, entity, true);
+        if (entity instanceof Player p) {
+            ProdigyEffects.refreshAttributes(p);
+        }
         if (entity instanceof net.minecraft.server.level.ServerPlayer sp) {
             com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(sp, false);
         }
@@ -133,6 +136,11 @@ public class ProdigySkill extends Skill {
     @Override
     public void onToggleOff(ManasSkillInstance instance, LivingEntity entity) {
         removePassives(entity);
+        // Talent-node attribute modifiers are owned by ProdigyEffects, not
+        // removePassives — refresh clears them while the skill is off.
+        if (entity instanceof Player p) {
+            ProdigyEffects.refreshAttributes(p);
+        }
         if (entity instanceof net.minecraft.server.level.ServerPlayer sp) {
             com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(sp, false);
         }
@@ -161,6 +169,9 @@ public class ProdigySkill extends Skill {
     @Override
     public void onForgetSkill(ManasSkillInstance instance, LivingEntity entity) {
         removePassives(entity);
+        if (entity instanceof Player p) {
+            ProdigyEffects.refreshAttributes(p);
+        }
         super.onForgetSkill(instance, entity);
     }
 

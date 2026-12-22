@@ -719,8 +719,10 @@ public final class ProdigyEvents {
                 continue;
             }
             var theirInst = SkillAPI.getSkillsFrom(target).getSkill(skillId).orElse(null);
-            if (theirInst == null || !theirInst.isMastered(target)) {
-                continue; // must already know the skill
+            // Must already know the skill — and NOT be mastered, because
+            // TensuraSkill.addMasteryPoint no-ops on mastered instances.
+            if (theirInst == null || theirInst.isMastered(target)) {
+                continue;
             }
             if (theirInst.getSkill() instanceof TensuraSkill ts) {
                 ts.addMasteryPoint(theirInst, target, bonus);

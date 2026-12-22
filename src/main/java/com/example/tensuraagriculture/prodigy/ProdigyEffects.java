@@ -319,17 +319,16 @@ public final class ProdigyEffects {
                 + countMasteredResistances(player) * sumParam(player, "hp_per_resistance", "hp");
         applyPercent(player, Attributes.MAX_HEALTH, "max_hp", hpPct);
 
-        // Melee damage % — damage_percent nodes are scoped; only "melee"
-        // applies to the vanilla attack attribute (magic scope is applied
-        // in the damage event where the damage type is known).
-        double meleePct = 0;
-        for (ProdigyNode n : nodesOfType(player, "damage_percent")) {
-            String scope = n.params().has("scope") ? n.params().get("scope").getAsString() : "melee";
-            if (scope.equals("melee")) {
-                meleePct += n.params().get("percent").getAsDouble();
-            }
+        // Melee damage % is applied in the damage event instead
+        // (outgoingDamageMultiplier), where the damage type is known —
+        // putting it on ATTACK_DAMAGE too would double-dip every hit.
+        // The removeModifier call cleans up modifiers granted before
+        // this change; meleePct is no longer applied as an attribute.
+        AttributeInstance atk = player.getAttribute(Attributes.ATTACK_DAMAGE);
+        if (atk != null) {
+            atk.removeModifier(ResourceLocation.fromNamespaceAndPath(
+                    TensuraAgriculture.MODID, "prodigy_node_melee_damage"));
         }
-        applyPercent(player, Attributes.ATTACK_DAMAGE, "melee_damage", meleePct);
 
         // Attack speed (warrior_duelist). Crit chance is applied in combat events.
         applyPercent(player, Attributes.ATTACK_SPEED, "attack_speed",
@@ -459,7 +458,9 @@ public final class ProdigyEffects {
         }
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(
                 TensuraAgriculture.MODID, "prodigy_node_" + tag);
-        if (percent <= 0.0001) {
+        // abs() so legitimately negative percents (e.g. Bulwark's
+        // resistance_degradation) apply instead of being treated as "clear".
+        if (Math.abs(percent) <= 0.0001) {
             inst.removeModifier(id);
             return;
         }

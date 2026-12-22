@@ -305,7 +305,8 @@ public final class MentorAuras {
      */
     public static double cooldownMultiplier(LivingEntity entity) {
         for (ServerPlayer mentor : mentorsNear(entity, 20)) {
-            if (!ProdigyEffects.hasNodeType(mentor, "cooldown_reduction")) {
+            if (!ProdigyEvents.hasProdigy(mentor)
+                    || !ProdigyEffects.hasNodeType(mentor, "cooldown_reduction")) {
                 continue;
             }
             for (ProdigyNode n : ProdigyEffects.nodesOfType(mentor, "cooldown_reduction")) {

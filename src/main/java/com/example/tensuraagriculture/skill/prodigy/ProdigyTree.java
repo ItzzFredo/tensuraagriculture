@@ -208,7 +208,7 @@ public final class ProdigyTree {
     // ---------- purchase / respec ----------
 
     public static boolean canPurchase(ServerPlayer player, ProdigyNode node) {
-        if (node == null || !node.enabled()) {
+        if (node == null || !node.enabled() || !Config.prodigyEnabled()) {
             return false;
         }
         if (ProdigyData.isNodeUnlocked(player, node.id())) {
