@@ -1,9 +1,44 @@
 # Skills Requiring Design
 
-Backlog of skill ideas that are **not yet designed or implemented**.
-Each entry needs: mechanic description, numbers, mastery scaling,
-config keys, wiki text, icon, and acquisition path decided before
-coding. Move finished designs to the bottom or delete the entry.
+**Purpose:** backlog of skill ideas that are not yet designed or
+implemented. Nothing in this file is committed work — each entry is a
+candidate that needs decisions before anyone writes code.
+
+## How to use this file
+
+1. **Pick an entry** (or ask which one to start with).
+2. **Resolve its open decisions** — the bullet list under each entry
+   says exactly what is undecided. Record the answer in the entry.
+3. **Write the full spec** before coding: mechanics, numbers,
+   mastery scaling, config keys, wiki text, icon path, acquisition
+   path. Follow the format of an implemented skill (see
+   `src/main/java/com/example/tensuraagriculture/race/PlantSkills.java`
+   and the `plant_*` lang keys for the house style).
+4. **Implement** only after the spec is agreed.
+5. When done, mark the entry `[x]` with the commit hash, or delete it.
+
+## Entry format
+
+```
+- [ ] **Name** — one-line hook.
+  - Decide: <the open questions>
+  - Reference: <jars/classes/APIs already verified>
+```
+
+## Priority suggestion
+
+If starting fresh, the suggested order is:
+
+1. **Gardener-style crop sense** — clearest hook; Verdant Touch
+   already covers growth, so this takes the Blessing/Entwine side.
+   First decision needed: race-stage skill vs learnable EXTRA vs
+   UNIQUE (recommend EXTRA — stays learnable, doesn't compete for
+   Unique slots).
+2. **Seed recall / harvest sense** — strong QoL; needs radius,
+   tick-cost, and One-and-Only-conflict decisions.
+3. **Ally filter for mentor systems** — small decision, big effect;
+   recommend party+subordinates with a config toggle for the current
+   "any player" co-op behavior.
 
 Legend: `[ ]` needs design · `[~]` partially designed · `[x]` done
 
