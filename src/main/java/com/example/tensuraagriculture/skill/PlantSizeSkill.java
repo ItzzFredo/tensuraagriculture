@@ -72,31 +72,6 @@ public class PlantSizeSkill extends Skill {
         return 0.0;
     }
 
-    /**
-     * The mode label doubles as the size readout: while the adjust
-     * session is active it shows the live multiplier ("x0.75") instead
-     * of a static mode name.
-     */
-    @Override
-    public net.minecraft.network.chat.Component getModeName(ManasSkillInstance instance, int mode) {
-        var owner = instance.hasOwningStorage() ? instance.getOwningStorage().getOwner() : null;
-        if (owner instanceof net.minecraft.world.entity.player.Player player) {
-            boolean client = player.level().isClientSide();
-            boolean adjusting = client
-                    ? com.example.tensuraagriculture.client.PlantSizeClientState.isAdjusting()
-                    : PlantSizeData.isAdjusting(player);
-            if (adjusting) {
-                double scale = client
-                        ? com.example.tensuraagriculture.client.PlantSizeClientState.scale()
-                        : PlantSizeData.getScaleMultiplier(player);
-                return net.minecraft.network.chat.Component.literal(
-                        String.format(java.util.Locale.ROOT, "x%.2f", scale));
-            }
-        }
-        return net.minecraft.network.chat.Component.translatable(
-                "tensuraagriculture.skill.plant_size.mode.default");
-    }
-
     /** Press: enter adjust mode — scroll adjusts until the key is released. */
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity,
@@ -113,6 +88,26 @@ public class PlantSizeSkill extends Skill {
         if (entity instanceof ServerPlayer player) {
             PlantSizeData.endAdjust(player);
         }
+    }
+
+    /**
+     * The skill slot shows the live size multiplier where the mode
+     * name would normally be ("Size: x0.75"). Client-side only —
+     * the scale is mirrored by {@link PlantSizeClientState}.
+     */
+    @Override
+    public net.minecraft.network.chat.Component getModeName(
+            ManasSkillInstance instance, int mode) {
+        double scale = 1.0;
+        if (net.neoforged.fml.loading.FMLEnvironment.dist
+                == net.neoforged.api.distmarker.Dist.CLIENT) {
+            scale = com.example.tensuraagriculture.client
+                    .PlantSizeClientState.scale();
+        }
+        return net.minecraft.network.chat.Component
+                .translatable("tensuraagriculture.plant_race.size_value",
+                        String.format(java.util.Locale.ROOT, "%.2f", scale))
+                .withStyle(net.minecraft.ChatFormatting.GRAY);
     }
 
     @Override
