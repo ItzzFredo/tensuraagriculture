@@ -612,6 +612,10 @@ public class Config {
                 .comment("Grand Learning: bonus ABILITY_MASTERY_GAIN while toggled")
                 .comment("(added to the attribute; 2.0 = +200% mastery gain).")
                 .defineInRange("mastery_gain_bonus", 2.0, 0.0, 100.0);
+        daVinciMasteryGainMasteryBonus = BUILDER
+                .comment("Grand Learning: extra mastery gain scaled by Da Vinci's own")
+                .comment("mastery (2.0 = up to +2 more at max mastery, +4 total).")
+                .defineInRange("mastery_gain_mastery_bonus", 2.0, 0.0, 100.0);
         daVinciLearningGainBonus = BUILDER
                 .comment("Grand Learning: bonus ABILITY_LEARNING_GAIN while toggled.")
                 .defineInRange("learning_gain_bonus", 1.0, 0.0, 100.0);
@@ -619,6 +623,10 @@ public class Config {
                 .comment("Grand Learning: flat ABILITY_LEARNING_GAIN bonus while toggled")
                 .comment("(added on top of learning_gain_bonus; 5.0 = +5 learning speed).")
                 .defineInRange("learning_speed_bonus", 5.0, 0.0, 100.0);
+        daVinciLearningSpeedMasteryBonus = BUILDER
+                .comment("Grand Learning: extra learning speed scaled by Da Vinci's own")
+                .comment("mastery (5.0 = up to +5 more at max mastery, +10 total).")
+                .defineInRange("learning_speed_mastery_bonus", 5.0, 0.0, 100.0);
         daVinciMagicCostReduction = BUILDER
                 .comment("Efficient Genius: fraction removed from magicule costs")
                 .comment("(0.30 = skills/magic cost 30% less).")
@@ -745,8 +753,10 @@ public class Config {
     private static ModConfigSpec.BooleanValue daVinciRequireEpCost;
     private static ModConfigSpec.DoubleValue daVinciAcquireEpCost;
     private static ModConfigSpec.DoubleValue daVinciMasteryGainBonus;
+    private static ModConfigSpec.DoubleValue daVinciMasteryGainMasteryBonus;
     private static ModConfigSpec.DoubleValue daVinciLearningGainBonus;
     private static ModConfigSpec.DoubleValue daVinciLearningSpeedBonus;
+    private static ModConfigSpec.DoubleValue daVinciLearningSpeedMasteryBonus;
     private static ModConfigSpec.DoubleValue daVinciMagicCostReduction;
     private static ModConfigSpec.DoubleValue daVinciChantSpeedBonus;
     private static ModConfigSpec.DoubleValue daVinciMagiculeGainPercent;
@@ -907,8 +917,10 @@ public class Config {
     public static boolean daVinciRequireEpCost() { return daVinciRequireEpCost.get(); }
     public static double daVinciAcquireEpCost() { return daVinciAcquireEpCost.get(); }
     public static double daVinciMasteryGainBonus() { return daVinciMasteryGainBonus.get(); }
+    public static double daVinciMasteryGainMasteryBonus() { return daVinciMasteryGainMasteryBonus.get(); }
     public static double daVinciLearningGainBonus() { return daVinciLearningGainBonus.get(); }
     public static double daVinciLearningSpeedBonus() { return daVinciLearningSpeedBonus.get(); }
+    public static double daVinciLearningSpeedMasteryBonus() { return daVinciLearningSpeedMasteryBonus.get(); }
     public static double daVinciMagicCostReduction() { return daVinciMagicCostReduction.get(); }
     public static double daVinciChantSpeedBonus() { return daVinciChantSpeedBonus.get(); }
     public static double daVinciMagiculeGainPercent() { return daVinciMagiculeGainPercent.get(); }

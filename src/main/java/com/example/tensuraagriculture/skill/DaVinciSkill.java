@@ -185,17 +185,30 @@ public class DaVinciSkill extends Skill {
 
     // --- Passive attribute management ---
 
-    private void applyPassives(ManasSkillInstance instance, LivingEntity entity) {
+    /** Re-applies toggle passives (e.g. after Da Vinci's own mastery grows). */
+    public static void refreshPassives(Player player) {
+        SkillAPI.getSkillsFrom(player).getSkill(DA_VINCI_ID).ifPresent(inst -> {
+            if (inst.isToggled() && Config.daVinciEnabled()) {
+                applyPassives(inst, player);
+            }
+        });
+    }
+
+    private static void applyPassives(ManasSkillInstance instance, LivingEntity entity) {
         if (!instance.isToggled() || !Config.daVinciEnabled()) {
             removePassives(entity);
             return;
         }
-        // Grand Learning
+        // Grand Learning — both gains scale with Da Vinci's own mastery.
+        double masteryScale = daVinciMasteryFraction(
+                entity instanceof Player p ? p : null);
         setModifier(entity, TensuraAttributes.ABILITY_MASTERY_GAIN,
-                mod("mastery_gain"), Config.daVinciMasteryGainBonus());
+                mod("mastery_gain"),
+                Config.daVinciMasteryGainBonus()
+                        + Config.daVinciMasteryGainMasteryBonus() * masteryScale);
         setModifier(entity, TensuraAttributes.ABILITY_LEARNING_GAIN,
                 mod("learning_gain"),
-                Config.daVinciLearningGainBonus() + Config.daVinciLearningSpeedBonus());
+                Config.daVinciLearningGainBonus() + learningSpeedBonus(entity));
         // Efficient Genius
         setModifier(entity, TensuraAttributes.MAGIC_COST_MULTIPLIER,
                 mod("magic_cost"), -Config.daVinciMagicCostReduction());
@@ -235,6 +248,35 @@ public class DaVinciSkill extends Skill {
     }
 
     /**
+     * Learning speed scales with Da Vinci's own mastery: the configured
+     * base plus up to {@code learning_speed_mastery_bonus} more at max
+     * mastery (+5 -> +10 by default).
+     */
+    private static double learningSpeedBonus(LivingEntity entity) {
+        double bonus = Config.daVinciLearningSpeedBonus();
+        if (!(entity instanceof Player p)) {
+            return bonus;
+        }
+        return bonus + Config.daVinciLearningSpeedMasteryBonus()
+                * daVinciMasteryFraction(p);
+    }
+
+    private static double daVinciMasteryFraction(Player player) {
+        if (player == null) {
+            return 0.0;
+        }
+        return SkillAPI.getSkillsFrom(player).getSkill(DA_VINCI_ID)
+                .map(inst -> {
+                    int max = inst.getMaxMastery();
+                    if (max <= 0) {
+                        return inst.getMastery() >= 0 ? 1.0 : 0.0;
+                    }
+                    return Math.min(1.0, Math.max(0.0, inst.getMastery() / max));
+                })
+                .orElse(0.0);
+    }
+
+    /**
      * Grand Learning must not accelerate Da Vinci's own mastery — same
      * self-exclusion Prodigy uses for Quick Study.
      */
@@ -254,7 +296,7 @@ public class DaVinciSkill extends Skill {
         return increment;
     }
 
-    private void removePassives(LivingEntity entity) {
+    private static void removePassives(LivingEntity entity) {
         for (ResourceLocation id : MOD_IDS.values()) {
             removeEverywhere(entity, id);
         }

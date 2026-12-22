@@ -65,9 +65,13 @@ public final class DaVinciEvents {
             return dev.architectury.event.EventResult.pass();
         }
         // Da Vinci's own mastery doesn't echo (avoids self-referential
-        // loops and keeps its cadence clean).
-        if (DaVinciSkill.DA_VINCI_ID.equals(instance.getSkillId())
-                || instance.getMastery() < 0 || changeable.get() == null) {
+        // loops and keeps its cadence clean) — but it does refresh the
+        // mastery-scaled passives (Grand Learning bonuses).
+        if (DaVinciSkill.DA_VINCI_ID.equals(instance.getSkillId())) {
+            DaVinciSkill.refreshPassives(player);
+            return dev.architectury.event.EventResult.pass();
+        }
+        if (instance.getMastery() < 0 || changeable.get() == null) {
             return dev.architectury.event.EventResult.pass();
         }
         double delta = changeable.get() - instance.getMastery();
