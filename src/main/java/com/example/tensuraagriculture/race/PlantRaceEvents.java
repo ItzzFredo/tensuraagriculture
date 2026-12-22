@@ -9,6 +9,7 @@ import com.example.tensuraagriculture.TensuraAgriculture;
 
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
+import io.github.manasmods.tensura.block.HipokuteGrass;
 import io.github.manasmods.tensura.data.TensuraTags;
 import io.github.manasmods.tensura.entity.template.subclass.ISubordinate;
 import io.github.manasmods.tensura.registry.attribute.TensuraAttributes;
@@ -32,8 +33,15 @@ import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
+import net.minecraft.world.level.block.BushBlock;
+import net.minecraft.world.level.block.CaveVines;
+import net.minecraft.world.level.block.CocoaBlock;
+import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.NetherWartBlock;
+import net.minecraft.world.level.block.StemBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.resources.ResourceLocation;
@@ -65,6 +73,8 @@ public final class PlantRaceEvents {
         double domainBuildup;  // World Root 0..1 (any-ground stillness)
         int growthBudget;
         long growthReadyAt;
+        BlockPos growthTarget;      // this cycle's growth target
+        long growthTargetCycle;     // growthReadyAt value it was picked under
         long lastRootPulse;    // last world-root mob strike (game time)
         long lastSweep;        // last subordinate sweep (game time)
     }
@@ -517,9 +527,12 @@ public final class PlantRaceEvents {
     }
 
     /**
-     * Finds a real bonemealable block in radius and spends one shared
-     * growth-budget tick on it. The budget is only consumed when a target
-     * exists, so scans over empty ground don't burn the cycle's ticks.
+     * Spends one shared growth-budget tick on this cycle's target. The
+     * target is picked once per budget cycle and reused by every tick in
+     * it — like the Growth Accelerator, which dumps all its ticks on a
+     * single block. Spreading ticks uniformly over every bonemealable in
+     * radius diluted the output below vanilla random-tick rates on any
+     * real farm, so the skill appeared to do nothing.
      */
     private static void verdantGrowthTick(ServerPlayer player, int radius, long now) {
         PassiveState s = STATES.get(player.getUUID());
@@ -529,40 +542,76 @@ public final class PlantRaceEvents {
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
-        BlockPos target = findBonemealable(level, player.blockPosition(), radius);
-        if (target == null || !consumeGrowthTick(player, now)) {
+        BlockPos center = player.blockPosition();
+        if (s.growthTarget == null || s.growthTargetCycle != s.growthReadyAt
+                || !s.growthTarget.closerThan(center, 48)
+                || !isGrowable(level.getBlockState(s.growthTarget))) {
+            s.growthTarget = findBonemealable(level, center, radius);
+            s.growthTargetCycle = s.growthReadyAt;
+            if (s.growthTarget == null) {
+                return;
+            }
+        }
+        if (!consumeGrowthTick(player, now)) {
             return;
         }
-        level.getBlockState(target).randomTick(level, target, level.getRandom());
+        level.getBlockState(s.growthTarget)
+                .randomTick(level, s.growthTarget, level.getRandom());
+    }
+
+    private static boolean isGrowable(BlockState state) {
+        return state.getBlock() instanceof BonemealableBlock
+                && state.isRandomlyTicking();
     }
 
     /**
-     * Uniform-random bonemealable, randomly-ticking block in radius via
-     * reservoir sampling (no candidate list, unbiased). For large radii
-     * the vertical scan is limited — a full 65^3 scan every 2s is too
-     * expensive, and crops live near the surface anyway.
+     * Uniform-random growable block in radius via reservoir sampling (no
+     * candidate list, unbiased). Crop-like blocks (crops, stems, berries,
+     * cacti, vines, Hipokute Grass) are preferred over generic
+     * bonemealables like grass and flowers; falls back to any growable
+     * block when no crop is in range. For large radii the vertical scan
+     * is limited — a full 65^3 scan every 2s is too expensive, and
+     * crops live near the surface anyway.
      */
     private static BlockPos findBonemealable(ServerLevel level, BlockPos center,
             int radius) {
         boolean limitedHeight = radius > 16;
         int dyMin = limitedHeight ? -6 : -radius;
         int dyMax = limitedHeight ? 10 : radius;
-        BlockPos selected = null;
-        int seen = 0;
+        BlockPos cropPick = null;
+        BlockPos anyPick = null;
+        int cropSeen = 0;
+        int anySeen = 0;
         for (int dx = -radius; dx <= radius; dx++) {
             for (int dz = -radius; dz <= radius; dz++) {
                 for (int dy = dyMin; dy <= dyMax; dy++) {
                     BlockPos pos = center.offset(dx, dy, dz);
                     BlockState state = level.getBlockState(pos);
-                    if (state.getBlock() instanceof BonemealableBlock
-                            && state.isRandomlyTicking()
-                            && level.getRandom().nextInt(++seen) == 0) {
-                        selected = pos;
+                    if (!isGrowable(state)) {
+                        continue;
+                    }
+                    if (level.getRandom().nextInt(++anySeen) == 0) {
+                        anyPick = pos;
+                    }
+                    if (isCropLike(state.getBlock())
+                            && level.getRandom().nextInt(++cropSeen) == 0) {
+                        cropPick = pos;
                     }
                 }
             }
         }
-        return selected;
+        return cropPick != null ? cropPick : anyPick;
+    }
+
+    /** Edible/harvestable plants — preferred growth targets over decor. */
+    private static boolean isCropLike(Block block) {
+        return block instanceof CropBlock
+                || block instanceof StemBlock
+                || block instanceof BushBlock
+                || block instanceof CocoaBlock
+                || block instanceof NetherWartBlock
+                || block instanceof CaveVines
+                || block instanceof HipokuteGrass;
     }
 
     // --- World Tree's Light (Yggdrasilian) ---
