@@ -953,6 +953,86 @@ public class Config {
                 .comment("Mastery scaling: extra scan radius at max mastery.")
                 .defineInRange("mastery_radius_bonus", 4, 0, 64);
         BUILDER.pop();
+
+        BUILDER.push("world_tree_light");
+        BUILDER.comment("Yggdrasilian only. Replaces Photosynthesis: rapid")
+                .comment("hunger, health and magicule regen ANYWHERE (no sky")
+                .comment("needed); every amount is doubled in direct sunlight.");
+        plantTreeLightIntervalSeconds = BUILDER
+                .comment("Seconds between effect pulses.")
+                .defineInRange("interval_seconds", 2.0, 0.5, 600.0);
+        plantTreeLightHunger = BUILDER
+                .comment("Food points restored per pulse (x2 in sunlight).")
+                .defineInRange("hunger", 2.0, 0.0, 20.0);
+        plantTreeLightSaturation = BUILDER
+                .comment("Saturation restored per pulse (x2 in sunlight).")
+                .defineInRange("saturation", 1.0, 0.0, 20.0);
+        plantTreeLightHealth = BUILDER
+                .comment("Health restored per pulse (x2 in sunlight).")
+                .defineInRange("health", 1.0, 0.0, 100.0);
+        plantTreeLightMagicule = BUILDER
+                .comment("Magicule restored per pulse (x2 in sunlight).")
+                .defineInRange("magicule", 25.0, 0.0, 1.0E8);
+        plantTreeLightSunlightMultiplier = BUILDER
+                .comment("Multiplier applied to all restores in direct")
+                .comment("sunlight (2.0 = doubled).")
+                .defineInRange("sunlight_multiplier", 2.0, 1.0, 100.0);
+        plantTreeLightMasteryBonus = BUILDER
+                .comment("Mastery scaling: all restore amounts are multiplied")
+                .comment("by 1 + mastery_fraction * bonus.")
+                .defineInRange("mastery_bonus", 1.0, 0.0, 100.0);
+        BUILDER.pop();
+
+        BUILDER.push("world_root");
+        BUILDER.comment("Yggdrasilian only. After standing still on ANY")
+                .comment("ground for form_seconds a domain forms: damage")
+                .comment("reduction (builds to max_reduction), knockback")
+                .comment("immunity, hostile mobs slowed and struck by roots")
+                .comment("(damage scales with current EP), faster crops.")
+                .comment("Small steps don't break it; it fades on walking.");
+        plantRootFormSeconds = BUILDER
+                .comment("Seconds of stillness to fully form the domain.")
+                .defineInRange("form_seconds", 3.0, 0.5, 600.0);
+        plantRootDecaySeconds = BUILDER
+                .comment("Seconds for the domain to fully fade once moving.")
+                .defineInRange("decay_seconds", 3.0, 0.5, 600.0);
+        plantRootRadius = BUILDER
+                .comment("Domain radius in blocks.")
+                .defineInRange("radius", 32, 4, 256);
+        plantRootMaxReduction = BUILDER
+                .comment("Maximum damage reduction at full domain (0.8 =")
+                .comment("take 20% damage). Stacks under the shared")
+                .comment("max_damage_reduction cap.")
+                .defineInRange("max_reduction", 0.8, 0.0, 0.95);
+        plantRootPulseSeconds = BUILDER
+                .comment("Seconds between root strikes on hostiles.")
+                .defineInRange("pulse_seconds", 2.0, 0.5, 600.0);
+        plantRootDamageEpFactor = BUILDER
+                .comment("Root damage = current EP x this factor, capped by")
+                .comment("damage_cap. EP is magicule + aura.")
+                .defineInRange("damage_ep_factor", 0.0005, 0.0, 1.0);
+        plantRootDamageCap = BUILDER
+                .comment("Maximum damage per root strike.")
+                .defineInRange("damage_cap", 500.0, 0.0, 1.0E7);
+        plantRootSlowSeconds = BUILDER
+                .comment("Seconds of Slowness applied to hostiles in the")
+                .comment("domain per pulse.")
+                .defineInRange("slow_seconds", 3.0, 0.0, 600.0);
+        plantRootMasteryBonus = BUILDER
+                .comment("Mastery scaling: damage reduction and root")
+                .comment("damage are multiplied by 1 + frac * bonus.")
+                .defineInRange("mastery_bonus", 0.5, 0.0, 100.0);
+        BUILDER.pop();
+
+        BUILDER.push("one_and_only");
+        BUILDER.comment("Yggdrasilian only. Immunity to harmful status")
+                .comment("effects (poison, paralysis and similar), seed")
+                .comment("revival on death, and no naming/keeping")
+                .comment("subordinates (see plant_race.subordinate_restriction).");
+        plantOneOnlyRevivalSeconds = BUILDER
+                .comment("Seed revival cooldown in seconds (10 min).")
+                .defineInRange("revival_cooldown_seconds", 600.0, 1.0, 86400.0);
+        BUILDER.pop();
         BUILDER.pop(); // skills
 
         BUILDER.push("evolution");
@@ -1108,6 +1188,23 @@ public class Config {
     private static ModConfigSpec.DoubleValue plantRootsRegen;
     private static ModConfigSpec.IntValue plantVerdantRadius;
     private static ModConfigSpec.IntValue plantVerdantMasteryRadiusBonus;
+    private static ModConfigSpec.DoubleValue plantTreeLightIntervalSeconds;
+    private static ModConfigSpec.DoubleValue plantTreeLightHunger;
+    private static ModConfigSpec.DoubleValue plantTreeLightSaturation;
+    private static ModConfigSpec.DoubleValue plantTreeLightHealth;
+    private static ModConfigSpec.DoubleValue plantTreeLightMagicule;
+    private static ModConfigSpec.DoubleValue plantTreeLightSunlightMultiplier;
+    private static ModConfigSpec.DoubleValue plantTreeLightMasteryBonus;
+    private static ModConfigSpec.DoubleValue plantRootFormSeconds;
+    private static ModConfigSpec.DoubleValue plantRootDecaySeconds;
+    private static ModConfigSpec.IntValue plantRootRadius;
+    private static ModConfigSpec.DoubleValue plantRootMaxReduction;
+    private static ModConfigSpec.DoubleValue plantRootPulseSeconds;
+    private static ModConfigSpec.DoubleValue plantRootDamageEpFactor;
+    private static ModConfigSpec.DoubleValue plantRootDamageCap;
+    private static ModConfigSpec.DoubleValue plantRootSlowSeconds;
+    private static ModConfigSpec.DoubleValue plantRootMasteryBonus;
+    private static ModConfigSpec.DoubleValue plantOneOnlyRevivalSeconds;
 
     /**
      * Race objects are constructed during RegisterEvent, before COMMON
@@ -1367,6 +1464,35 @@ public class Config {
     }
     public static int plantVerdantRadius() { return plantVerdantRadius.get(); }
     public static int plantVerdantMasteryRadiusBonus() { return plantVerdantMasteryRadiusBonus.get(); }
+    public static int plantTreeLightIntervalTicks() {
+        return (int) Math.round(plantTreeLightIntervalSeconds.get() * 20);
+    }
+    public static int plantTreeLightHunger() { return (int) Math.round(plantTreeLightHunger.get()); }
+    public static float plantTreeLightSaturation() { return plantTreeLightSaturation.get().floatValue(); }
+    public static float plantTreeLightHealth() { return plantTreeLightHealth.get().floatValue(); }
+    public static double plantTreeLightMagicule() { return plantTreeLightMagicule.get(); }
+    public static double plantTreeLightSunlightMultiplier() { return plantTreeLightSunlightMultiplier.get(); }
+    public static double plantTreeLightMasteryBonus() { return plantTreeLightMasteryBonus.get(); }
+    public static int plantRootFormTicks() {
+        return (int) Math.round(plantRootFormSeconds.get() * 20);
+    }
+    public static int plantRootDecayTicks() {
+        return (int) Math.round(plantRootDecaySeconds.get() * 20);
+    }
+    public static int plantRootRadius() { return plantRootRadius.get(); }
+    public static double plantRootMaxReduction() { return plantRootMaxReduction.get(); }
+    public static int plantRootPulseTicks() {
+        return (int) Math.round(plantRootPulseSeconds.get() * 20);
+    }
+    public static double plantRootDamageEpFactor() { return plantRootDamageEpFactor.get(); }
+    public static double plantRootDamageCap() { return plantRootDamageCap.get(); }
+    public static int plantRootSlowTicks() {
+        return (int) Math.round(plantRootSlowSeconds.get() * 20);
+    }
+    public static double plantRootMasteryBonus() { return plantRootMasteryBonus.get(); }
+    public static long plantOneOnlyRevivalCooldownTicks() {
+        return (long) Math.round(plantOneOnlyRevivalSeconds.get() * 20);
+    }
 
     /**
      * Raw toggle behind a feature key (ignores cross-feature dependencies

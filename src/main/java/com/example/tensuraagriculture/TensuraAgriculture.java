@@ -101,6 +101,16 @@ public class TensuraAgriculture {
                     .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onIncomingDamage);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onPlayerLoggedOut);
+            // Yggdrasilian kit: World Root knockback immunity, One and
+            // Only effect immunity + seed revival, subordinate naming ban.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onKnockBack);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onMobEffectApplicable);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onPlayerDeath);
+            io.github.manasmods.tensura.event.TensuraEntityEvents.NAMING_EVENT.register(
+                    com.example.tensuraagriculture.race.PlantRaceEvents::onNamingAttempt);
             com.example.tensuraagriculture.network.ProdigyNetwork.register(modEventBus);
             // Talent-tree node definitions: datapack JSON, reloadable.
             // AddReloadListenerEvent is a game event — it goes on the

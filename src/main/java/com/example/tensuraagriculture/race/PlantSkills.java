@@ -29,6 +29,12 @@ public final class PlantSkills {
             id("plant_deep_roots");
     public static final ResourceLocation VERDANT_TOUCH_ID =
             id("plant_verdant_touch");
+    public static final ResourceLocation WORLD_TREE_LIGHT_ID =
+            id("plant_world_tree_light");
+    public static final ResourceLocation WORLD_ROOT_ID =
+            id("plant_world_root");
+    public static final ResourceLocation ONE_AND_ONLY_ID =
+            id("plant_one_and_only");
 
     private static final Map<ResourceLocation, RegistrySupplier<ManasSkill>> SUPPLIERS =
             new HashMap<>();
@@ -38,6 +44,9 @@ public final class PlantSkills {
         register(BARK_SKIN_ID);
         register(DEEP_ROOTS_ID);
         register(VERDANT_TOUCH_ID);
+        register(WORLD_TREE_LIGHT_ID);
+        register(WORLD_ROOT_ID);
+        register(ONE_AND_ONLY_ID);
     }
 
     private static void register(ResourceLocation id) {
@@ -76,6 +85,11 @@ public final class PlantSkills {
         }
         if (stage.index() >= PlantStage.ELDER_TREANT.index()) {
             add(skills, VERDANT_TOUCH_ID);
+        }
+        if (stage == PlantStage.YGGDRASILIAN) {
+            add(skills, WORLD_TREE_LIGHT_ID);
+            add(skills, WORLD_ROOT_ID);
+            add(skills, ONE_AND_ONLY_ID);
         }
         return skills;
     }

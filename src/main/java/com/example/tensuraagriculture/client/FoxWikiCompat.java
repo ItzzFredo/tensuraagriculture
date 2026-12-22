@@ -111,6 +111,12 @@ public final class FoxWikiCompat {
                 "plant_deep_roots");
         put(merged, com.example.tensuraagriculture.race.PlantSkills.VERDANT_TOUCH_ID,
                 "plant_verdant_touch");
+        put(merged, com.example.tensuraagriculture.race.PlantSkills.WORLD_TREE_LIGHT_ID,
+                "plant_world_tree_light");
+        put(merged, com.example.tensuraagriculture.race.PlantSkills.WORLD_ROOT_ID,
+                "plant_world_root");
+        put(merged, com.example.tensuraagriculture.race.PlantSkills.ONE_AND_ONLY_ID,
+                "plant_one_and_only");
         entriesField.set(null, merged);
         if (!injected) {
             injected = true;
@@ -132,7 +138,13 @@ public final class FoxWikiCompat {
                 && entries.containsKey(com.example.tensuraagriculture.race.PlantSkills
                         .DEEP_ROOTS_ID.toString())
                 && entries.containsKey(com.example.tensuraagriculture.race.PlantSkills
-                        .VERDANT_TOUCH_ID.toString());
+                        .VERDANT_TOUCH_ID.toString())
+                && entries.containsKey(com.example.tensuraagriculture.race.PlantSkills
+                        .WORLD_TREE_LIGHT_ID.toString())
+                && entries.containsKey(com.example.tensuraagriculture.race.PlantSkills
+                        .WORLD_ROOT_ID.toString())
+                && entries.containsKey(com.example.tensuraagriculture.race.PlantSkills
+                        .ONE_AND_ONLY_ID.toString());
     }
 
     private static void put(Map<String, Object> entries, ResourceLocation skillId, String path)

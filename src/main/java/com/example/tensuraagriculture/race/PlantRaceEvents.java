@@ -9,7 +9,9 @@ import com.example.tensuraagriculture.Config;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import io.github.manasmods.tensura.data.TensuraTags;
+import io.github.manasmods.tensura.entity.template.subclass.ISubordinate;
 import io.github.manasmods.tensura.registry.attribute.TensuraAttributes;
+import io.github.manasmods.tensura.registry.effect.TensuraMobEffects;
 import io.github.manasmods.tensura.storage.TensuraStorages;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -18,6 +20,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.Level;
@@ -25,7 +33,10 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
@@ -43,9 +54,12 @@ public final class PlantRaceEvents {
     /** Per-player passive state (stillness buildup, growth budget). */
     private static final class PassiveState {
         int tick;
-        double rootsBuildup; // 0..1
+        double rootsBuildup;   // Deep Roots 0..1 (soil stillness)
+        double domainBuildup;  // World Root 0..1 (any-ground stillness)
         int growthBudget;
         long growthReadyAt;
+        long lastRootPulse;    // last world-root mob strike (game time)
+        long lastSweep;        // last subordinate sweep (game time)
     }
 
     private static final Map<UUID, PassiveState> STATES = new HashMap<>();
@@ -100,6 +114,37 @@ public final class PlantRaceEvents {
                 verdantRandomTick(player);
             }
         }
+
+        // --- Yggdrasilian kit ---
+        if (stage == PlantStage.YGGDRASILIAN) {
+            // World Tree's Light: replaces Photosynthesis — regen anywhere,
+            // doubled in sunlight.
+            if (Config.plantSkillEnabled("world_tree_light")
+                    && skillToggled(player, PlantSkills.WORLD_TREE_LIGHT_ID)
+                    && s.tick % Config.plantTreeLightIntervalTicks() == 0) {
+                treeLightPulse(player,
+                        masteryScale(player, PlantSkills.WORLD_TREE_LIGHT_ID,
+                                Config.plantTreeLightMasteryBonus()));
+            }
+
+            // World Root: domain forms after stillness on any ground.
+            if (Config.plantSkillEnabled("world_root")
+                    && skillToggled(player, PlantSkills.WORLD_ROOT_ID)) {
+                updateDomain(player, s);
+                if (s.domainBuildup > 0) {
+                    worldRootTick(player, s, now);
+                }
+            }
+
+            // One and Only: periodic sweep releasing owned subordinates.
+            if (Config.plantSkillEnabled("one_and_only")
+                    && Config.plantRaceSubordinateRestriction()
+                    && skillToggled(player, PlantSkills.ONE_AND_ONLY_ID)
+                    && now - s.lastSweep >= 20) {
+                s.lastSweep = now;
+                releaseSubordinates(player);
+            }
+        }
     }
 
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
@@ -123,8 +168,8 @@ public final class PlantRaceEvents {
             amount *= (float) (1.0 + Config.plantRaceFireVulnerability());
         }
 
-        // Bark Skin (physical) + Deep Roots (all damage), combined under
-        // the shared cap. World Root joins this calculation in Phase 3.
+        // Bark Skin (physical) + Deep Roots + World Root (all damage),
+        // combined under the shared cap.
         double multiplier = combinedDamageMultiplier(player, stage, source);
         if (multiplier < 1.0) {
             amount *= (float) multiplier;
@@ -138,10 +183,83 @@ public final class PlantRaceEvents {
         }
     }
 
+    /** World Root: knockback immunity while the domain is up. */
+    public static void onKnockBack(LivingKnockBackEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !enabled()) {
+            return;
+        }
+        if (PlantRaces.stageOf(player) != PlantStage.YGGDRASILIAN) {
+            return;
+        }
+        PassiveState s = STATES.get(player.getUUID());
+        if (s != null && s.domainBuildup > 0
+                && Config.plantSkillEnabled("world_root")
+                && skillToggled(player, PlantSkills.WORLD_ROOT_ID)) {
+            event.setCanceled(true);
+        }
+    }
+
+    /** One and Only: immunity to poison/paralysis and similar effects. */
+    public static void onMobEffectApplicable(MobEffectEvent.Applicable event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !enabled()) {
+            return;
+        }
+        if (PlantRaces.stageOf(player) != PlantStage.YGGDRASILIAN
+                || !Config.plantSkillEnabled("one_and_only")
+                || !skillToggled(player, PlantSkills.ONE_AND_ONLY_ID)) {
+            return;
+        }
+        MobEffect effect = event.getEffectInstance().getEffect().value();
+        if (isHarmfulEffect(effect)) {
+            event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
+        }
+    }
+
+    /**
+     * One and Only: seed revival — cancel death once per cooldown,
+     * return at full health. Skips /kill, void and creative/spectator.
+     */
+    public static void onPlayerDeath(LivingDeathEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !enabled()) {
+            return;
+        }
+        if (PlantRaces.stageOf(player) != PlantStage.YGGDRASILIAN
+                || !Config.plantSkillEnabled("one_and_only")
+                || !skillToggled(player, PlantSkills.ONE_AND_ONLY_ID)) {
+            return;
+        }
+        if (player.isCreative() || player.isSpectator()) {
+            return;
+        }
+        DamageSource source = event.getSource();
+        // /kill and void damage must never trigger revival.
+        if (source.typeHolder().is(net.minecraft.world.damagesource.DamageTypes.GENERIC_KILL)
+                || source.typeHolder().is(net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD)) {
+            return;
+        }
+        long now = player.level().getGameTime();
+        if (now < PlantRaceData.revivalReadyAt(player)) {
+            return;
+        }
+        event.setCanceled(true);
+        player.setHealth(player.getMaxHealth());
+        player.removeAllEffects();
+        PlantRaceData.setRevivalReadyAt(player,
+                now + Config.plantOneOnlyRevivalCooldownTicks());
+        player.sendSystemMessage(Component.translatable(
+                "tensuraagriculture.plant_race.seed_revival"));
+    }
+
     /** Called from PlantRace.onRaceEvolution when a player becomes Yggdrasilian. */
     public static void onBecameYggdrasilian(Player player) {
         player.sendSystemMessage(Component.translatable(
                 "tensuraagriculture.plant_race.yggdrasilian_evolved"));
+        // One and Only: evolving releases all owned subordinates.
+        if (player instanceof ServerPlayer serverPlayer
+                && Config.plantSkillEnabled("one_and_only")
+                && Config.plantRaceSubordinateRestriction()) {
+            releaseSubordinates(serverPlayer);
+        }
     }
 
     /** Gate shared by every plant race feature. */
@@ -232,9 +350,9 @@ public final class PlantRaceEvents {
 
     /**
      * Combined damage multiplier for plant race DR sources. Bark Skin
-     * applies to physical hits only; Deep Roots applies to everything.
-     * World Root's factor is added here in Phase 3. The combined
-     * reduction is clamped to plant_race.max_damage_reduction.
+     * applies to physical hits only; Deep Roots and World Root apply to
+     * everything. The combined reduction is clamped to
+     * plant_race.max_damage_reduction.
      */
     static double combinedDamageMultiplier(ServerPlayer player, PlantStage stage,
             DamageSource source) {
@@ -257,7 +375,18 @@ public final class PlantRaceEvents {
                                 Config.plantDeepRootsMasteryBonus());
             }
         }
-        double remaining = (1.0 - bark) * (1.0 - roots);
+        double domain = 0.0;
+        if (stage == PlantStage.YGGDRASILIAN
+                && Config.plantSkillEnabled("world_root")
+                && skillToggled(player, PlantSkills.WORLD_ROOT_ID)) {
+            PassiveState s = STATES.get(player.getUUID());
+            if (s != null && s.domainBuildup > 0) {
+                domain = Config.plantRootMaxReduction() * s.domainBuildup
+                        * masteryScale(player, PlantSkills.WORLD_ROOT_ID,
+                                Config.plantRootMasteryBonus());
+            }
+        }
+        double remaining = (1.0 - bark) * (1.0 - roots) * (1.0 - domain);
         double floor = 1.0 - Config.plantRaceMaxDamageReduction();
         return Math.max(remaining, floor);
     }
@@ -294,12 +423,15 @@ public final class PlantRaceEvents {
 
     /** Applies one random growth tick to a random bonemealable block in radius. */
     private static void verdantRandomTick(ServerPlayer player) {
+        verdantRandomTick(player, Config.plantVerdantRadius()
+                + (int) Math.round(masteryFraction(player, PlantSkills.VERDANT_TOUCH_ID)
+                        * Config.plantVerdantMasteryRadiusBonus()));
+    }
+
+    private static void verdantRandomTick(ServerPlayer player, int radius) {
         if (!(player.level() instanceof ServerLevel level)) {
             return;
         }
-        int radius = Config.plantVerdantRadius()
-                + (int) Math.round(masteryFraction(player, PlantSkills.VERDANT_TOUCH_ID)
-                        * Config.plantVerdantMasteryRadiusBonus());
         BlockPos center = player.blockPosition();
         for (int attempt = 0; attempt < 24; attempt++) {
             BlockPos pos = center.offset(
@@ -312,5 +444,150 @@ public final class PlantRaceEvents {
                 return;
             }
         }
+    }
+
+    // --- World Tree's Light (Yggdrasilian) ---
+
+    private static void treeLightPulse(ServerPlayer player, double scale) {
+        Level level = player.level();
+        BlockPos pos = player.blockPosition();
+        double sunlight = level.canSeeSky(pos) && level.isDay()
+                ? Config.plantTreeLightSunlightMultiplier() : 1.0;
+        double mult = scale * sunlight;
+        int hunger = (int) Math.round(Config.plantTreeLightHunger() * mult);
+        if (hunger > 0) {
+            FoodData food = player.getFoodData();
+            food.eat(hunger, Config.plantTreeLightSaturation() * (float) mult);
+        }
+        float health = Config.plantTreeLightHealth() * (float) mult;
+        if (health > 0 && player.getHealth() < player.getMaxHealth()) {
+            player.heal(health);
+        }
+        double magicule = Config.plantTreeLightMagicule() * mult;
+        if (magicule > 0) {
+            var existence = TensuraStorages.getExistenceFrom(player);
+            double max = player.getAttributeValue(TensuraAttributes.MAX_MAGICULE);
+            existence.setMagicule(Math.min(max, existence.getMagicule() + magicule));
+        }
+    }
+
+    // --- World Root (Yggdrasilian domain) ---
+
+    /** Stillness buildup on ANY ground; small steps don't break it. */
+    private static void updateDomain(ServerPlayer player, PassiveState s) {
+        boolean still = player.onGround()
+                && player.getDeltaMovement().horizontalDistanceSqr() < 0.0025;
+        if (still) {
+            s.domainBuildup = Math.min(1.0,
+                    s.domainBuildup + 1.0 / Config.plantRootFormTicks());
+        } else {
+            s.domainBuildup = Math.max(0.0,
+                    s.domainBuildup - 1.0 / Config.plantRootDecayTicks());
+        }
+    }
+
+    /**
+     * While the domain is up: periodic root strikes on hostiles in
+     * radius (damage scales with current EP) and faster crops through
+     * the shared growth budget.
+     */
+    private static void worldRootTick(ServerPlayer player, PassiveState s, long now) {
+        if (!(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        int radius = Config.plantRootRadius();
+        double scale = masteryScale(player, PlantSkills.WORLD_ROOT_ID,
+                Config.plantRootMasteryBonus());
+        if (now - s.lastRootPulse >= Config.plantRootPulseTicks()) {
+            s.lastRootPulse = now;
+            rootStrikePulse(player, level, radius, scale);
+        }
+        // Crops inside the domain draw from the same shared budget as
+        // Verdant Touch — combined output stays under the GA cap.
+        int interval = growthIntervalTicks();
+        int multiplier = Math.max(1, Config.growthAcceleratorGrowthMultiplier());
+        int spread = Math.max(1, interval / multiplier);
+        if (s.tick % spread == 0 && consumeGrowthTick(player, now)) {
+            verdantRandomTick(player, radius);
+        }
+    }
+
+    private static void rootStrikePulse(ServerPlayer player, ServerLevel level,
+            int radius, double scale) {
+        var existence = TensuraStorages.getExistenceFrom(player);
+        double ep = existence.getMagicule() + existence.getAura();
+        double damage = Math.min(Config.plantRootDamageCap(),
+                ep * Config.plantRootDamageEpFactor() * scale);
+        if (damage <= 0) {
+            return;
+        }
+        int slowTicks = Config.plantRootSlowTicks();
+        var box = player.getBoundingBox().inflate(radius);
+        for (Entity e : level.getEntities(player, box,
+                ent -> ent instanceof Enemy && ent instanceof LivingEntity
+                        && ent.isAlive())) {
+            LivingEntity mob = (LivingEntity) e;
+            mob.hurt(player.damageSources().playerAttack(player), (float) damage);
+            if (slowTicks > 0) {
+                mob.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,
+                        slowTicks, 0, false, false));
+            }
+        }
+    }
+
+    // --- One and Only: subordinates ---
+
+    /** Releases every entity whose owner UUID is this player. */
+    private static void releaseSubordinates(ServerPlayer player) {
+        if (!(player.level() instanceof ServerLevel level)) {
+            return;
+        }
+        UUID owner = player.getUUID();
+        for (Entity e : level.getAllEntities()) {
+            if (e instanceof ISubordinate sub && owner.equals(sub.getOwnerUUID())) {
+                sub.resetOwner(null); // untames and clears the owner link
+            }
+        }
+    }
+
+    /**
+     * NAMING_EVENT handler: a Yggdrasilian cannot name non-player
+     * entities (naming is the main path to gaining subordinates; the
+     * sweeper above catches dominate/summon/mind-control paths).
+     * Registered on Tensura's architectury event from the mod class.
+     */
+    public static dev.architectury.event.EventResult onNamingAttempt(
+            LivingEntity target, Player player,
+            io.github.manasmods.manascore.network.api.util.Changeable<Double> a,
+            io.github.manasmods.manascore.network.api.util.Changeable<Double> b,
+            io.github.manasmods.manascore.network.api.util.Changeable<
+                    io.github.manasmods.tensura.network.c2s.RequestNamingMenuPacket.NamingType> c,
+            io.github.manasmods.manascore.network.api.util.Changeable<String> d) {
+        if (player instanceof ServerPlayer serverPlayer
+                && !(target instanceof Player)
+                && enabled()
+                && PlantRaces.stageOf(serverPlayer) == PlantStage.YGGDRASILIAN
+                && Config.plantSkillEnabled("one_and_only")
+                && Config.plantRaceSubordinateRestriction()
+                && skillToggled(serverPlayer, PlantSkills.ONE_AND_ONLY_ID)) {
+            return dev.architectury.event.EventResult.interruptFalse();
+        }
+        return dev.architectury.event.EventResult.pass();
+    }
+
+    /** Effects One and Only grants immunity to (poison, paralysis, similar). */
+    private static boolean isHarmfulEffect(MobEffect effect) {
+        return effect == MobEffects.POISON
+                || effect == MobEffects.WITHER
+                || effect == TensuraMobEffects.PARALYSIS.get()
+                || effect == TensuraMobEffects.PETRIFICATION.get()
+                || effect == TensuraMobEffects.FEAR.get()
+                || effect == TensuraMobEffects.INSANITY.get()
+                || effect == TensuraMobEffects.SILENCE.get()
+                || effect == TensuraMobEffects.WEBBED.get()
+                || effect == TensuraMobEffects.INFECTION.get()
+                || effect == TensuraMobEffects.FATAL_POISON.get()
+                || effect == TensuraMobEffects.MAGICULE_POISON.get()
+                || effect == TensuraMobEffects.CURSE.get();
     }
 }
