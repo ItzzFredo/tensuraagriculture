@@ -14,13 +14,11 @@ import net.minecraft.world.entity.player.Player;
 public final class ClientStatAccess {
     private ClientStatAccess() {}
 
-    private static final ResourceLocation SOLO_TRIAL_STAT =
-            ResourceLocation.fromNamespaceAndPath("tensuraagriculture", "solo_trial");
-
     /** Value of the solo-trial custom stat for the local player; 0 otherwise. */
     public static int soloTrialValue(Player player) {
         if (player instanceof LocalPlayer local) {
-            Stat<ResourceLocation> stat = Stats.CUSTOM.get(SOLO_TRIAL_STAT);
+            Stat<ResourceLocation> stat = Stats.CUSTOM.get(
+                    com.example.tensuraagriculture.race.PlantRaceData.SOLO_TRIAL_STAT);
             return local.getStats().getValue(stat);
         }
         return 0;

@@ -20,7 +20,13 @@ public final class PlantRaceData {
     private static final String DATA_KEY = "tensuraagriculture:plant_race";
     private static final String SOLO_TRIAL = "solo_trial";
     private static final String REVIVAL_READY_AT = "revival_ready_at";
-    private static final ResourceLocation SOLO_TRIAL_STAT =
+    /**
+     * Canonical custom-stat id. Must be the SAME instance registered in
+     * CUSTOM_STAT and passed to Stats.CUSTOM.get() — registry value
+     * lookups are identity-based (IdentityHashMap), so a second
+     * ResourceLocation with equal text would NPE in Stat.buildName.
+     */
+    public static final ResourceLocation SOLO_TRIAL_STAT =
             ResourceLocation.fromNamespaceAndPath("tensuraagriculture", "solo_trial");
 
     private PlantRaceData() {}

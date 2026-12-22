@@ -67,9 +67,10 @@ public class TensuraAgriculture {
                     .<net.minecraft.resources.ResourceLocation>create(
                             net.minecraft.core.registries.Registries.CUSTOM_STAT,
                             TensuraAgriculture.MODID);
+            // Must register the canonical instance from PlantRaceData —
+            // CUSTOM_STAT value lookups are identity-based.
             customStats.register("solo_trial",
-                    () -> net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
-                            TensuraAgriculture.MODID, "solo_trial"));
+                    () -> com.example.tensuraagriculture.race.PlantRaceData.SOLO_TRIAL_STAT);
             customStats.register(modEventBus);
             com.example.tensuraagriculture.race.PlantRaces.register();
             com.example.tensuraagriculture.race.PlantSkills.register();
