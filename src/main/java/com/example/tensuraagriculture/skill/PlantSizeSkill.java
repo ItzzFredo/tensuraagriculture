@@ -72,6 +72,31 @@ public class PlantSizeSkill extends Skill {
         return 0.0;
     }
 
+    /**
+     * The mode label doubles as the size readout: while the adjust
+     * session is active it shows the live multiplier ("x0.75") instead
+     * of a static mode name.
+     */
+    @Override
+    public net.minecraft.network.chat.Component getModeName(ManasSkillInstance instance, int mode) {
+        var owner = instance.hasOwningStorage() ? instance.getOwningStorage().getOwner() : null;
+        if (owner instanceof net.minecraft.world.entity.player.Player player) {
+            boolean client = player.level().isClientSide();
+            boolean adjusting = client
+                    ? com.example.tensuraagriculture.client.PlantSizeClientState.isAdjusting()
+                    : PlantSizeData.isAdjusting(player);
+            if (adjusting) {
+                double scale = client
+                        ? com.example.tensuraagriculture.client.PlantSizeClientState.scale()
+                        : PlantSizeData.getScaleMultiplier(player);
+                return net.minecraft.network.chat.Component.literal(
+                        String.format(java.util.Locale.ROOT, "x%.2f", scale));
+            }
+        }
+        return net.minecraft.network.chat.Component.translatable(
+                "tensuraagriculture.skill.plant_size.mode.default");
+    }
+
     /** Press: enter adjust mode — scroll adjusts until the key is released. */
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity,
