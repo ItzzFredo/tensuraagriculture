@@ -70,8 +70,6 @@ public final class PlantSizeData {
     public static void beginAdjust(ServerPlayer player) {
         ADJUSTING.put(player.getUUID(), player.level().getGameTime());
         PlantSizeNetwork.sendState(player, true, getScaleMultiplier(player));
-        player.sendSystemMessage(net.minecraft.network.chat.Component
-                .translatable("tensuraagriculture.plant_race.size_adjusting"));
     }
 
     public static void endAdjust(ServerPlayer player) {
