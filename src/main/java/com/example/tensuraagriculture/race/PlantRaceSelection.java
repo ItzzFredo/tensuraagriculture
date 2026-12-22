@@ -10,9 +10,14 @@ import io.github.manasmods.tensura.config.ReincarnationConfig;
 
 /**
  * Injects Sproutling into Tensura's starting race selection
- * (config/tensura/reincarnation_config.toml lists). The lists are read
- * live every time the race menu builds its pool, so appending in memory
- * on server start is enough — the file itself is never modified.
+ * (config/tensura/reincarnation_config.toml lists).
+ *
+ * ManasCore re-loads ReincarnationConfig from disk on every config sync
+ * (player join) and on every getConfigSyncData() call, which rebuilds the
+ * list fields from the file — wiping any in-memory-only mutation. The
+ * injection therefore has to be persisted: when the field lists change we
+ * call {@link ReincarnationConfig#save()} so the toml itself gains (or
+ * loses) the entry, and every later load()/sync keeps it.
  *
  * Only the world-start pools (startingRaces + randomRaces) are touched;
  * the Reincarnation-magic pools stay vanilla.
@@ -29,41 +34,40 @@ public final class PlantRaceSelection {
     /** Call on ServerStarted — configs are loaded by then. Idempotent. */
     public static void inject() {
         try {
-            ReincarnationConfig.Races races =
-                    ((ReincarnationConfig) ConfigRegistry.getConfig(ReincarnationConfig.class))
-                            .Races;
+            ReincarnationConfig cfg =
+                    (ReincarnationConfig) ConfigRegistry.getConfig(ReincarnationConfig.class);
+            ReincarnationConfig.Races races = cfg.Races;
             if (races == null) {
                 TensuraAgriculture.LOGGER.warn("Plant race selection: ReincarnationConfig.Races is null");
                 return;
             }
-            boolean resolves = io.github.manasmods.manascore.race.api.RaceAPI.getRaceRegistry()
-                    .get(net.minecraft.resources.ResourceLocation.parse(SPROUTLING_ID)) != null;
-            TensuraAgriculture.LOGGER.info(
-                    "Plant race selection: sproutling resolves={} starting={} random={}",
-                    resolves,
-                    races.startingRaces == null ? "null" : races.startingRaces.size(),
-                    races.randomRaces == null ? "null" : races.randomRaces.size());
-            update(races.startingRaces);
-            update(races.randomRaces);
-            TensuraAgriculture.LOGGER.info(
-                    "Plant race selection: after inject starting={} random={}",
-                    races.startingRaces == null ? "null" : races.startingRaces,
-                    races.randomRaces == null ? "null" : races.randomRaces);
+            boolean changed = update(races.startingRaces);
+            changed |= update(races.randomRaces);
+            if (changed) {
+                // Persist so ManasCore's load()/config-sync can't wipe it.
+                cfg.save();
+                TensuraAgriculture.LOGGER.info(
+                        "Plant race selection: saved sproutling={} into reincarnation_config.toml",
+                        Config.plantRaceEnabled());
+            }
         } catch (Throwable t) {
             TensuraAgriculture.LOGGER.warn("Plant race selection injection failed", t);
         }
     }
 
-    private static void update(List<String> list) {
+    /** @return true if the list was modified */
+    private static boolean update(List<String> list) {
         if (list == null) {
-            return;
+            return false;
         }
         if (Config.plantRaceEnabled()) {
             if (!list.contains(SPROUTLING_ID)) {
                 list.add(Math.min(INSERT_INDEX, list.size()), SPROUTLING_ID);
+                return true;
             }
         } else {
-            list.removeIf(SPROUTLING_ID::equals);
+            return list.removeIf(SPROUTLING_ID::equals);
         }
+        return false;
     }
 }
