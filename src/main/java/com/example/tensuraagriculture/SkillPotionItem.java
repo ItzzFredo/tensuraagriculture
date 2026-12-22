@@ -273,7 +273,9 @@ public class SkillPotionItem extends Item {
 
     private boolean applySpirit(Player player) {
         RandomSource random = player.getRandom();
-        List<Element> elements = Element.getCommonElemental();
+        // All spirit-capable elementals: the five common elements plus the
+        // hero elements (darkness, light). Holy/unidentified have no spirits.
+        List<Element> elements = Element.getCommandSuggestElemental();
         if (elements.isEmpty()) {
             player.displayClientMessage(Component.translatable(
                     "tensuraagriculture.skill_potion.spirit_failed"), true);
