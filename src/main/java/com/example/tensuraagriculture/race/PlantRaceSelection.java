@@ -19,6 +19,10 @@ import io.github.manasmods.tensura.config.ReincarnationConfig;
  */
 public final class PlantRaceSelection {
     private static final String SPROUTLING_ID = "tensuraagriculture:sproutling";
+    // Insert after the five classic starters (human..beastfolk) so Sproutling
+    // shows early in the one-at-a-time carousel without becoming the
+    // default pre-selected race at index 0.
+    private static final int INSERT_INDEX = 5;
 
     private PlantRaceSelection() {}
 
@@ -56,7 +60,7 @@ public final class PlantRaceSelection {
         }
         if (Config.plantRaceEnabled()) {
             if (!list.contains(SPROUTLING_ID)) {
-                list.add(SPROUTLING_ID);
+                list.add(Math.min(INSERT_INDEX, list.size()), SPROUTLING_ID);
             }
         } else {
             list.removeIf(SPROUTLING_ID::equals);
