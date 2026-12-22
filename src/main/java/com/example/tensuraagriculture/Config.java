@@ -948,16 +948,30 @@ public class Config {
         BUILDER.pop();
 
         BUILDER.push("verdant_touch");
-        BUILDER.comment("Stages 4+. Nearby bonemealable blocks get random growth")
-                .comment("ticks. Output shares ONE per-player budget with World")
-                .comment("Root: growth_accelerator.growth_multiplier ticks per")
-                .comment("growth_accelerator.tick_seconds cycle, combined cap.");
+        BUILDER.comment("Stages 4+. Each growth cycle picks one crop near")
+                .comment("the player and lands the cycle's growth ticks on")
+                .comment("it (crop-like blocks preferred). Output shares ONE")
+                .comment("per-player budget with World Root: growth_ticks per")
+                .comment("growth_accelerator.tick_seconds cycle, scaling with")
+                .comment("skill mastery.");
         plantVerdantRadius = BUILDER
                 .comment("Radius around the player scanned for crops.")
                 .defineInRange("radius", 8, 1, 32);
         plantVerdantMasteryRadiusBonus = BUILDER
                 .comment("Mastery scaling: extra scan radius at max mastery.")
                 .defineInRange("mastery_radius_bonus", 4, 0, 64);
+        plantVerdantGrowthTicks = BUILDER
+                .comment("Growth ticks per growth_accelerator.tick_seconds")
+                .comment("cycle, shared with World Root. Each cycle's ticks")
+                .comment("concentrate on one target crop, like the")
+                .comment("Magicium Growth Accelerator's single column.")
+                .defineInRange("growth_ticks", 15, 1, 256);
+        plantVerdantGrowthMasteryBonus = BUILDER
+                .comment("Mastery scaling: the per-cycle growth budget is")
+                .comment("multiplied by 1 + mastery_fraction * bonus")
+                .comment("(1.0 = double at max mastery; uses the better-")
+                .comment("mastered of Verdant Touch and World Root).")
+                .defineInRange("growth_mastery_bonus", 1.0, 0.0, 100.0);
         BUILDER.pop();
 
         BUILDER.push("world_tree_light");
@@ -1195,6 +1209,8 @@ public class Config {
     private static ModConfigSpec.DoubleValue plantRootsRegen;
     private static ModConfigSpec.IntValue plantVerdantRadius;
     private static ModConfigSpec.IntValue plantVerdantMasteryRadiusBonus;
+    private static ModConfigSpec.IntValue plantVerdantGrowthTicks;
+    private static ModConfigSpec.DoubleValue plantVerdantGrowthMasteryBonus;
     private static ModConfigSpec.DoubleValue plantTreeLightIntervalSeconds;
     private static ModConfigSpec.DoubleValue plantTreeLightHunger;
     private static ModConfigSpec.DoubleValue plantTreeLightSaturation;
@@ -1472,6 +1488,8 @@ public class Config {
     }
     public static int plantVerdantRadius() { return plantVerdantRadius.get(); }
     public static int plantVerdantMasteryRadiusBonus() { return plantVerdantMasteryRadiusBonus.get(); }
+    public static int plantVerdantGrowthTicks() { return plantVerdantGrowthTicks.get(); }
+    public static double plantVerdantGrowthMasteryBonus() { return plantVerdantGrowthMasteryBonus.get(); }
     public static int plantTreeLightIntervalTicks() {
         return (int) Math.round(plantTreeLightIntervalSeconds.get() * 20);
     }

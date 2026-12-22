@@ -131,9 +131,7 @@ public final class PlantRaceEvents {
         if (stage.index() >= PlantStage.ELDER_TREANT.index()
                 && Config.plantSkillEnabled("verdant_touch")
                 && skillToggled(player, PlantSkills.VERDANT_TOUCH_ID)) {
-            int interval = growthIntervalTicks();
-            int multiplier = Math.max(1, Config.growthAcceleratorGrowthMultiplier());
-            int spread = Math.max(1, interval / multiplier);
+            int spread = growthSpreadTicks();
             if (s.tick % spread == 0) {
                 verdantGrowthTick(player, Config.plantVerdantRadius()
                         + (int) Math.round(masteryFraction(player, PlantSkills.VERDANT_TOUCH_ID)
@@ -498,26 +496,50 @@ public final class PlantRaceEvents {
 
     // --- Verdant Touch (shared growth budget with World Root) ---
 
+    /** Ticks granted per cycle at a given mastery fraction (0..1). */
+    private static int growthBudgetSize(double masteryFraction) {
+        return Math.max(1, (int) Math.round(Config.plantVerdantGrowthTicks()
+                * (1.0 + masteryFraction * Config.plantVerdantGrowthMasteryBonus())));
+    }
+
+    /**
+     * Ticks between growth attempts: the cycle interval divided by the
+     * LARGEST possible budget, so even a max-mastery player gets enough
+     * attempts to spend the whole cycle's ticks.
+     */
+    private static int growthSpreadTicks() {
+        int maxBudget = growthBudgetSize(1.0);
+        return Math.max(1, growthIntervalTicks() / maxBudget);
+    }
+
+    /** Mastery fraction of whichever growth skill is stronger (0..1). */
+    private static double growthMastery(ServerPlayer player) {
+        return Math.max(
+                masteryFraction(player, PlantSkills.VERDANT_TOUCH_ID),
+                masteryFraction(player, PlantSkills.WORLD_ROOT_ID));
+    }
+
     private static int growthIntervalTicks() {
         return (int) (Config.growthAcceleratorTickSeconds() * 20);
     }
 
     /**
-     * The shared per-player growth budget: refills to
-     * growth_accelerator.growth_multiplier every tick_seconds cycle.
-     * Verdant Touch and (Phase 3) World Root both spend from it, so their
-     * combined output can never exceed the Growth Accelerator's cap.
+     * The shared per-player growth budget: refills every
+     * growth_accelerator.tick_seconds cycle to growth_ticks scaled by
+     * the better-mastered of Verdant Touch / World Root. Both skills
+     * spend from it, so their combined output stays under one cap.
      *
      * @return true if one growth tick was consumed
      */
-    public static boolean consumeGrowthTick(ServerPlayer player, long now) {
+    public static boolean consumeGrowthTick(ServerPlayer player, long now,
+            double masteryFraction) {
         PassiveState s = STATES.get(player.getUUID());
         if (s == null) {
             return false;
         }
         if (now >= s.growthReadyAt) {
             s.growthReadyAt = now + growthIntervalTicks();
-            s.growthBudget = Config.growthAcceleratorGrowthMultiplier();
+            s.growthBudget = growthBudgetSize(masteryFraction);
         }
         if (s.growthBudget <= 0) {
             return false;
@@ -552,7 +574,7 @@ public final class PlantRaceEvents {
                 return;
             }
         }
-        if (!consumeGrowthTick(player, now)) {
+        if (!consumeGrowthTick(player, now, growthMastery(player))) {
             return;
         }
         level.getBlockState(s.growthTarget)
@@ -676,10 +698,8 @@ public final class PlantRaceEvents {
             rootStrikePulse(player, level, radius, scale);
         }
         // Crops inside the domain draw from the same shared budget as
-        // Verdant Touch — combined output stays under the GA cap.
-        int interval = growthIntervalTicks();
-        int multiplier = Math.max(1, Config.growthAcceleratorGrowthMultiplier());
-        int spread = Math.max(1, interval / multiplier);
+        // Verdant Touch — combined output stays under one cap.
+        int spread = growthSpreadTicks();
         if (s.tick % spread == 0) {
             verdantGrowthTick(player, radius, now);
         }
