@@ -849,9 +849,11 @@ public class Config {
                 .comment("world_tree_light, world_root and one_and_only take")
                 .comment("effect in a later phase; their toggles are here early.");
         for (String skill : PLANT_SKILLS) {
+            // "<skill>_enabled" — the bare skill name is reused as a
+            // subsection for tuning values, so it can't be a leaf too.
             plantSkillToggles.put(skill, BUILDER
                     .comment("Enable the " + skill.replace('_', ' ') + " passive.")
-                    .define(skill, true));
+                    .define(skill + "_enabled", true));
         }
 
         BUILDER.push("photosynthesis");
