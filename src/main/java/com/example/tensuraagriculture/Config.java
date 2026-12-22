@@ -1176,8 +1176,20 @@ public class Config {
                 .comment("installed and the rod carries EP components.")
                 .defineInRange("fishing_ep_per_catch", 5.0, 0.0, 100000.0);
         BUILDER.pop();
+
+        BUILDER.push("skill_protection");
+        BUILDER.comment("Blocks Tensura's skill-stealing mechanics (Drain,");
+        BUILDER.comment("Possession, Analyst, etc.) from taking this mod's");
+        BUILDER.comment("skills off players, clones and subordinates.");
+        skillCopyProtectionEnabled = BUILDER
+                .comment("Cancel skill plunder whenever the skill being")
+                .comment("stolen is one of ours. Spellbinding/tomes can't")
+                .comment("reach our skills anyway (not magic-tagged).")
+                .define("copy_steal_protection", true);
+        BUILDER.pop();
     }
 
+    private static ModConfigSpec.BooleanValue skillCopyProtectionEnabled;
     private static ModConfigSpec.IntValue oreSensePulseTicks;
     private static ModConfigSpec.IntValue oreSensePulseCooldownSeconds;
     private static ModConfigSpec.IntValue oreSenseBaseRadius;
@@ -1526,6 +1538,7 @@ public class Config {
     public static double daVinciEurekaEchoMult() { return daVinciEurekaEchoMult.get(); }
     public static double daVinciBlessingPerSkill() { return daVinciBlessingPerSkill.get(); }
     public static double daVinciBlessingCapPercent() { return daVinciBlessingCapPercent.get(); }
+    public static boolean skillCopyProtectionEnabled() { return skillCopyProtectionEnabled.get(); }
     public static boolean plantRaceEnabled() { return plantRaceEnabled.get(); }
     public static boolean plantRaceSubordinateRestriction() { return plantRaceSubordinateRestriction.get(); }
     public static double plantRaceFireVulnerability() { return plantRaceFireVulnerability.get(); }

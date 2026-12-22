@@ -165,6 +165,8 @@ public class TensuraAgriculture {
                     com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillUnlock);
             io.github.manasmods.tensura.event.TensuraSkillEvents.SKILL_LEARNING.register(
                     com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillLearning);
+            // Copy/steal protection: cancel SKILL_PLUNDER for our skills.
+            com.example.tensuraagriculture.skill.SkillProtection.register();
             // Mentor: War Chorus battlewill cooldown reduction.
             io.github.manasmods.manascore.skill.api.SkillEvents.SKILL_UPDATE_COOLDOWN.register(
                     com.example.tensuraagriculture.prodigy.ProdigyEvents::onSkillCooldown);
