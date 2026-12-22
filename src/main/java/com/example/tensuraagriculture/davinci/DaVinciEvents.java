@@ -34,7 +34,7 @@ public final class DaVinciEvents {
     private DaVinciEvents() {}
 
     public static boolean hasDaVinci(ServerPlayer player) {
-        if (!Config.daVinciEnabled()) {
+        if (!DaVinciSkill.enabled()) {
             return false;
         }
         return SkillAPI.getSkillsFrom(player).getSkill(DaVinciSkill.DA_VINCI_ID)

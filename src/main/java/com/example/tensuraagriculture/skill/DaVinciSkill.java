@@ -60,11 +60,20 @@ public class DaVinciSkill extends Skill {
                 TensuraAgriculture.MODID, "textures/skill/ultimate/da_vinci.png");
     }
 
+    /**
+     * Da Vinci is the evolution of the Prodigy path — it only functions
+     * while BOTH feature flags are enabled. Disabling Prodigy disables
+     * Da Vinci everywhere (acquisition, mastery, passives, procs).
+     */
+    public static boolean enabled() {
+        return Config.daVinciEnabled() && Config.prodigyEnabled();
+    }
+
     // --- Acquisition ---
 
     @Override
     public boolean checkAcquiringRequirement(Player player, double magicule) {
-        if (!Config.daVinciEnabled()) {
+        if (!enabled()) {
             return false;
         }
         // Prodigy must be learned and at max mastery.
@@ -82,7 +91,7 @@ public class DaVinciSkill extends Skill {
 
     @Override
     public boolean canLearnSkill(ManasSkillInstance instance, LivingEntity entity) {
-        return Config.daVinciEnabled() && super.canLearnSkill(instance, entity);
+        return enabled() && super.canLearnSkill(instance, entity);
     }
 
     @Override
@@ -174,7 +183,7 @@ public class DaVinciSkill extends Skill {
         var tag = instance.getOrCreateTag();
         int ticks = tag.getInt("da_vinci_mastery_ticks") + 1;
         tag.putInt("da_vinci_mastery_ticks", ticks);
-        if (instance.isToggled() && Config.daVinciEnabled()
+        if (instance.isToggled() && enabled()
                 && ticks % BASE_CONFIG.Mastery.masteryActivateTime == 0) {
             instance.addMasteryPoint(player);
         }
@@ -186,7 +195,7 @@ public class DaVinciSkill extends Skill {
         }
         tag.putLong("da_vinci_tick", now);
         instance.markDirty();
-        if (instance.isToggled() && Config.daVinciEnabled()) {
+        if (instance.isToggled() && enabled()) {
             applyPassives(instance, player);
         }
     }
@@ -196,14 +205,14 @@ public class DaVinciSkill extends Skill {
     /** Re-applies toggle passives (e.g. after Da Vinci's own mastery grows). */
     public static void refreshPassives(Player player) {
         SkillAPI.getSkillsFrom(player).getSkill(DA_VINCI_ID).ifPresent(inst -> {
-            if (inst.isToggled() && Config.daVinciEnabled()) {
+            if (inst.isToggled() && enabled()) {
                 applyPassives(inst, player);
             }
         });
     }
 
     private static void applyPassives(ManasSkillInstance instance, LivingEntity entity) {
-        if (!instance.isToggled() || !Config.daVinciEnabled()) {
+        if (!instance.isToggled() || !enabled()) {
             removePassives(entity);
             return;
         }
