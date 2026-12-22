@@ -24,10 +24,10 @@ import io.github.manasmods.tensura.config.ReincarnationConfig;
  */
 public final class PlantRaceSelection {
     private static final String SPROUTLING_ID = "tensuraagriculture:sproutling";
-    // Insert after the five classic starters (human..beastfolk) so Sproutling
-    // shows early in the one-at-a-time carousel without becoming the
-    // default pre-selected race at index 0.
-    private static final int INSERT_INDEX = 5;
+    // Sproutling is inserted directly after Giant — the last vanilla starter —
+    // so it sits at the end of the one-at-a-time race carousel without
+    // becoming the default pre-selected race at index 0.
+    private static final String GIANT_ID = "tensura:giant";
 
     private PlantRaceSelection() {}
 
@@ -60,14 +60,24 @@ public final class PlantRaceSelection {
         if (list == null) {
             return false;
         }
-        if (Config.plantRaceEnabled()) {
-            if (!list.contains(SPROUTLING_ID)) {
-                list.add(Math.min(INSERT_INDEX, list.size()), SPROUTLING_ID);
-                return true;
-            }
-        } else {
+        if (!Config.plantRaceEnabled()) {
             return list.removeIf(SPROUTLING_ID::equals);
         }
-        return false;
+        // Steady state: sproutling sits directly after giant (or at the end
+        // when giant is absent) — nothing to do.
+        int desired = desiredIndex(list);
+        if (desired < list.size() && SPROUTLING_ID.equals(list.get(desired))
+                && list.lastIndexOf(SPROUTLING_ID) == desired) {
+            return false;
+        }
+        list.removeIf(SPROUTLING_ID::equals);
+        list.add(desiredIndex(list), SPROUTLING_ID);
+        return true;
+    }
+
+    /** Index directly after giant, or end of list when giant is absent. */
+    private static int desiredIndex(List<String> list) {
+        int giantIdx = list.indexOf(GIANT_ID);
+        return giantIdx >= 0 ? giantIdx + 1 : list.size();
     }
 }
