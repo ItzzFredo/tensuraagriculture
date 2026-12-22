@@ -29,10 +29,22 @@ public final class PlantRaceSelection {
                     ((ReincarnationConfig) ConfigRegistry.getConfig(ReincarnationConfig.class))
                             .Races;
             if (races == null) {
+                TensuraAgriculture.LOGGER.warn("Plant race selection: ReincarnationConfig.Races is null");
                 return;
             }
+            boolean resolves = io.github.manasmods.manascore.race.api.RaceAPI.getRaceRegistry()
+                    .get(net.minecraft.resources.ResourceLocation.parse(SPROUTLING_ID)) != null;
+            TensuraAgriculture.LOGGER.info(
+                    "Plant race selection: sproutling resolves={} starting={} random={}",
+                    resolves,
+                    races.startingRaces == null ? "null" : races.startingRaces.size(),
+                    races.randomRaces == null ? "null" : races.randomRaces.size());
             update(races.startingRaces);
             update(races.randomRaces);
+            TensuraAgriculture.LOGGER.info(
+                    "Plant race selection: after inject starting={} random={}",
+                    races.startingRaces == null ? "null" : races.startingRaces,
+                    races.randomRaces == null ? "null" : races.randomRaces);
         } catch (Throwable t) {
             TensuraAgriculture.LOGGER.warn("Plant race selection injection failed", t);
         }
