@@ -21,12 +21,36 @@ import net.minecraft.world.entity.player.Player;
 public class PlantRace extends DefaultRace {
     private final PlantStage stage;
     private final PlantRaceStats stats;
+    private boolean statsApplied;
 
     public PlantRace(PlantStage stage) {
         super(stage.difficulty());
         this.stage = stage;
         this.stats = new PlantRaceStats(stage);
-        applyDefaultAttributeModifiers();
+        // NOTE: applyDefaultAttributeModifiers() is deferred to
+        // addAttributeModifiers() — race objects are constructed during
+        // RegisterEvent, before COMMON configs are loaded, and reading
+        // config values there crashes (Tensura's own configs load earlier
+        // through ManasCore's system).
+    }
+
+    private void ensureStatsApplied() {
+        if (!statsApplied) {
+            statsApplied = true;
+            applyDefaultAttributeModifiers();
+        }
+    }
+
+    @Override
+    public void addAttributeModifiers(ManasRaceInstance instance, LivingEntity entity) {
+        ensureStatsApplied();
+        super.addAttributeModifiers(instance, entity);
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute>, AttributeTemplate> getAttributeModifiers() {
+        ensureStatsApplied();
+        return super.getAttributeModifiers();
     }
 
     public PlantStage stage() {

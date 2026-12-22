@@ -945,6 +945,19 @@ public class Config {
     private static ModConfigSpec.DoubleValue plantRaceFireVulnerability;
     private static ModConfigSpec.DoubleValue plantRaceMaxDamageReduction;
 
+    /**
+     * Race objects are constructed during RegisterEvent, before COMMON
+     * configs load — ConfigValue.get() throws there. Fall back to the spec
+     * default so early reads (e.g. race stat application) never crash.
+     */
+    private static <T> T cfg(ModConfigSpec.ConfigValue<T> value) {
+        try {
+            return value.get();
+        } catch (IllegalStateException e) {
+            return value.getDefault();
+        }
+    }
+
     /** Per-stage race stat block, read live from plant_race.stats.<stage>. */
     public static final class PlantStageStats {
         private ModConfigSpec.DoubleValue minAura;
@@ -960,18 +973,18 @@ public class Config {
         private ModConfigSpec.DoubleValue movementSpeed;
         private ModConfigSpec.DoubleValue swimSpeed;
 
-        public double minAura() { return minAura.get(); }
-        public double maxAura() { return maxAura.get(); }
-        public double minMagicule() { return minMagicule.get(); }
-        public double maxMagicule() { return maxMagicule.get(); }
-        public double size() { return size.get(); }
-        public double maxHealth() { return maxHealth.get(); }
-        public double maxSpiritualHealth() { return maxSpiritualHealth.get(); }
-        public double attack() { return attack.get(); }
-        public double attackSpeed() { return attackSpeed.get(); }
-        public double knockbackResistance() { return knockbackResistance.get(); }
-        public double movementSpeed() { return movementSpeed.get(); }
-        public double swimSpeed() { return swimSpeed.get(); }
+        public double minAura() { return cfg(minAura); }
+        public double maxAura() { return cfg(maxAura); }
+        public double minMagicule() { return cfg(minMagicule); }
+        public double maxMagicule() { return cfg(maxMagicule); }
+        public double size() { return cfg(size); }
+        public double maxHealth() { return cfg(maxHealth); }
+        public double maxSpiritualHealth() { return cfg(maxSpiritualHealth); }
+        public double attack() { return cfg(attack); }
+        public double attackSpeed() { return cfg(attackSpeed); }
+        public double knockbackResistance() { return cfg(knockbackResistance); }
+        public double movementSpeed() { return cfg(movementSpeed); }
+        public double swimSpeed() { return cfg(swimSpeed); }
     }
 
     /** Evolution cost for one target stage (plant_race.evolution.<stage>). */
@@ -980,9 +993,9 @@ public class Config {
         private ModConfigSpec.ConfigValue<String> itemId;
         private ModConfigSpec.IntValue itemCount;
 
-        public double epRequirement() { return epRequirement.get(); }
-        public String itemId() { return itemId.get(); }
-        public int itemCount() { return itemCount.get(); }
+        public double epRequirement() { return cfg(epRequirement); }
+        public String itemId() { return cfg(itemId); }
+        public int itemCount() { return cfg(itemCount); }
     }
 
     public static int oreSensePulseTicks() { return oreSensePulseTicks.get(); }
