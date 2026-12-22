@@ -109,6 +109,11 @@ public class TensuraAgriculture {
                     .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onMobEffectApplicable);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.race.PlantRaceEvents::onPlayerDeath);
+            // Solo trial boss kills at LOWEST: runs after other mods, so a
+            // death cancelled later (boss revival) never credits the trial.
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                    net.neoforged.bus.api.EventPriority.LOWEST,
+                    com.example.tensuraagriculture.race.PlantRaceEvents::onTrialBossDeath);
             io.github.manasmods.tensura.event.TensuraEntityEvents.NAMING_EVENT.register(
                     com.example.tensuraagriculture.race.PlantRaceEvents::onNamingAttempt);
             com.example.tensuraagriculture.network.ProdigyNetwork.register(modEventBus);

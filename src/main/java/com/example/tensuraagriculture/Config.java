@@ -858,6 +858,11 @@ public class Config {
                 .comment("Deep Roots and World Root (0.9 = never below 10%")
                 .comment("damage taken, no stacking to immunity).")
                 .defineInRange("max_damage_reduction", 0.9, 0.0, 1.0);
+        plantSoloTrialSubordinateRadius = BUILDER
+                .comment("Yggdrasilian solo trial: a trial boss kill only counts")
+                .comment("if none of the killer's subordinates are within this")
+                .comment("many blocks of the boss when it dies.")
+                .defineInRange("solo_trial_subordinate_radius", 48, 0, 256);
 
         BUILDER.push("skills");
         BUILDER.comment("Per-skill toggles for the plant race passives.")
@@ -1175,6 +1180,7 @@ public class Config {
     private static ModConfigSpec.BooleanValue plantRaceSubordinateRestriction;
     private static ModConfigSpec.DoubleValue plantRaceFireVulnerability;
     private static ModConfigSpec.DoubleValue plantRaceMaxDamageReduction;
+    private static ModConfigSpec.IntValue plantSoloTrialSubordinateRadius;
     private static ModConfigSpec.DoubleValue plantPhotoIntervalSeconds;
     private static ModConfigSpec.DoubleValue plantPhotoHunger;
     private static ModConfigSpec.DoubleValue plantPhotoSaturation;
@@ -1427,6 +1433,7 @@ public class Config {
     public static boolean plantRaceSubordinateRestriction() { return plantRaceSubordinateRestriction.get(); }
     public static double plantRaceFireVulnerability() { return plantRaceFireVulnerability.get(); }
     public static double plantRaceMaxDamageReduction() { return plantRaceMaxDamageReduction.get(); }
+    public static int plantSoloTrialSubordinateRadius() { return plantSoloTrialSubordinateRadius.get(); }
     public static PlantStageStats plantRaceStats(String stage) { return plantStageStats.get(stage); }
     public static PlantEvolutionCost plantRaceEvolutionCost(String stage) { return plantEvolutionCosts.get(stage); }
 

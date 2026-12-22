@@ -1,0 +1,18 @@
+{
+  "replace": false,
+  "values": [
+    "tensura:akash",
+    "tensura:charybdis",
+    "tensura:elemental_colossus",
+    "tensura:gazel_dwargo",
+    "tensura:hinata_sakaguchi",
+    "tensura:ifrit",
+    "tensura:orc_disaster",
+    "tensura:orc_lord",
+    "tensura:shizu",
+    "tensura:supermassive_slime",
+    "tensura:sylphide",
+    "tensura:undine",
+    "tensura:war_gnome"
+  ]
+}

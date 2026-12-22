@@ -154,3 +154,15 @@ See `texture_reference/wip/WIP_TEXTURES.md` for the original spec.
 - [ ] First launch after update: log shows "Config schema v0 -> v1: reset N crop tier(s) to defaults"; `crops.*.tier` values return to code defaults (enabled/material/souls kept). `schema_version = 1` is written to the toml.
 - [ ] Farmland is not tier-gated by default (MA's `requiresEffectiveFarmland` is off). Every farmland grows every crop. Magicium Farmland only matters for the secondary-drop bonus when the MA option is on. Turning it on makes farmland exact-tier-only.
 - [ ] Life bottle route: enable `features.ep_bottle_enabled` (or the bottle type) if bottles are toggled off, restart (creative tabs populate at startup), grow **Life** seeds on **Magicium Farmland** (Life is a Magicium crop; seeds = 4 filled Hihi'Irokane Bottles + 4 Magicium Essence + crafting), harvest Life essence, then craft the EP Bottle. Fallback: `/give @s tensuraagriculture:ep_bottle`.
+
+## Plant race (Phases 2-4)
+
+- [ ] `/tensuraagriculture race sproutling` -> skill menu shows Photosynthesis (toggleable, ON). In daylight under sky: food/hunger + magicule trickle; in rain/water: +HP. Indoors/cave: nothing.
+- [ ] `race saplingkin` -> Bark Skin toggle ON; physical hits reduced ~10%, magic/fire hits not (fire hits +50% instead, stages 1-4).
+- [ ] `race treant` -> stand still on dirt ~10s: DR builds to ~10% all damage + HP regen ticks; walk: fades in ~5s.
+- [ ] `race elder_treant` -> crops within 8 blocks grow faster (shared budget, ~5 growth ticks/10s).
+- [ ] `race yggdrasilian` -> World Tree's Light pulses everywhere (double in sunlight); stand still 3s anywhere -> 32-block domain: DR to ~80%, no knockback, mobs Slowed + root damage; walk away -> fades ~3s.
+- [ ] One and Only: poison/wither/paralysis etc. never apply; die -> revive once at full HP, then 10 min cooldown; `/kill` and void bypass.
+- [ ] Naming a mob as Yggdrasilian -> blocked; owned subordinates released within ~1s.
+- [ ] Solo trial: as a pre-Yggdrasilian plant race, land the final blow on a `tensuraagriculture:yggdrasil_trial_bosses` member (Akash, Charybdis, Elemental Colossus, Gazel Dwargo, Hinata, Ifrit, Orc Disaster, Orc Lord, Shizu, Supermassive Slime, Sylphide, Undine, War Gnome) with no owned subordinates within 48 blocks -> chat message + particles, evolution menu trial requirement goes green. Subordinates nearby -> warning message, no credit. Wither/Ender Dragon do NOT count.
+- [ ] Evolve to Yggdrasilian -> all subordinates released, trial flag consumed.

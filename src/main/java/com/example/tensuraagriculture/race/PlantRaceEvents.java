@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import com.example.tensuraagriculture.Config;
+import com.example.tensuraagriculture.TensuraAgriculture;
 
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
@@ -14,6 +15,7 @@ import io.github.manasmods.tensura.registry.attribute.TensuraAttributes;
 import io.github.manasmods.tensura.registry.effect.TensuraMobEffects;
 import io.github.manasmods.tensura.storage.TensuraStorages;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -24,6 +26,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
@@ -32,7 +35,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.core.particles.ParticleTypes;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
@@ -41,9 +47,10 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /**
- * Server-side plant race hooks. Phase 2 implements the stages 1-4
- * passives (Photosynthesis, Bark Skin, Deep Roots, Verdant Touch) plus
- * the stages 1-4 fire weakness; the Yggdrasilian kit lands in Phase 3.
+ * Server-side plant race hooks: stages 1-4 passives (Photosynthesis,
+ * Bark Skin, Deep Roots, Verdant Touch), the stages 1-4 fire weakness,
+ * the Yggdrasilian kit (World Tree's Light, World Root, One and Only)
+ * and the solo-trial boss kill detection.
  *
  * All effects are automatic — the intrinsic skill entries are markers
  * for the skill menu, the work happens here keyed off race stage.
@@ -63,6 +70,12 @@ public final class PlantRaceEvents {
     }
 
     private static final Map<UUID, PassiveState> STATES = new HashMap<>();
+
+    /** Bosses that count for the Yggdrasilian solo trial (data tag, editable). */
+    private static final TagKey<EntityType<?>> TRIAL_BOSSES = TagKey.create(
+            Registries.ENTITY_TYPE,
+            ResourceLocation.fromNamespaceAndPath(
+                    TensuraAgriculture.MODID, "yggdrasil_trial_bosses"));
 
     // --- Events ---
 
@@ -252,6 +265,57 @@ public final class PlantRaceEvents {
                 now + Config.plantOneOnlyRevivalCooldownTicks());
         player.sendSystemMessage(Component.translatable(
                 "tensuraagriculture.plant_race.seed_revival"));
+    }
+
+    /**
+     * Solo trial: a plant-race player below Yggdrasilian who lands the
+     * final blow on a trial boss while none of their subordinates are
+     * near completes the flag {@code SoloTrialRequirement} checks.
+     * Registered at LOWEST priority so deaths later cancelled (boss
+     * revival etc.) never count.
+     */
+    public static void onTrialBossDeath(LivingDeathEvent event) {
+        if (!enabled() || !(event.getEntity() instanceof LivingEntity dead)
+                || !dead.getType().is(TRIAL_BOSSES)) {
+            return;
+        }
+        Entity killer = event.getSource() == null ? null : event.getSource().getEntity();
+        if (!(killer instanceof ServerPlayer player)) {
+            return; // must be the player themselves — no pet/subordinate kills
+        }
+        PlantStage stage = PlantRaces.stageOf(player);
+        if (stage == null || stage.index() >= PlantStage.YGGDRASILIAN.index()) {
+            return;
+        }
+        if (subordinateNear(dead, player)) {
+            player.sendSystemMessage(Component.translatable(
+                    "tensuraagriculture.plant_race.trial_subordinates_near"));
+            return;
+        }
+        PlantRaceData.setSoloTrial(player, true);
+        player.sendSystemMessage(Component.translatable(
+                "tensuraagriculture.plant_race.trial_complete"));
+        if (dead.level() instanceof ServerLevel level) {
+            level.sendParticles(ParticleTypes.END_ROD,
+                    dead.getX(), dead.getY() + 1.0, dead.getZ(),
+                    40, 0.6, 0.8, 0.6, 0.05);
+            level.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                    dead.getX(), dead.getY() + 1.0, dead.getZ(),
+                    30, 0.6, 0.8, 0.6, 0.0);
+        }
+    }
+
+    /** True if any entity owned by the player is within radius of the boss. */
+    private static boolean subordinateNear(LivingEntity dead, ServerPlayer player) {
+        if (!(dead.level() instanceof ServerLevel level)) {
+            return false;
+        }
+        double radius = Config.plantSoloTrialSubordinateRadius();
+        AABB box = dead.getBoundingBox().inflate(radius);
+        UUID owner = player.getUUID();
+        return level.getEntities(player, box,
+                e -> e instanceof ISubordinate sub && owner.equals(sub.getOwnerUUID()))
+                .stream().findAny().isPresent();
     }
 
     /** Called from PlantRace.onRaceEvolution when a player becomes Yggdrasilian. */

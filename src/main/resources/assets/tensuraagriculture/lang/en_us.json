@@ -396,5 +396,7 @@
   "tensuraagriculture.evolution_menu.consume_requirement": "Consume %s of %s",
   "tensuraagriculture.evolution_menu.solo_trial_requirement": "Defeat a hero-tier boss alone (final blow, no subordinates nearby). Warning: evolving releases all your subordinates.",
   "tensuraagriculture.plant_race.yggdrasilian_evolved": "You have become the Yggdrasilian. The one and only World Tree awakens.",
-  "tensuraagriculture.plant_race.seed_revival": "The World Tree's seeds take root — you are revived!"
+  "tensuraagriculture.plant_race.seed_revival": "The World Tree's seeds take root — you are revived!",
+  "tensuraagriculture.plant_race.trial_complete": "The World Tree acknowledges your strength. The solo trial is complete.",
+  "tensuraagriculture.plant_race.trial_subordinates_near": "The trial requires solitude — your subordinates are too close."
 }
