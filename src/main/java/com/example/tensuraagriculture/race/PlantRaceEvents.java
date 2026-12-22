@@ -331,6 +331,11 @@ public final class PlantRaceEvents {
     public static void onBecameYggdrasilian(Player player) {
         player.sendSystemMessage(Component.translatable(
                 "tensuraagriculture.plant_race.yggdrasilian_evolved"));
+        // Photosynthesis is replaced by World Tree's Light — remove the
+        // learned instance so it doesn't linger in the skill menu.
+        SkillAPI.getSkillsFrom(player).forgetSkill(PlantSkills.PHOTOSYNTHESIS_ID);
+        player.sendSystemMessage(Component.translatable(
+                "tensuraagriculture.plant_race.photosynthesis_replaced"));
         // One and Only: evolving releases all owned subordinates.
         if (player instanceof ServerPlayer serverPlayer
                 && Config.plantSkillEnabled("one_and_only")
