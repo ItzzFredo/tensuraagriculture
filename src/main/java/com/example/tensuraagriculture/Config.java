@@ -965,7 +965,7 @@ public class Config {
                 .comment("cycle, shared with World Root. Each cycle's ticks")
                 .comment("concentrate on one target crop, like the")
                 .comment("Magicium Growth Accelerator's single column.")
-                .defineInRange("growth_ticks", 15, 1, 256);
+                .defineInRange("growth_ticks", 50, 1, 256);
         plantVerdantGrowthMasteryBonus = BUILDER
                 .comment("Mastery scaling: the per-cycle growth budget is")
                 .comment("multiplied by 1 + mastery_fraction * bonus")
