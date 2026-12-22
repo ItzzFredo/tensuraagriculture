@@ -23,7 +23,7 @@ import net.minecraft.world.entity.player.Player;
 /**
  * Da Vinci, Lord of Polymathy — the ultimate skill, evolved from Prodigy.
  * Obtained by maxing Prodigy mastery, being a True Demon Lord or True
- * Hero, and paying a massive magicule cost. Prodigy is NOT consumed.
+ * Hero, and optionally paying a magicule cost (config-gated, off by default). Prodigy is NOT consumed.
  *
  * Toggle-on passive kit (all values configurable under [da_vinci]):
  * - Grand Learning: huge ABILITY_MASTERY_GAIN / ABILITY_LEARNING_GAIN.
@@ -87,7 +87,7 @@ public class DaVinciSkill extends Skill {
 
     @Override
     public double getDefaultAcquiringMagiculeCost() {
-        return Config.daVinciAcquireEpCost();
+        return Config.daVinciRequireEpCost() ? Config.daVinciAcquireEpCost() : 0.0;
     }
 
     @Override

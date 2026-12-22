@@ -599,8 +599,14 @@ public class Config {
                 .comment("Enable the Da Vinci skill.")
                 .define("enabled", true);
         featureDefaults.put("da_vinci", true);
+        daVinciRequireEpCost = BUILDER
+                .comment("Charge the acquire_ep_cost in magicules when learning Da")
+                .comment("Vinci. false = the skill is free once its other")
+                .comment("requirements (maxed Prodigy + True Demon Lord/Hero) are met.")
+                .define("require_ep_cost", false);
         daVinciAcquireEpCost = BUILDER
-                .comment("Magicule cost to learn Da Vinci (the 1.5M EP gate).")
+                .comment("Magicule cost to learn Da Vinci when require_ep_cost is")
+                .comment("true (the 1.5M EP gate).")
                 .defineInRange("acquire_ep_cost", 1500000.0, 0.0, 1.0E9);
         daVinciLearnPointRequirement = BUILDER
                 .comment("Learn-point requirement to finish learning Da Vinci.")
@@ -735,6 +741,7 @@ public class Config {
     private static ModConfigSpec.DoubleValue undertowUnlockEp;
     private static ModConfigSpec.DoubleValue undertowLearnCost;
     private static ModConfigSpec.BooleanValue daVinciEnabled;
+    private static ModConfigSpec.BooleanValue daVinciRequireEpCost;
     private static ModConfigSpec.DoubleValue daVinciAcquireEpCost;
     private static ModConfigSpec.IntValue daVinciLearnPointRequirement;
     private static ModConfigSpec.DoubleValue daVinciMasteryGainBonus;
@@ -896,6 +903,7 @@ public class Config {
     public static double undertowUnlockEp() { return undertowUnlockEp.get(); }
     public static double undertowLearnCost() { return undertowLearnCost.get(); }
     public static boolean daVinciEnabled() { return daVinciEnabled.get(); }
+    public static boolean daVinciRequireEpCost() { return daVinciRequireEpCost.get(); }
     public static double daVinciAcquireEpCost() { return daVinciAcquireEpCost.get(); }
     public static int daVinciLearnPointRequirement() { return daVinciLearnPointRequirement.get(); }
     public static double daVinciMasteryGainBonus() { return daVinciMasteryGainBonus.get(); }
