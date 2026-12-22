@@ -1,6 +1,8 @@
 package com.example.tensuraagriculture.race;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -76,8 +78,9 @@ public final class PlantRaceEvents {
         double domainBuildup;  // World Root 0..1 (any-ground stillness)
         int growthBudget;
         long growthReadyAt;
-        BlockPos growthTarget;      // this cycle's growth target
-        long growthTargetCycle;     // growthReadyAt value it was picked under
+        List<BlockPos> growthTargets = new ArrayList<>(); // this cycle's growth targets
+        long growthTargetCycle;     // growthReadyAt value they were picked under
+        int growthTargetIndex;      // round-robin cursor into growthTargets
         long lastRootPulse;    // last world-root mob strike (game time)
         long lastSweep;        // last subordinate sweep (game time)
     }
@@ -614,13 +617,19 @@ public final class PlantRaceEvents {
         return true;
     }
 
+    /** Crops grown simultaneously at a given mastery fraction (0..1). */
+    private static int growthTargetCount(double masteryFraction) {
+        return Math.max(1, (int) Math.round(Config.plantVerdantGrowthTargets()
+                + masteryFraction * Config.plantVerdantGrowthTargetsMasteryBonus()));
+    }
+
     /**
-     * Spends one shared growth-budget tick on this cycle's target. The
-     * target is picked once per budget cycle and reused by every tick in
-     * it — like the Growth Accelerator, which dumps all its ticks on a
-     * single block. Spreading ticks uniformly over every bonemealable in
-     * radius diluted the output below vanilla random-tick rates on any
-     * real farm, so the skill appeared to do nothing.
+     * Spends one shared growth-budget tick on this cycle's targets. The
+     * target set is picked once per budget cycle — growth_target_count
+     * crops at the player's mastery — and ticks are dealt to them
+     * round-robin so the budget is split evenly across the patch.
+     * Targets that stop being growable mid-cycle are skipped; when
+     * none remain valid the cycle's picks are dropped.
      */
     private static void verdantGrowthTick(ServerPlayer player, int radius, long now) {
         PassiveState s = STATES.get(player.getUUID());
@@ -631,20 +640,37 @@ public final class PlantRaceEvents {
             return;
         }
         BlockPos center = player.blockPosition();
-        if (s.growthTarget == null || s.growthTargetCycle != s.growthReadyAt
-                || !s.growthTarget.closerThan(center, 48)
-                || !isGrowable(level.getBlockState(s.growthTarget))) {
-            s.growthTarget = findBonemealable(level, center, radius);
+        double mastery = growthMastery(player);
+        if (s.growthTargetCycle != s.growthReadyAt) {
+            s.growthTargets = findBonemeables(level, center, radius,
+                    growthTargetCount(mastery));
             s.growthTargetCycle = s.growthReadyAt;
-            if (s.growthTarget == null) {
+            s.growthTargetIndex = 0;
+            if (s.growthTargets.isEmpty()) {
                 return;
             }
         }
-        if (!consumeGrowthTick(player, now, growthMastery(player))) {
+        BlockPos target = null;
+        for (int i = 0; i < s.growthTargets.size(); i++) {
+            s.growthTargetIndex =
+                    (s.growthTargetIndex + 1) % s.growthTargets.size();
+            BlockPos candidate = s.growthTargets.get(s.growthTargetIndex);
+            if (candidate.closerThan(center, 48)
+                    && isGrowable(level.getBlockState(candidate))) {
+                target = candidate;
+                break;
+            }
+        }
+        if (target == null) {
+            s.growthTargets.clear(); // force a fresh pick next cycle
+            s.growthTargetCycle = -1;
             return;
         }
-        level.getBlockState(s.growthTarget)
-                .randomTick(level, s.growthTarget, level.getRandom());
+        if (!consumeGrowthTick(player, now, mastery)) {
+            return;
+        }
+        level.getBlockState(target)
+                .randomTick(level, target, level.getRandom());
     }
 
     private static boolean isGrowable(BlockState state) {
@@ -653,21 +679,21 @@ public final class PlantRaceEvents {
     }
 
     /**
-     * Uniform-random growable block in radius via reservoir sampling (no
-     * candidate list, unbiased). Crop-like blocks (crops, stems, berries,
-     * cacti, vines, Hipokute Grass) are preferred over generic
-     * bonemealables like grass and flowers; falls back to any growable
-     * block when no crop is in range. For large radii the vertical scan
-     * is limited — a full 65^3 scan every 2s is too expensive, and
-     * crops live near the surface anyway.
+     * Up to {@code count} uniform-random growable blocks in radius via
+     * reservoir sampling (no candidate list, unbiased). Crop-like blocks
+     * (crops, stems, berries, cacti, vines, Hipokute Grass) fill the
+     * picks first; remaining slots fall back to any bonemealable like
+     * grass and flowers. For large radii the vertical scan is limited —
+     * a full 65^3 scan every 2s is too expensive, and crops live near
+     * the surface anyway.
      */
-    private static BlockPos findBonemealable(ServerLevel level, BlockPos center,
-            int radius) {
+    private static List<BlockPos> findBonemeables(ServerLevel level,
+            BlockPos center, int radius, int count) {
         boolean limitedHeight = radius > 16;
         int dyMin = limitedHeight ? -6 : -radius;
         int dyMax = limitedHeight ? 10 : radius;
-        BlockPos cropPick = null;
-        BlockPos anyPick = null;
+        BlockPos[] cropReservoir = new BlockPos[count];
+        BlockPos[] anyReservoir = new BlockPos[count];
         int cropSeen = 0;
         int anySeen = 0;
         for (int dx = -radius; dx <= radius; dx++) {
@@ -678,17 +704,36 @@ public final class PlantRaceEvents {
                     if (!isGrowable(state)) {
                         continue;
                     }
-                    if (level.getRandom().nextInt(++anySeen) == 0) {
-                        anyPick = pos;
+                    anySeen++;
+                    int slot = level.getRandom().nextInt(anySeen);
+                    if (slot < count) {
+                        anyReservoir[slot] = pos;
                     }
-                    if (isCropLike(state.getBlock())
-                            && level.getRandom().nextInt(++cropSeen) == 0) {
-                        cropPick = pos;
+                    if (isCropLike(state.getBlock())) {
+                        cropSeen++;
+                        slot = level.getRandom().nextInt(cropSeen);
+                        if (slot < count) {
+                            cropReservoir[slot] = pos;
+                        }
                     }
                 }
             }
         }
-        return cropPick != null ? cropPick : anyPick;
+        List<BlockPos> picks = new ArrayList<>(count);
+        for (BlockPos pos : cropReservoir) {
+            if (pos != null && !picks.contains(pos)) {
+                picks.add(pos);
+            }
+        }
+        for (BlockPos pos : anyReservoir) {
+            if (picks.size() >= count) {
+                break;
+            }
+            if (pos != null && !picks.contains(pos)) {
+                picks.add(pos);
+            }
+        }
+        return picks;
     }
 
     /** Edible/harvestable plants — preferred growth targets over decor. */

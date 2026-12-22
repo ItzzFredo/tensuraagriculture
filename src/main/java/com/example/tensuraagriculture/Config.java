@@ -948,10 +948,12 @@ public class Config {
         BUILDER.pop();
 
         BUILDER.push("verdant_touch");
-        BUILDER.comment("Stages 4+. Each growth cycle picks one crop near")
-                .comment("the player and lands the cycle's growth ticks on")
-                .comment("it (crop-like blocks preferred). Output shares ONE")
-                .comment("per-player budget with World Root: growth_ticks per")
+        BUILDER.comment("Stages 4+. Each growth cycle picks crops near")
+                .comment("the player — growth_targets of them at zero")
+                .comment("mastery, scaling up with mastery — and spreads")
+                .comment("the cycle's growth ticks across them (crop-like")
+                .comment("blocks preferred). Output shares ONE per-player")
+                .comment("budget with World Root: growth_ticks per")
                 .comment("growth_accelerator.tick_seconds cycle, scaling with")
                 .comment("skill mastery.");
         plantVerdantRadius = BUILDER
@@ -960,11 +962,18 @@ public class Config {
         plantVerdantMasteryRadiusBonus = BUILDER
                 .comment("Mastery scaling: extra scan radius at max mastery.")
                 .defineInRange("mastery_radius_bonus", 4, 0, 64);
+        plantVerdantGrowthTargets = BUILDER
+                .comment("Crops grown per cycle at zero mastery; the")
+                .comment("cycle's growth ticks are split across them.")
+                .defineInRange("growth_targets", 2, 1, 32);
+        plantVerdantGrowthTargetsMasteryBonus = BUILDER
+                .comment("Mastery scaling: extra simultaneous targets at")
+                .comment("max mastery (2 + 8 = 10 crops at full mastery).")
+                .defineInRange("growth_targets_mastery_bonus", 8, 0, 64);
         plantVerdantGrowthTicks = BUILDER
                 .comment("Growth ticks per growth_accelerator.tick_seconds")
-                .comment("cycle, shared with World Root. Each cycle's ticks")
-                .comment("concentrate on one target crop, like the")
-                .comment("Magicium Growth Accelerator's single column.")
+                .comment("cycle, shared with World Root, split across the")
+                .comment("cycle's target crops.")
                 .defineInRange("growth_ticks", 50, 1, 256);
         plantVerdantGrowthMasteryBonus = BUILDER
                 .comment("Mastery scaling: the per-cycle growth budget is")
@@ -1269,6 +1278,8 @@ public class Config {
     private static ModConfigSpec.DoubleValue plantRootsRegen;
     private static ModConfigSpec.IntValue plantVerdantRadius;
     private static ModConfigSpec.IntValue plantVerdantMasteryRadiusBonus;
+    private static ModConfigSpec.IntValue plantVerdantGrowthTargets;
+    private static ModConfigSpec.IntValue plantVerdantGrowthTargetsMasteryBonus;
     private static ModConfigSpec.IntValue plantVerdantGrowthTicks;
     private static ModConfigSpec.DoubleValue plantVerdantGrowthMasteryBonus;
     private static ModConfigSpec.DoubleValue plantTreeLightIntervalSeconds;
@@ -1558,6 +1569,8 @@ public class Config {
     }
     public static int plantVerdantRadius() { return plantVerdantRadius.get(); }
     public static int plantVerdantMasteryRadiusBonus() { return plantVerdantMasteryRadiusBonus.get(); }
+    public static int plantVerdantGrowthTargets() { return plantVerdantGrowthTargets.get(); }
+    public static int plantVerdantGrowthTargetsMasteryBonus() { return plantVerdantGrowthTargetsMasteryBonus.get(); }
     public static int plantVerdantGrowthTicks() { return plantVerdantGrowthTicks.get(); }
     public static double plantVerdantGrowthMasteryBonus() { return plantVerdantGrowthMasteryBonus.get(); }
     public static int plantTreeLightIntervalTicks() {
