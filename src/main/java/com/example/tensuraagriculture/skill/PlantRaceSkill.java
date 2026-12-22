@@ -53,7 +53,10 @@ public class PlantRaceSkill extends Skill {
 
     @Override
     public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) {
-        return false;
+        // Only Photosynthesis is player-toggleable; the other passives
+        // are always-on. Auto-granted instances start toggled ON.
+        return com.example.tensuraagriculture.race.PlantSkills.PHOTOSYNTHESIS_ID
+                .equals(getRegistryName());
     }
 
     @Override

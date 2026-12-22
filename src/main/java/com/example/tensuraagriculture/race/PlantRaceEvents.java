@@ -64,8 +64,10 @@ public final class PlantRaceEvents {
         long now = player.level().getGameTime();
 
         // Photosynthesis: stages 1-4 (World Tree's Light replaces it at 5).
+        // Player-toggleable via its intrinsic skill instance.
         if (stage.index() <= PlantStage.ELDER_TREANT.index()
                 && Config.plantSkillEnabled("photosynthesis")
+                && photosynthesisToggled(player)
                 && s.tick % Config.plantPhotoIntervalTicks() == 0) {
             photosynthesisPulse(player);
         }
@@ -140,6 +142,14 @@ public final class PlantRaceEvents {
     }
 
     // --- Photosynthesis ---
+
+    /** The intrinsic skill instance's toggle state; fail-open if unlearned. */
+    private static boolean photosynthesisToggled(ServerPlayer player) {
+        return io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(player)
+                .getSkill(PlantSkills.PHOTOSYNTHESIS_ID)
+                .map(io.github.manasmods.manascore.skill.api.ManasSkillInstance::isToggled)
+                .orElse(true);
+    }
 
     private static void photosynthesisPulse(ServerPlayer player) {
         Level level = player.level();
