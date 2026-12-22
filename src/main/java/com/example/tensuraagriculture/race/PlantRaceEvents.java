@@ -90,12 +90,13 @@ public final class PlantRaceEvents {
                             Config.plantPhotoMasteryBonus()));
         }
 
-        // Deep Roots: stages 3+.
+        // Deep Roots: stages 3+. Buildup always updates so toggling the
+        // skill off lets it decay instead of freezing.
         if (stage.index() >= PlantStage.TREANT.index()
-                && Config.plantSkillEnabled("deep_roots")
-                && skillToggled(player, PlantSkills.DEEP_ROOTS_ID)) {
+                && Config.plantSkillEnabled("deep_roots")) {
             updateRoots(player, stage, s);
-            if (s.rootsBuildup > 0 && s.tick % Config.plantRootsPulseTicks() == 0) {
+            if (s.rootsBuildup > 0 && s.tick % Config.plantRootsPulseTicks() == 0
+                    && skillToggled(player, PlantSkills.DEEP_ROOTS_ID)) {
                 player.heal(Config.plantRootsRegen() * (float) s.rootsBuildup
                         * (float) masteryScale(player, PlantSkills.DEEP_ROOTS_ID,
                                 Config.plantDeepRootsMasteryBonus()));
@@ -128,10 +129,12 @@ public final class PlantRaceEvents {
             }
 
             // World Root: domain forms after stillness on any ground.
-            if (Config.plantSkillEnabled("world_root")
-                    && skillToggled(player, PlantSkills.WORLD_ROOT_ID)) {
+            // Buildup always updates so toggling the skill off lets the
+            // domain fade instead of freezing at its current strength.
+            if (Config.plantSkillEnabled("world_root")) {
                 updateDomain(player, s);
-                if (s.domainBuildup > 0) {
+                if (s.domainBuildup > 0
+                        && skillToggled(player, PlantSkills.WORLD_ROOT_ID)) {
                     worldRootTick(player, s, now);
                 }
             }
@@ -244,6 +247,7 @@ public final class PlantRaceEvents {
         event.setCanceled(true);
         player.setHealth(player.getMaxHealth());
         player.removeAllEffects();
+        player.clearFire();
         PlantRaceData.setRevivalReadyAt(player,
                 now + Config.plantOneOnlyRevivalCooldownTicks());
         player.sendSystemMessage(Component.translatable(
@@ -307,7 +311,12 @@ public final class PlantRaceEvents {
             int hunger = (int) Math.round(Config.plantPhotoHunger() * scale);
             if (hunger > 0) {
                 FoodData food = player.getFoodData();
-                food.eat(hunger, Config.plantPhotoSaturation() * (float) scale);
+                food.eat(hunger, 0.0f);
+                float sat = Config.plantPhotoSaturation() * (float) scale;
+                if (sat > 0) {
+                    food.setSaturation(Math.min(food.getFoodLevel(),
+                            food.getSaturationLevel() + sat));
+                }
             }
             double magicule = Config.plantPhotoMagicule() * scale;
             if (magicule > 0) {
@@ -457,7 +466,12 @@ public final class PlantRaceEvents {
         int hunger = (int) Math.round(Config.plantTreeLightHunger() * mult);
         if (hunger > 0) {
             FoodData food = player.getFoodData();
-            food.eat(hunger, Config.plantTreeLightSaturation() * (float) mult);
+            food.eat(hunger, 0.0f);
+            float sat = Config.plantTreeLightSaturation() * (float) mult;
+            if (sat > 0) {
+                food.setSaturation(Math.min(food.getFoodLevel(),
+                        food.getSaturationLevel() + sat));
+            }
         }
         float health = Config.plantTreeLightHealth() * (float) mult;
         if (health > 0 && player.getHealth() < player.getMaxHealth()) {
