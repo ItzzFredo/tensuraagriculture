@@ -76,10 +76,16 @@ public final class PlantSizeData {
         }
         tag.putLong(NBT_MASTERY_READY,
                 now + Config.plantSizeMasteryCooldownTicks());
+        double points = Config.plantSizeMasteryPoints();
         io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(player)
                 .getSkill(com.example.tensuraagriculture.race.PlantSkills.PLANT_SIZE_ID)
-                .ifPresent(instance -> instance.addMasteryPoint(player,
-                        Config.plantSizeMasteryPoints()));
+                .ifPresent(instance -> {
+                    instance.addMasteryPoint(player, points);
+                    TensuraAgriculture.LOGGER.info(
+                            "Plant Size mastery grant for {}: +{} -> {}",
+                            player.getGameProfile().getName(), points,
+                            instance.getMastery());
+                });
     }
 
     public static double clamp(double scale) {

@@ -48,7 +48,9 @@ public class PlantSizeSkill extends Skill {
 
     @Override
     public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) {
-        return Config.plantRaceEnabled() && Config.plantSkillEnabled("plant_size");
+        // Active skill — no toggle; mastery comes from resizing, not
+        // from being toggled on.
+        return false;
     }
 
     @Override
