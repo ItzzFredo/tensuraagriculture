@@ -205,6 +205,14 @@ public final class PlantRaceEvents {
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player && enabled()) {
             PlantRaceData.syncSoloTrialStat(player);
+            // Players who evolved to Yggdrasilian before Photosynthesis
+            // removal shipped may still have it learned.
+            if (PlantRaces.stageOf(player) == PlantStage.YGGDRASILIAN
+                    && SkillAPI.getSkillsFrom(player)
+                            .getSkill(PlantSkills.PHOTOSYNTHESIS_ID).isPresent()) {
+                SkillAPI.getSkillsFrom(player)
+                        .forgetSkill(PlantSkills.PHOTOSYNTHESIS_ID);
+            }
         }
     }
 
