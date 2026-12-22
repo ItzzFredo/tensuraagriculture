@@ -169,9 +169,17 @@ public class DaVinciSkill extends Skill {
         if (!(entity instanceof Player player) || player.level().isClientSide()) {
             return;
         }
+        // Mastery accrues while toggled on, on Tensura's standard cadence
+        // (same as Undertow/Ore Sense and Tensura's own passive skills).
+        var tag = instance.getOrCreateTag();
+        int ticks = tag.getInt("da_vinci_mastery_ticks") + 1;
+        tag.putInt("da_vinci_mastery_ticks", ticks);
+        if (instance.isToggled() && Config.daVinciEnabled()
+                && ticks % BASE_CONFIG.Mastery.masteryActivateTime == 0) {
+            instance.addMasteryPoint(player);
+        }
         // Refresh passives ~once per second (Polymath's Blessing count
         // and config changes are picked up here).
-        var tag = instance.getOrCreateTag();
         long now = player.level().getGameTime();
         if (now - tag.getLong("da_vinci_tick") < 20) {
             return;
