@@ -194,7 +194,8 @@ public class DaVinciSkill extends Skill {
         setModifier(entity, TensuraAttributes.ABILITY_MASTERY_GAIN,
                 mod("mastery_gain"), Config.daVinciMasteryGainBonus());
         setModifier(entity, TensuraAttributes.ABILITY_LEARNING_GAIN,
-                mod("learning_gain"), Config.daVinciLearningGainBonus());
+                mod("learning_gain"),
+                Config.daVinciLearningGainBonus() + Config.daVinciLearningSpeedBonus());
         // Efficient Genius
         setModifier(entity, TensuraAttributes.MAGIC_COST_MULTIPLIER,
                 mod("magic_cost"), -Config.daVinciMagicCostReduction());
