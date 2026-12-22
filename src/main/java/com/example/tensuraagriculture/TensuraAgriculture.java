@@ -61,6 +61,11 @@ public class TensuraAgriculture {
             // Plant race line (Sproutling -> Yggdrasilian). Registered
             // unconditionally; Config.plantRaceEnabled() gates effects.
             com.example.tensuraagriculture.race.PlantRaces.register();
+            // Add Sproutling to Tensura's starting race pools once configs
+            // are loaded (the lists are read live by the race menu).
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                    net.neoforged.neoforge.event.server.ServerStartedEvent.class,
+                    e -> com.example.tensuraagriculture.race.PlantRaceSelection.inject());
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onIncomingDamage);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
