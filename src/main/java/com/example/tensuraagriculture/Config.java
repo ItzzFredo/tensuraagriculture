@@ -1086,12 +1086,15 @@ public class Config {
         BUILDER.push("jump");
         BUILDER.comment("Yggdrasilian: jump bonus while Plant Size is x1.0")
                 .comment("or larger (shrinking below x1.0 disables it).")
+                .comment("The bonus is multiplied by the current size")
+                .comment("multiplier, so bigger plants jump higher.")
                 .comment("Added to the player's jump_strength attribute;")
-                .comment("vanilla base is 0.42 (~1.25 blocks). 0.2 reaches")
-                .comment("roughly 2.4 blocks — enough for 2-high ledges.");
+                .comment("vanilla base is 0.42 (~1.25 blocks). 0.25 reaches")
+                .comment("roughly 2.8 blocks at x1.0 — enough for 2-high")
+                .comment("ledges, and grows to ~4+ blocks at x2.0.");
         plantJumpStrengthBonus = BUILDER
-                .comment("Flat jump_strength bonus for Yggdrasilian.")
-                .defineInRange("strength_bonus", 0.2, 0.0, 2.0);
+                .comment("Jump_strength bonus per x1.0 of Plant Size.")
+                .defineInRange("strength_bonus", 0.25, 0.0, 2.0);
         BUILDER.pop();
 
         BUILDER.push("evolution");

@@ -103,7 +103,7 @@ public final class PlantSizeData {
      * SCALE uses ADD_MULTIPLIED_TOTAL so the chosen multiplier stacks
      * multiplicatively on top of the race's own size bonus. The jump
      * bonus only applies at Yggdrasilian while the size is not shrunk
-     * below x1.0.
+     * below x1.0, and grows with the size multiplier.
      */
     public static void refresh(ServerPlayer player) {
         if (!Config.plantRaceEnabled()) {
@@ -131,12 +131,14 @@ public final class PlantSizeData {
         AttributeInstance jumpAttr = player.getAttribute(
                 net.minecraft.world.entity.ai.attributes.Attributes.JUMP_STRENGTH);
         if (jumpAttr != null) {
+            // Epsilon: scroll steps are 0.1, so 1.0 can be stored as
+            // 0.9999999999999999 after shrink/grow cycles.
             boolean jumping = stage == PlantStage.YGGDRASILIAN
-                    && scale >= 1.0
+                    && scale >= 1.0 - 1.0E-6
                     && Config.plantJumpStrengthBonus() > 0.0;
             if (jumping) {
                 jumpAttr.addOrReplacePermanentModifier(new AttributeModifier(
-                        JUMP_MOD, Config.plantJumpStrengthBonus(),
+                        JUMP_MOD, Config.plantJumpStrengthBonus() * scale,
                         AttributeModifier.Operation.ADD_VALUE));
             } else {
                 jumpAttr.removeModifier(JUMP_MOD);
