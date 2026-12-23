@@ -438,6 +438,24 @@ public final class ProdigyEvents {
         event.setCost(Math.max(1L, (long) Math.ceil(event.getCost() * keep)));
     }
 
+    /**
+     * Bonus drops (Salvager, Dexterous, Fortune's Touch) are limited to
+     * natural ores and mature crops the player's tool can actually
+     * harvest — never arbitrary placeable blocks, block entities, or
+     * immature crops, so placed diamond blocks / shulker boxes can't
+     * be duped.
+     */
+    private static boolean bonusDropEligible(ServerPlayer player, BlockState state) {
+        if (state.isAir() || state.hasBlockEntity()
+                || !player.hasCorrectToolForDrops(state)) {
+            return false;
+        }
+        if (state.getBlock() instanceof CropBlock crop) {
+            return crop.isMaxAge(state);
+        }
+        return OreSenseData.isOreBlock(state);
+    }
+
     /** Rolls a chance and spawns one item from the block's real drop table. */
     private static void bonusDrop(ServerPlayer player, BlockEvent.BreakEvent event,
             double chancePercent) {
@@ -446,7 +464,8 @@ public final class ProdigyEvents {
             return;
         }
         BlockState state = event.getState();
-        if (state.isAir() || !(player.level() instanceof ServerLevel level)) {
+        if (!bonusDropEligible(player, state)
+                || !(player.level() instanceof ServerLevel level)) {
             return;
         }
         List<ItemStack> drops = Block.getDrops(state, level, event.getPos(),
