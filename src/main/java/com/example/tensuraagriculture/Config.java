@@ -395,6 +395,12 @@ public class Config {
     }
 
     static {
+        // Must be a spec value: NeoForge strips undefined keys on save,
+        // which made migrateLegacyConfig() re-run its resets every launch.
+        // Default = current version so fresh configs never migrate.
+        BUILDER.comment("Internal config schema version — do not edit.")
+                .defineInRange("schema_version", CONFIG_SCHEMA_VERSION, 0, 1000000);
+
         BUILDER.push("crops");
         for (TensuraCrops.CropDefBase def : TensuraCrops.allDefs()) {
             BUILDER.push(def.name());
