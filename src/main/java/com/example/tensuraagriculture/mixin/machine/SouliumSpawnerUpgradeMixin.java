@@ -28,8 +28,6 @@ public abstract class SouliumSpawnerUpgradeMixin {
     @Inject(method = "tick", at = @At("RETURN"), remap = false)
     private static void tensuraagriculture$magiciumFuelCapacity(Level level, BlockPos pos,
             BlockState state, SouliumSpawnerTileEntity te, CallbackInfo ci) {
-        if (MagiciumUpgradeStats.hasMagiciumUpgrade(te)) {
-            te.getEnergy().setMaxEnergyStorage(MagiciumUpgradeStats.FUEL_CAPACITY);
-        }
+        MagiciumUpgradeStats.syncFuelCapacity(te, te.getEnergy());
     }
 }

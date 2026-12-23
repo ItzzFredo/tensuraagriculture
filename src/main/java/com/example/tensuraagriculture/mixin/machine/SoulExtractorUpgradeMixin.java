@@ -28,8 +28,6 @@ public abstract class SoulExtractorUpgradeMixin {
     @Inject(method = "tick", at = @At("RETURN"), remap = false)
     private static void tensuraagriculture$magiciumFuelCapacity(Level level, BlockPos pos,
             BlockState state, SoulExtractorTileEntity te, CallbackInfo ci) {
-        if (MagiciumUpgradeStats.hasMagiciumUpgrade(te)) {
-            te.getEnergy().setMaxEnergyStorage(MagiciumUpgradeStats.FUEL_CAPACITY);
-        }
+        MagiciumUpgradeStats.syncFuelCapacity(te, te.getEnergy());
     }
 }

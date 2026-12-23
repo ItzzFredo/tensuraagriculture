@@ -1,6 +1,8 @@
 package com.example.tensuraagriculture;
 
+import com.blakebr0.cucumber.energy.DynamicEnergyStorage;
 import com.blakebr0.mysticalagriculture.api.machine.IUpgradeableMachine;
+import com.blakebr0.mysticalagriculture.api.machine.MachineUpgradeTier;
 
 /**
  * Shared helpers for the Magicium machine upgrade. The upgrade item reports
@@ -32,5 +34,28 @@ public final class MagiciumUpgradeStats {
      */
     public static int fuelUsage(int awakenedResult) {
         return Math.max(1, awakenedResult * 2 / 3);
+    }
+
+    /**
+     * Keeps the energy buffer at the right capacity every tick. MA only
+     * recalculates when its tier enum changes — but Magicium reports
+     * AWAKENED_SUPREMIUM, so swapping Magicium for a plain Awakened
+     * upgrade leaves our 960k capacity stuck until reload. Enforce the
+     * correct value (Magicium's, or MA's tier-based one) every tick.
+     */
+    public static void syncFuelCapacity(IUpgradeableMachine machine,
+            DynamicEnergyStorage energy) {
+        if (hasMagiciumUpgrade(machine)) {
+            energy.setMaxEnergyStorage(FUEL_CAPACITY);
+            return;
+        }
+        MachineUpgradeTier tier = machine.getMachineTier();
+        if (tier == null) {
+            energy.resetMaxEnergyStorage();
+        } else {
+            // All five machines use 80000 as MA's base fuel capacity.
+            energy.setMaxEnergyStorage(
+                    (int) (80_000.0 * tier.getFuelCapacityMultiplier()));
+        }
     }
 }
