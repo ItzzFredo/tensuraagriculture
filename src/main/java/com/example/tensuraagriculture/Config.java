@@ -1680,6 +1680,21 @@ public class Config {
         return featureDefaults.get(feature);
     }
 
+    /** The loaded common ModConfig, captured on ModConfigEvent.Loading. */
+    private static net.neoforged.fml.config.ModConfig loadedConfig;
+
+    /** Called from the ModConfigEvent.Loading listener. */
+    public static void onConfigLoaded(net.neoforged.fml.config.ModConfig config) {
+        loadedConfig = config;
+    }
+
+    /** Persists runtime changes (e.g. /tensuraagriculture config set) to disk. */
+    public static void saveConfig() {
+        if (loadedConfig != null) {
+            loadedConfig.save();
+        }
+    }
+
     /** Sets a feature toggle at runtime; persists to the config file. */
     public static boolean setFeatureEnabled(String feature, boolean value) {
         ModConfigSpec.BooleanValue v = featureToggle(feature);

@@ -304,6 +304,7 @@ public final class TensuraAgricultureCommand {
             return 0;
         }
         TensuraCrops.applyConfig();
+        Config.saveConfig();
         // Recipe conditions (ours and Mystical Agriculture's crop conditions)
         // are only re-evaluated on a datapack reload — trigger the same
         // reload /reload does so toggles take effect in one step. Pass the
@@ -348,6 +349,7 @@ public final class TensuraAgricultureCommand {
             }
         }
         TensuraCrops.applyConfig();
+        Config.saveConfig();
         net.minecraft.server.commands.ReloadCommand.reloadPacks(
                 new java.util.ArrayList<>(ctx.getSource().getServer()
                         .getPackRepository().getSelectedIds()),

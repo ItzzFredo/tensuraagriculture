@@ -235,7 +235,10 @@ public class TensuraAgriculture {
 
         // Crop config values can't be read during registration (the config file
         // isn't loaded yet), so apply them once the config loads and on reloads.
-        modEventBus.addListener(ModConfigEvent.Loading.class, event -> TensuraCrops.applyConfig());
+        modEventBus.addListener(ModConfigEvent.Loading.class, event -> {
+            Config.onConfigLoaded(event.getConfig());
+            TensuraCrops.applyConfig();
+        });
         modEventBus.addListener(ModConfigEvent.Reloading.class, event -> TensuraCrops.applyConfig());
     }
 }
