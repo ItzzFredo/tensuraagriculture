@@ -125,10 +125,6 @@ public final class ProdigyEvents {
         // Survivor XP: damage taken.
         if (event.getAmount() > 0) {
             ProdigyXp.addXp(player, ProdigyXp.Source.SURVIVOR, ProdigyXp.DAMAGE_TAKEN);
-            // Near-death bonus.
-            if (player.getHealth() / player.getMaxHealth() < 0.1) {
-                ProdigyXp.addXp(player, ProdigyXp.Source.SURVIVOR, ProdigyXp.NEAR_DEATH);
-            }
         }
 
         String key = ProdigyData.damageKey(source);
@@ -155,6 +151,13 @@ public final class ProdigyEvents {
     public static void onDamagePre(LivingDamageEvent.Pre event) {
         if (!(event.getEntity() instanceof ServerPlayer player) || !hasProdigy(player)) {
             return;
+        }
+        // Near-death Survivor XP: post-mitigation damage only — hits a
+        // shield (or armor) fully blocked have newDamage == 0 and must
+        // not count.
+        if (event.getNewDamage() > 0
+                && player.getHealth() / player.getMaxHealth() < 0.1) {
+            ProdigyXp.addXp(player, ProdigyXp.Source.SURVIVOR, ProdigyXp.NEAR_DEATH);
         }
         if (!Config.prodigySecondWindEnabled()
                 || !ProdigyEffects.hasNode(player, "survivor_second_wind")
