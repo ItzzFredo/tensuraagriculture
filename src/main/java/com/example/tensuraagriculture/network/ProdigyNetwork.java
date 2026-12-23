@@ -37,6 +37,7 @@ public final class ProdigyNetwork {
         registrar.playToClient(OpenTreePayload.TYPE, OpenTreePayload.CODEC, OpenTreePayload::handle);
         registrar.playToClient(TreeStatePayload.TYPE, TreeStatePayload.CODEC, TreeStatePayload::handle);
         registrar.playToClient(XpHudPayload.TYPE, XpHudPayload.CODEC, XpHudPayload::handle);
+        registrar.playToClient(MiningSpeedPayload.TYPE, MiningSpeedPayload.CODEC, MiningSpeedPayload::handle);
         registrar.playToServer(PurchasePayload.TYPE, PurchasePayload.CODEC, PurchasePayload::handle);
         registrar.playToServer(RespecPayload.TYPE, RespecPayload.CODEC, RespecPayload::handle);
     }
@@ -152,6 +153,26 @@ public final class ProdigyNetwork {
         }
     }
 
+    // ---------- S2C: Strong Arm mining speed (client drives break progress) ----------
+
+    public record MiningSpeedPayload(float mult) implements CustomPacketPayload {
+        public static final CustomPacketPayload.Type<MiningSpeedPayload> TYPE =
+                new CustomPacketPayload.Type<>(ProdigyNetwork.rl("mining_speed"));
+        public static final StreamCodec<FriendlyByteBuf, MiningSpeedPayload> CODEC = StreamCodec.of(
+                (buf, p) -> buf.writeFloat(p.mult),
+                buf -> new MiningSpeedPayload(buf.readFloat()));
+
+        @Override
+        public CustomPacketPayload.Type<? extends CustomPacketPayload> type() {
+            return TYPE;
+        }
+
+        public void handle(IPayloadContext context) {
+            context.enqueueWork(() -> com.example.tensuraagriculture.client.ProdigyClientState
+                    .setMiningSpeedMult(mult));
+        }
+    }
+
     // ---------- C2S ----------
 
     public record PurchasePayload(String nodeId) implements CustomPacketPayload {
@@ -225,6 +246,14 @@ public final class ProdigyNetwork {
                 ProdigyData.getXp(player), ProdigyData.getLevel(player),
                 ProdigyData.pointsAvailable(player), ProdigyData.spentPoints(player),
                 List.copyOf(ProdigyData.unlockedNodes(player)), messages));
+        sendMiningSpeedMult(player);
+    }
+
+    /** Pushes the Strong Arm multiplier; the client needs it for break progress. */
+    public static void sendMiningSpeedMult(ServerPlayer player) {
+        PacketDistributor.sendToPlayer(player, new MiningSpeedPayload(
+                (float) com.example.tensuraagriculture.prodigy.ProdigyEffects
+                        .miningSpeedMult(player)));
     }
 
     /**

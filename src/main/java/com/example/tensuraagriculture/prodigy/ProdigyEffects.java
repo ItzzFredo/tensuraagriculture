@@ -553,6 +553,19 @@ public final class ProdigyEffects {
         return 1.0 + stacks * pct / 100.0;
     }
 
+    /**
+     * Strong Arm total mining-speed multiplier: 1 + percent/100 scaled by
+     * Muscle Memory stacks. Computed server-side and synced to the client,
+     * which drives break progress.
+     */
+    public static double miningSpeedMult(Player player) {
+        double pct = sumParam(player, "mining_speed", "percent");
+        if (pct <= 0) {
+            return 1.0;
+        }
+        return 1.0 + pct / 100.0 * artisanStackMult(player);
+    }
+
     /** Harvester node: +% Prodigy XP from the artisan (farming/mining) source. */
     public static double artisanXpBonusPercent(Player player) {
         double pct = 0;

@@ -380,6 +380,10 @@ public final class ProdigyEvents {
 
         // Muscle Memory: record the action, then scale artisan magnitudes.
         ProdigyEffects.recordArtisanAction(player, crop ? "harvest" : "mine");
+        if (ProdigyEffects.sumParam(player, "mining_speed", "percent") > 0) {
+            com.example.tensuraagriculture.network.ProdigyNetwork
+                    .sendMiningSpeedMult(player);
+        }
         double stackMult = ProdigyEffects.artisanStackMult(player);
 
         // Dexterous: +% harvest yield on mature crops.
@@ -405,18 +409,26 @@ public final class ProdigyEvents {
         tryProspectorPulse(player);
     }
 
-    /** Strong Arm: +% block breaking speed. */
+    /**
+     * Strong Arm: +% block breaking speed. The client drives break
+     * progress, so the multiplier is computed server-side, synced via
+     * ProdigyNetwork, and applied on both sides.
+     */
     public static void onBreakSpeed(PlayerEvent.BreakSpeed event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || !hasProdigy(player)) {
+        Player player = event.getEntity();
+        double mult;
+        if (player instanceof ServerPlayer sp && hasProdigy(sp)) {
+            mult = ProdigyEffects.miningSpeedMult(sp);
+        } else if (player.level().isClientSide) {
+            mult = com.example.tensuraagriculture.client.ProdigyClientState
+                    .miningSpeedMult();
+        } else {
             return;
         }
-        double pct = ProdigyEffects.sumParam(player, "mining_speed", "percent");
-        if (pct <= 0) {
+        if (mult <= 1.0) {
             return;
         }
-        float mult = (float) (1.0
-                + pct / 100.0 * ProdigyEffects.artisanStackMult(player));
-        event.setNewSpeed(event.getNewSpeed() * mult);
+        event.setNewSpeed(event.getNewSpeed() * (float) mult);
     }
 
     /** Tinkerer: our paxels cost less XP levels and material to repair. */
