@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 
 import com.example.tensuraagriculture.Config;
+import com.example.tensuraagriculture.PersistedData;
 import com.example.tensuraagriculture.TensuraAgriculture;
 
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -30,11 +31,11 @@ public final class OreSenseData {
     private OreSenseData() {}
 
     private static CompoundTag data(Player player) {
-        return player.getPersistentData().getCompound(DATA_KEY);
+        return PersistedData.get(player, DATA_KEY);
     }
 
     private static void save(Player player, CompoundTag data) {
-        player.getPersistentData().put(DATA_KEY, data);
+        PersistedData.put(player, DATA_KEY, data);
     }
 
     public static boolean isOreBlock(BlockState state) {
@@ -130,7 +131,7 @@ public final class OreSenseData {
 
     /** Wipes all Ore Sense progress (mined count, discovered and selected ores). */
     public static void resetSenseData(Player player) {
-        player.getPersistentData().remove(DATA_KEY);
+        PersistedData.remove(player, DATA_KEY);
     }
 
     /** Marks the ore requirement as met and grants the learning instance. */
@@ -320,12 +321,12 @@ public final class OreSenseData {
             return;
         }
         long now = player.level().getGameTime();
-        var data = player.getPersistentData().getCompound(DATA_KEY);
+        var data = data(player);
         if (now - data.getLong("last_mastery") < 100) {
             return;
         }
         data.putLong("last_mastery", now);
-        player.getPersistentData().put(DATA_KEY, data);
+        save(player, data);
 
         var counts = scanSelectedOres(player);
         if (counts.isEmpty()) {

@@ -3,6 +3,8 @@ package com.example.tensuraagriculture.prodigy;
 import java.util.LinkedHashSet;
 import java.util.Set;
 
+import com.example.tensuraagriculture.PersistedData;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.StringTag;
@@ -21,11 +23,11 @@ public final class ProdigyData {
     private ProdigyData() {}
 
     private static CompoundTag data(Player player) {
-        return player.getPersistentData().getCompound(DATA_KEY);
+        return PersistedData.get(player, DATA_KEY);
     }
 
     private static void save(Player player, CompoundTag data) {
-        player.getPersistentData().put(DATA_KEY, data);
+        PersistedData.put(player, DATA_KEY, data);
     }
 
     // --- Hard Lessons: hits per damage type ---
@@ -81,7 +83,7 @@ public final class ProdigyData {
 
     /** Wipes all Prodigy progress (Hard Lessons, last-killer, tree state). */
     public static void reset(Player player) {
-        player.getPersistentData().remove(DATA_KEY);
+        PersistedData.remove(player, DATA_KEY);
     }
 
     // --- Talent tree: XP and level ---

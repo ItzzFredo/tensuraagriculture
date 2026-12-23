@@ -1,5 +1,7 @@
 package com.example.tensuraagriculture.race;
 
+import com.example.tensuraagriculture.PersistedData;
+
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -32,11 +34,11 @@ public final class PlantRaceData {
     private PlantRaceData() {}
 
     private static CompoundTag data(Player player) {
-        return player.getPersistentData().getCompound(DATA_KEY);
+        return PersistedData.get(player, DATA_KEY);
     }
 
     private static void save(Player player, CompoundTag data) {
-        player.getPersistentData().put(DATA_KEY, data);
+        PersistedData.put(player, DATA_KEY, data);
     }
 
     private static Stat<ResourceLocation> soloTrialStat() {
