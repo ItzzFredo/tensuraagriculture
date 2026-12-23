@@ -306,8 +306,11 @@ public final class TensuraAgricultureCommand {
         TensuraCrops.applyConfig();
         // Recipe conditions (ours and Mystical Agriculture's crop conditions)
         // are only re-evaluated on a datapack reload — trigger the same
-        // reload /reload does so toggles take effect in one step.
-        net.minecraft.server.commands.ReloadCommand.reloadPacks(java.util.List.of(),
+        // reload /reload does so toggles take effect in one step. Pass the
+        // currently selected packs or every optional datapack gets disabled.
+        net.minecraft.server.commands.ReloadCommand.reloadPacks(
+                new java.util.ArrayList<>(ctx.getSource().getServer()
+                        .getPackRepository().getSelectedIds()),
                 ctx.getSource());
         feedback(ctx, key + " = " + value
                 + " (saved to config; datapack reload started — recipes and EMI update automatically).");
@@ -345,7 +348,9 @@ public final class TensuraAgricultureCommand {
             }
         }
         TensuraCrops.applyConfig();
-        net.minecraft.server.commands.ReloadCommand.reloadPacks(java.util.List.of(),
+        net.minecraft.server.commands.ReloadCommand.reloadPacks(
+                new java.util.ArrayList<>(ctx.getSource().getServer()
+                        .getPackRepository().getSelectedIds()),
                 ctx.getSource());
         feedback(ctx, "All " + count + " features set to " + mode
                 + (mode.equals("default") ? " (spec defaults)" : "")
