@@ -69,15 +69,6 @@ public class SkillPotionItem extends Item {
             return null;
         }
 
-        /** All potion kinds that need a configurable catalyst. */
-        public static List<String> configNames() {
-            List<String> names = new ArrayList<>();
-            for (Kind k : values()) {
-                names.add(k.configName);
-            }
-            return names;
-        }
-
         /** Kinds backed by a skill category (used for blacklists). */
         public static List<String> categoryNames() {
             List<String> names = new ArrayList<>();
@@ -100,33 +91,6 @@ public class SkillPotionItem extends Item {
             return names;
         }
 
-        public static String defaultCatalyst(String configName) {
-            return switch (configName) {
-                case "common" -> "mysticalagriculture:inferium_essence";
-                case "resistance" -> "tensura:monster_leather_b";
-                case "intrinsic" -> "tensura:monster_leather_a";
-                case "extra" -> "tensura:moonlight";
-                case "unique" -> "tensura:zane_blood";
-                case "ultimate" -> "tensura:hihiirokane_ingot";
-                case "magic" -> "tensura:grimoire";
-                case "battlewill" -> "tensura:battlewill_manual";
-                case "spiritual" -> "tensura:elemental_essence";
-                case "mastery" -> "tensura:high_magisteel_ingot";
-                default -> "minecraft:stick";
-            };
-        }
-
-        /** Skill essence items required per potion, next to one catalyst. */
-        public static int defaultEssenceCount(String configName) {
-            return switch (configName) {
-                case "common" -> 1;
-                case "resistance", "intrinsic", "magic", "battlewill" -> 2;
-                case "extra", "spiritual", "mastery" -> 3;
-                case "unique" -> 4;
-                case "ultimate" -> 8;
-                default -> 1;
-            };
-        }
     }
 
     private final Kind kind;

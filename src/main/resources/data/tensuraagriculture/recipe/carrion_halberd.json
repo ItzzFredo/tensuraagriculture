@@ -1,21 +1,20 @@
 {
- "type": "tensuraagriculture:essence_craft",
+ "type": "minecraft:crafting_shapeless",
  "ingredients": [
   {
-   "item": "mysticalagriculture:carrion_essence",
-   "count": 64
+   "item": "mysticalagriculture:carrion_essence"
   },
   {
-   "item": "tensura:dragon_essence",
-   "count": 16
+   "item": "tensura:dragon_essence"
   },
   {
-   "item": "mysticalagriculture:beast_horn_essence",
-   "count": 32
+   "item": "mysticalagriculture:beast_horn_essence"
   }
  ],
- "result_item": "tensura_neb:white_tiger_azure_dragon_halberd",
- "result_count": 1,
+ "result": {
+  "id": "tensura_neb:white_tiger_azure_dragon_halberd",
+  "count": 1
+ },
  "neoforge:conditions": [
   {
    "type": "neoforge:mod_loaded",

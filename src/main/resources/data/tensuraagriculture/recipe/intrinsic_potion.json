@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#X#",
+    " & "
+  ],
+  "key": {
+    "#": {
+      "item": "mysticalagriculture:skill_essence"
+    },
+    "X": {
+      "item": "tensura:monster_leather_a"
+    },
+    "&": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "id": "tensuraagriculture:intrinsic_potion",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "potion:intrinsic"
+    },
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "crop:skill"
+    }
+  ]
+}

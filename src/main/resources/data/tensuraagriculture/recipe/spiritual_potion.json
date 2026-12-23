@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#X#",
+    " & "
+  ],
+  "key": {
+    "#": {
+      "item": "mysticalagriculture:skill_essence"
+    },
+    "X": {
+      "item": "tensura:elemental_essence"
+    },
+    "&": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "id": "tensuraagriculture:spiritual_potion",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "potion:spiritual"
+    },
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "crop:skill"
+    }
+  ]
+}

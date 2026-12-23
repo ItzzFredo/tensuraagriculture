@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#X#",
+    " & "
+  ],
+  "key": {
+    "#": {
+      "item": "mysticalagriculture:skill_essence"
+    },
+    "X": {
+      "item": "tensura:zane_blood"
+    },
+    "&": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "id": "tensuraagriculture:unique_potion",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "potion:unique"
+    },
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "crop:skill"
+    }
+  ]
+}

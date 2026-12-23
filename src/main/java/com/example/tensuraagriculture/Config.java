@@ -279,8 +279,6 @@ public class Config {
     public static final Map<String, CropSettings> crops = new LinkedHashMap<>();
     /** Souls required to fill one soul jar, per mob crop (mob crops only). */
     public static final Map<String, ModConfigSpec.DoubleValue> mobCropSouls = new LinkedHashMap<>();
-    private static final Map<String, ModConfigSpec.ConfigValue<String>> skillPotionCatalysts = new LinkedHashMap<>();
-    private static final Map<String, ModConfigSpec.IntValue> skillPotionEssenceCounts = new LinkedHashMap<>();
     private static final Map<String, ModConfigSpec.ConfigValue<java.util.List<? extends String>>> skillPotionBlacklists = new LinkedHashMap<>();
     private static final Map<SkillPotionItem.Kind, ModConfigSpec.BooleanValue> potionEnabled =
             new java.util.EnumMap<>(SkillPotionItem.Kind.class);
@@ -584,25 +582,6 @@ public class Config {
         skillPotionMasteryPercent = BUILDER
                 .comment("Fraction of a skill's max mastery granted by the Mastery Potion (0.25 = 25%).")
                 .defineInRange("mastery_percent", 0.25, 0.0, 1.0);
-        BUILDER.pop();
-
-        BUILDER.push("catalysts");
-        BUILDER.comment("Item id used as the second ingredient for each skill potion, next to skill essence.");
-        for (String kind : SkillPotionItem.Kind.configNames()) {
-            skillPotionCatalysts.put(kind, BUILDER
-                    .comment("Catalyst item id for the " + kind + " potion.")
-                    .define(kind + "_catalyst", SkillPotionItem.Kind.defaultCatalyst(kind)));
-        }
-        BUILDER.pop();
-
-        BUILDER.push("essence_counts");
-        BUILDER.comment("Skill essence items required per potion, next to one catalyst.",
-                "The crafting grid holds 9 slots, so 8 essences + 1 catalyst is the maximum.");
-        for (String kind : SkillPotionItem.Kind.configNames()) {
-            skillPotionEssenceCounts.put(kind, BUILDER
-                    .comment("Essence count for the " + kind + " potion.")
-                    .defineInRange(kind, SkillPotionItem.Kind.defaultEssenceCount(kind), 0, 64));
-        }
         BUILDER.pop();
 
         BUILDER.push("blacklists");
@@ -1501,11 +1480,6 @@ public class Config {
     public static int spiritLesserWeight() { return spiritLesserWeight.get(); }
     public static int spiritMediumWeight() { return spiritMediumWeight.get(); }
     public static int spiritGreaterWeight() { return spiritGreaterWeight.get(); }
-    public static String skillPotionCatalyst(String kind) { return skillPotionCatalysts.get(kind).get(); }
-    public static int skillPotionEssenceCount(String kind) {
-        var v = skillPotionEssenceCounts.get(kind);
-        return v == null ? SkillPotionItem.Kind.defaultEssenceCount(kind) : v.get();
-    }
     public static java.util.List<? extends String> skillPotionBlacklist(String kind) {
         var v = skillPotionBlacklists.get(kind);
         return v == null ? java.util.List.of() : v.get();

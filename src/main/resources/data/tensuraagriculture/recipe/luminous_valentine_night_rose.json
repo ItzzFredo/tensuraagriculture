@@ -1,21 +1,20 @@
 {
- "type": "tensuraagriculture:essence_craft",
+ "type": "minecraft:crafting_shapeless",
  "ingredients": [
   {
-   "item": "mysticalagriculture:luminous_valentine_essence",
-   "count": 64
+   "item": "mysticalagriculture:luminous_valentine_essence"
   },
   {
-   "item": "mysticalagriculture:zane_blood_essence",
-   "count": 48
+   "item": "mysticalagriculture:zane_blood_essence"
   },
   {
-   "item": "mysticalagriculture:monster_leather_special_a_essence",
-   "count": 16
+   "item": "mysticalagriculture:monster_leather_special_a_essence"
   }
  ],
- "result_item": "tensura_neb:night_rose",
- "result_count": 1,
+ "result": {
+  "id": "tensura_neb:night_rose",
+  "count": 1
+ },
  "neoforge:conditions": [
   {
    "type": "neoforge:mod_loaded",

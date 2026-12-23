@@ -17,7 +17,7 @@ Run after each jar sync. Items marked VERIFY could not be checked from the jar a
 
 ## Potions / bottles (Phase C)
 
-- [ ] Skill potion: 2 essences + catalyst works for Resistance; 1 essence does not. Defaults: common 1, resistance/intrinsic/magic/battlewill 2, extra/spiritual/mastery 3, unique 4, ultimate 8 (config `skill_potions.essence_counts`).
+- [ ] Skill potion: shaped recipe — 5 skill essence + catalyst + glass bottle (### / #X# / " & "). All 10 kinds craft and show in JEI.
 - [ ] Life bottle: set `life_bottles.max_per_type = 2`, drink 3, die, reload: third drink refused, counter persists. Cap off again: unlimited, +10% each.
 - [ ] `diminishing_returns = true`, `diminishing_factor = 0.5`: boosts decay per prior drink.
 

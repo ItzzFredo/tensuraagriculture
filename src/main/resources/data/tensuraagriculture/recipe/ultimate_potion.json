@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#X#",
+    " & "
+  ],
+  "key": {
+    "#": {
+      "item": "mysticalagriculture:skill_essence"
+    },
+    "X": {
+      "item": "tensura:hihiirokane_ingot"
+    },
+    "&": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "id": "tensuraagriculture:ultimate_potion",
+    "count": 1
+  },
+  "neoforge:conditions": [
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "potion:ultimate"
+    },
+    {
+      "type": "tensuraagriculture:feature_enabled",
+      "feature": "crop:skill"
+    }
+  ]
+}

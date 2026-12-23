@@ -1,6 +1,25 @@
 {
-  "type": "tensuraagriculture:skill_potion",
-  "potion": "battlewill",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "#X#",
+    " & "
+  ],
+  "key": {
+    "#": {
+      "item": "mysticalagriculture:skill_essence"
+    },
+    "X": {
+      "item": "tensura:battlewill_manual"
+    },
+    "&": {
+      "item": "minecraft:glass_bottle"
+    }
+  },
+  "result": {
+    "id": "tensuraagriculture:battlewill_potion",
+    "count": 1
+  },
   "neoforge:conditions": [
     {
       "type": "tensuraagriculture:feature_enabled",
