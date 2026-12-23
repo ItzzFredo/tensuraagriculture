@@ -107,6 +107,23 @@ public class EssenceCraftRecipe implements CraftingRecipe {
                 : new ItemStack(result, resultCount);
     }
 
+    /**
+     * matches() requires the grid to contain EXACTLY the listed stacks,
+     * so every non-empty slot is consumed whole — the vanilla default
+     * would only shrink each slot by one item.
+     */
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+        NonNullList<ItemStack> list = NonNullList.withSize(input.size(), ItemStack.EMPTY);
+        for (int i = 0; i < input.size(); i++) {
+            ItemStack stack = input.getItem(i);
+            if (!stack.isEmpty()) {
+                list.set(i, stack.getCraftingRemainingItem());
+            }
+        }
+        return list;
+    }
+
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return width * height >= ingredients.size();

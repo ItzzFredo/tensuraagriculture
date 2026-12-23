@@ -86,6 +86,24 @@ public class SkillPotionRecipe implements CraftingRecipe {
         return getResultItem(registries);
     }
 
+    /**
+     * matches() requires the exact essence count plus one catalyst, so
+     * every matched stack is consumed whole — the vanilla default would
+     * only shrink each slot by one item (a stack of essence would craft
+     * a potion for a single essence).
+     */
+    @Override
+    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
+        NonNullList<ItemStack> list = NonNullList.withSize(input.size(), ItemStack.EMPTY);
+        for (int i = 0; i < input.size(); i++) {
+            ItemStack stack = input.getItem(i);
+            if (!stack.isEmpty()) {
+                list.set(i, stack.getCraftingRemainingItem());
+            }
+        }
+        return list;
+    }
+
     @Override
     public boolean canCraftInDimensions(int width, int height) {
         return width * height >= 2;
