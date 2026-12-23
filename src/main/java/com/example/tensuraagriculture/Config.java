@@ -83,7 +83,36 @@ public class Config {
                     .replace("vertical_range", "range");
 
             int stored = storedSchemaVersion(migrated);
+            if (stored < 1 && looksLikeRecentBuild(migrated)) {
+                // schema_version was stripped by NeoForge on builds that
+                // predate it being defined in the spec, so files written
+                // by recent builds read as v0 and would get one final
+                // unwanted reset of crop tiers and mob souls. Stamp the
+                // version and skip the resets entirely.
+                migrated = setSchemaVersion(migrated, CONFIG_SCHEMA_VERSION);
+                TensuraAgriculture.LOGGER.info(
+                        "Config has no schema_version but matches a recent "
+                                + "build; skipping migration resets");
+                if (!migrated.equals(text)) {
+                    java.nio.file.Files.writeString(file, migrated);
+                }
+                return;
+            }
             if (stored < 1) {
+                // Cannot tell an ancient config from a stripped recent
+                // one — preserve the file before resetting anything.
+                try {
+                    java.nio.file.Path bak = file.resolveSibling(
+                            file.getFileName() + ".bak");
+                    java.nio.file.Files.copy(file, bak,
+                            java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                    TensuraAgriculture.LOGGER.info(
+                            "Config schema v{} -> v1: backed up pre-migration "
+                                    + "config to {}", stored, bak);
+                } catch (java.io.IOException e) {
+                    TensuraAgriculture.LOGGER.warn(
+                            "Failed to back up pre-migration config", e);
+                }
                 int[] reset = {0};
                 migrated = resetCropTiersToDefaults(migrated, reset);
                 TensuraAgriculture.LOGGER.info(
@@ -134,6 +163,28 @@ public class Config {
         } catch (Exception e) {
             TensuraAgriculture.LOGGER.warn("Failed to migrate legacy config keys", e);
         }
+    }
+
+    /**
+     * Keys/sections that only exist in recent builds. A config missing
+     * schema_version but containing any of these was written after the
+     * last schema-affecting change, so its values are already current
+     * and must not be reset.
+     */
+    private static final String[] RECENT_BUILD_MARKERS = {
+            "[skill_protection]",   // copy/steal protection section
+            "copy_steal_protection",
+            "mastery_points",       // plant_size mastery grants
+            "growth_targets",       // verdant_touch multi-crop growth
+            "growth_targets_mastery_bonus" };
+
+    private static boolean looksLikeRecentBuild(String toml) {
+        for (String marker : RECENT_BUILD_MARKERS) {
+            if (toml.contains(marker)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static int storedSchemaVersion(String toml) {
