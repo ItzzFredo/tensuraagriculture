@@ -220,11 +220,13 @@ public final class TensuraAgricultureCommand {
     private static int prodigyPoints(CommandContext<CommandSourceStack> ctx, int points,
             Player player) {
         // Points are derived (level - spent); adjust the level to yield the
-        // requested available points, capped at the level ceiling.
+        // requested available points, capped at the level ceiling. XP must
+        // be set too — addXp() recomputes level from XP and would undo this.
         int spent = ProdigyData.spentPoints(player);
-        ProdigyData.setLevel(player,
-                Math.min(com.example.tensuraagriculture.skill.prodigy.ProdigyTree.maxLevel(),
-                        points + spent));
+        int level = Math.min(com.example.tensuraagriculture.skill.prodigy.ProdigyTree.maxLevel(),
+                points + spent);
+        ProdigyData.setLevel(player, level);
+        ProdigyData.setXp(player, level * (double) Config.prodigyXpPerLevel());
         com.example.tensuraagriculture.network.ProdigyNetwork.sendXpHud(player, false);
         feedback(ctx, player.getName().getString() + " now has " + points
                 + " Prodigy skill points available.");
