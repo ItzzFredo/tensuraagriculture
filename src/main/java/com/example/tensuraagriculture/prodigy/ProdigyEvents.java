@@ -122,17 +122,6 @@ public final class ProdigyEvents {
         if (takenMult < 1.0) {
             event.setAmount((float) (event.getAmount() * takenMult));
         }
-        // Second Wind: survive a would-be fatal hit at 1 HP.
-        if (Config.prodigySecondWindEnabled()
-                && ProdigyEffects.hasNode(player, "survivor_second_wind")
-                && player.getHealth() - event.getAmount() <= 1.0f
-                && player.level().getGameTime() >= ProdigyData.secondWindReadyAt(player)) {
-            event.setAmount(Math.max(0f, player.getHealth() - 1.0f));
-            ProdigyData.markSecondWindUsed(player,
-                    player.level().getGameTime() + Config.prodigySecondWindCooldownTicks());
-            player.sendSystemMessage(Component.translatable(
-                    "tensuraagriculture.prodigy_tree.second_wind"));
-        }
         // Survivor XP: damage taken.
         if (event.getAmount() > 0) {
             ProdigyXp.addXp(player, ProdigyXp.Source.SURVIVOR, ProdigyXp.DAMAGE_TAKEN);
@@ -156,6 +145,31 @@ public final class ProdigyEvents {
             return;
         }
         learnResistanceForDamage(player, source);
+    }
+
+    /**
+     * Second Wind: survive a would-be fatal hit at 1 HP. Runs on
+     * LivingDamageEvent.Pre so the check uses post-armor/post-mitigation
+     * damage — hits armor would have survived no longer burn the cooldown.
+     */
+    public static void onDamagePre(LivingDamageEvent.Pre event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || !hasProdigy(player)) {
+            return;
+        }
+        if (!Config.prodigySecondWindEnabled()
+                || !ProdigyEffects.hasNode(player, "survivor_second_wind")
+                || player.level().getGameTime() < ProdigyData.secondWindReadyAt(player)) {
+            return;
+        }
+        float newDamage = event.getNewDamage();
+        if (newDamage <= 0 || player.getHealth() - newDamage > 1.0f) {
+            return;
+        }
+        event.setNewDamage(Math.max(0f, player.getHealth() - 1.0f));
+        ProdigyData.markSecondWindUsed(player,
+                player.level().getGameTime() + Config.prodigySecondWindCooldownTicks());
+        player.sendSystemMessage(Component.translatable(
+                "tensuraagriculture.prodigy_tree.second_wind"));
     }
 
     /**
