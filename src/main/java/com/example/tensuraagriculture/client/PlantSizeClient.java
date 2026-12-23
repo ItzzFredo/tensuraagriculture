@@ -18,6 +18,12 @@ public final class PlantSizeClient {
     public static void init() {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
                 InputEvent.MouseScrollingEvent.class, PlantSizeClient::onScroll);
+        // Leaving a world must release scroll capture — otherwise the
+        // stale "adjusting" flag keeps eating the mouse wheel.
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
+                        .LoggingOut.class,
+                e -> PlantSizeClientState.clear());
     }
 
     private static void onScroll(InputEvent.MouseScrollingEvent event) {

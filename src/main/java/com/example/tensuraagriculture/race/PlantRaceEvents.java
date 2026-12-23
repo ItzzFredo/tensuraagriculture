@@ -241,6 +241,11 @@ public final class PlantRaceEvents {
             PlantRaceData.syncSoloTrialStat(player);
             // Reapply persisted Plant Size attributes after relog.
             PlantSizeData.refresh(player);
+            // Push the persisted size to the client — without this the
+            // skill slot shows the default x1.00 until the first scroll.
+            com.example.tensuraagriculture.network.PlantSizeNetwork.sendState(
+                    player, PlantSizeData.isAdjusting(player),
+                    PlantSizeData.getScaleMultiplier(player));
             // Players who evolved to Yggdrasilian before Photosynthesis
             // removal shipped may still have it learned.
             if (PlantRaces.stageOf(player) == PlantStage.YGGDRASILIAN

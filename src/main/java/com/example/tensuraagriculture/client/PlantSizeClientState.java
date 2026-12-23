@@ -14,6 +14,7 @@ public final class PlantSizeClientState {
 
     public static void clear() {
         adjusting = false;
+        scale = 1.0f;
     }
 
     public static boolean isAdjusting() {
