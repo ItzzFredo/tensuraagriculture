@@ -546,7 +546,8 @@ public final class ProdigyEffects {
         if (capOverride > 0) {
             cap = capOverride;
         }
-        int stacks = ProdigyData.artisanStacks(player);
+        int window = (int) sumParam(player, "action_stacks", "window");
+        int stacks = ProdigyData.artisanStacks(player, window > 0 ? window : 200);
         if (cap > 0) {
             stacks = Math.min(stacks, cap);
         }

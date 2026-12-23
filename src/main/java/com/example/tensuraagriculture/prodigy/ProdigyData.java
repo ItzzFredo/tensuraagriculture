@@ -223,8 +223,17 @@ public final class ProdigyData {
         return stacks;
     }
 
-    public static int artisanStacks(Player player) {
-        return data(player).getInt("mm_stacks");
+    /**
+     * Current Muscle Memory stack count, or 0 once the action window has
+     * expired. Stacks must decay — otherwise the bonus lasts forever.
+     */
+    public static int artisanStacks(Player player, int windowTicks) {
+        CompoundTag d = data(player);
+        if (windowTicks > 0
+                && player.level().getGameTime() - d.getLong("mm_time") > windowTicks) {
+            return 0;
+        }
+        return d.getInt("mm_stacks");
     }
 
     // --- Battle Momentum: consecutive-hit stacks ---
