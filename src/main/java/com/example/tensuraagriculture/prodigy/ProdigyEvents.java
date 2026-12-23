@@ -485,17 +485,21 @@ public final class ProdigyEvents {
                 && TensuraAgriculture.MODID.equals(crop.getCrop().getId().getNamespace());
     }
 
+    /** Reentrancy guard: gameMode.destroyBlock fires BreakEvent again. */
+    private static final ThreadLocal<Boolean> VEIN_MINING = ThreadLocal.withInitial(() -> false);
+
     /**
-     * Vein Miner: ores and crops only — digging through a whole farm or
-     * ore pocket is useful, chain-mining stone is not. On a successful
-     * chance roll, flood-fills the same block (up to the cap) and breaks
-     * the vein. Level.destroyBlock does not fire BreakEvent, so there
-     * is no recursion.
+     * Vein Miner: ores and mature crops only — digging through a whole farm or
+     * ore pocket is useful, chain-mining stone is not. Breaks go through the
+     * player's game mode so tool tier, Fortune/Silk Touch, XP, durability and
+     * protection checks all apply; mature crops only, never immature ones.
      */
     private static void tryVeinMine(ServerPlayer player, BlockEvent.BreakEvent event) {
+        if (VEIN_MINING.get()) {
+            return;
+        }
         BlockState originState = event.getState();
-        if (!OreSenseData.isOreBlock(originState)
-                && !(originState.getBlock() instanceof CropBlock)) {
+        if (!isVeinTarget(originState)) {
             return;
         }
         double chance = ProdigyEffects.sumParam(player, "vein_miner", "chance");
@@ -518,28 +522,41 @@ public final class ProdigyEvents {
         visited.add(origin);
         queue.add(origin);
         int broken = 0;
-        while (!queue.isEmpty() && broken < cap) {
-            BlockPos current = queue.poll();
-            for (Direction dir : Direction.values()) {
-                if (broken >= cap) {
-                    break;
-                }
-                BlockPos next = current.relative(dir);
-                if (!visited.add(next) || next.distSqr(origin) > 64) {
-                    continue;
-                }
-                BlockState s = level.getBlockState(next);
-                if (s.isAir() || s.getBlock() != originBlock
-                        || s.getDestroySpeed(level, next) < 0 || s.hasBlockEntity()
-                        || level.isOutsideBuildHeight(next)) {
-                    continue;
-                }
-                if (level.destroyBlock(next, true, player)) {
-                    broken++;
-                    queue.add(next);
+        VEIN_MINING.set(true);
+        try {
+            while (!queue.isEmpty() && broken < cap) {
+                BlockPos current = queue.poll();
+                for (Direction dir : Direction.values()) {
+                    if (broken >= cap) {
+                        break;
+                    }
+                    BlockPos next = current.relative(dir);
+                    if (!visited.add(next) || next.distSqr(origin) > 64) {
+                        continue;
+                    }
+                    BlockState s = level.getBlockState(next);
+                    if (s.isAir() || s.getBlock() != originBlock || !isVeinTarget(s)
+                            || s.getDestroySpeed(level, next) < 0 || s.hasBlockEntity()
+                            || level.isOutsideBuildHeight(next)) {
+                        continue;
+                    }
+                    if (player.gameMode.destroyBlock(next)) {
+                        broken++;
+                        queue.add(next);
+                    }
                 }
             }
+        } finally {
+            VEIN_MINING.remove();
         }
+    }
+
+    /** Ore or mature crop — the only blocks Vein Miner will break. */
+    private static boolean isVeinTarget(BlockState state) {
+        if (OreSenseData.isOreBlock(state)) {
+            return true;
+        }
+        return state.getBlock() instanceof CropBlock crop && crop.isMaxAge(state);
     }
 
     /** Prospector: brief ore reveal pulse, on a cooldown, unless Ore Sense is active. */
