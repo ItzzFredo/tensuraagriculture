@@ -664,6 +664,13 @@ public final class ProdigyEvents {
         if (nonEmpty.isEmpty()) {
             return;
         }
+        // Silk Touch drops the ore block itself — a bonus copy could be
+        // placed and mined again for another roll, so ores get no bonus
+        // when their own block is among the drops. Crops are unaffected.
+        if (OreSenseData.isOreBlock(state)
+                && nonEmpty.stream().anyMatch(s -> s.is(state.getBlock().asItem()))) {
+            return;
+        }
         ItemStack drop = nonEmpty.get(player.getRandom().nextInt(nonEmpty.size())).copy();
         drop.setCount(1);
         Block.popResource(level, event.getPos(), drop);
