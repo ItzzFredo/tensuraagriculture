@@ -191,9 +191,11 @@ public class SkillPotionItem extends Item {
                     com.example.tensuraagriculture.skill.UndertowSkill.UNDERTOW_ID)
                     || skill.getRegistryName().equals(
                     com.example.tensuraagriculture.skill.DaVinciSkill.DA_VINCI_ID)
+                    || skill.getRegistryName().equals(
+                    com.example.tensuraagriculture.skill.ProdigySkill.PRODIGY_ID)
                     || com.example.tensuraagriculture.race.PlantSkills.isPlantSkill(
                     skill.getRegistryName())) {
-                continue; // Undertow, Da Vinci and plant race passives are never potion-granted.
+                continue; // Undertow, Da Vinci, Prodigy and plant race passives are never potion-granted.
             }
             if (effective.test(skill)
                     && storage.getSkill(skill.getRegistryName()).isEmpty()
@@ -386,6 +388,8 @@ public class SkillPotionItem extends Item {
                     com.example.tensuraagriculture.skill.UndertowSkill.UNDERTOW_ID)
                     || skill.getRegistryName().equals(
                     com.example.tensuraagriculture.skill.DaVinciSkill.DA_VINCI_ID)
+                    || skill.getRegistryName().equals(
+                    com.example.tensuraagriculture.skill.ProdigySkill.PRODIGY_ID)
                     || com.example.tensuraagriculture.race.PlantSkills.isPlantSkill(
                     skill.getRegistryName())) {
                 continue;
