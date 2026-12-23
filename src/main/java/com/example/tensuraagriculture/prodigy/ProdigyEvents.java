@@ -376,12 +376,14 @@ public final class ProdigyEvents {
         if (!(victim instanceof ServerPlayer player) || !hasProdigy(player)) {
             return;
         }
-        // Unbreakable capstone: reflect 10% of damage taken.
+        // Unbreakable capstone: reflect 10% of damage taken. Reflect onto
+        // the entity that actually dealt this damage — fall/fire hits must
+        // not retroactively hit an earlier attacker.
         double reflect = ProdigyEffects.sumParam(player, "capstone_survivor", "reflect");
         if (reflect > 0 && event.getNewDamage() > 0) {
-            LivingEntity attacker = victim.getLastHurtByMob();
-            if (attacker != null && attacker.isAlive()) {
-                attacker.hurt(player.damageSources().generic(),
+            net.minecraft.world.entity.Entity attacker = event.getSource().getEntity();
+            if (attacker instanceof LivingEntity living && living.isAlive()) {
+                living.hurt(player.damageSources().generic(),
                         (float) (event.getNewDamage() * reflect / 100.0));
             }
         }
