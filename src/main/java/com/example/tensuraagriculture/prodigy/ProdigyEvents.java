@@ -699,6 +699,13 @@ public final class ProdigyEvents {
             return;
         }
         BlockState originState = event.getState();
+        // DEBUG: temporary vein-miner tracing
+        TensuraAgriculture.LOGGER.info("VeinMine check: {} target={} chance={}",
+                net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                        .getKey(originState.getBlock()),
+                isVeinTarget(originState),
+                ProdigyEffects.sumParam(player, "vein_miner", "chance")
+                        + ProdigyEffects.sumParam(player, "capstone_artisan", "vein_chance"));
         if (!isVeinTarget(originState)) {
             return;
         }
@@ -746,12 +753,20 @@ public final class ProdigyEvents {
                     if (player.gameMode.destroyBlock(next)) {
                         broken++;
                         queue.add(next);
+                    } else {
+                        TensuraAgriculture.LOGGER.info(
+                                "VeinMine: destroyBlock refused {} at {}",
+                                net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                                        .getKey(s.getBlock()), next);
                     }
                 }
             }
         } finally {
             VEIN_MINING.remove();
         }
+        TensuraAgriculture.LOGGER.info("VeinMine: broke {} blocks from {}",
+                broken, net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                        .getKey(originBlock));
     }
 
     /** Ore or mature crop — the only blocks Vein Miner will break. */
