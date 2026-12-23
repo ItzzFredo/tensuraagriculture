@@ -85,7 +85,7 @@ public class ModItems {
                 () -> new BurnTimeItem(153_600, new Item.Properties()));
         MAGICIUM_APPLE = ITEMS.register("magicium_apple", () -> new MagiciumAppleItem(new Item.Properties()));
         MAGICIUM_UPGRADE = ITEMS.register("magicium_upgrade",
-                () -> new MagiciumUpgradeItem(new Item.Properties().stacksTo(16)));
+                () -> new MagiciumUpgradeItem());
         ITEMS.register("magicium_farmland", () -> new net.minecraft.world.item.BlockItem(
                 ModBlocks.MAGICIUM_FARMLAND.get(), new Item.Properties()));
         ITEMS.register("magicium_growth_accelerator", () -> new net.minecraft.world.item.BlockItem(

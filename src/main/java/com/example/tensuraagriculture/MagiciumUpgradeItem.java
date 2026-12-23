@@ -2,16 +2,15 @@ package com.example.tensuraagriculture;
 
 import java.util.List;
 
-import com.blakebr0.mysticalagriculture.api.machine.IMachineUpgrade;
 import com.blakebr0.mysticalagriculture.api.machine.IUpgradeableMachine;
 import com.blakebr0.mysticalagriculture.api.machine.MachineUpgradeTier;
+import com.blakebr0.mysticalagriculture.item.MachineUpgradeItem;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
@@ -27,14 +26,15 @@ import net.minecraft.world.level.Level;
  * one-tick floor), 2/3 fuel usage per tick, ~1.7x fuel buffer, and +4
  * harvest range on the Harvester.
  */
-public class MagiciumUpgradeItem extends Item implements IMachineUpgrade {
-    public MagiciumUpgradeItem(Item.Properties properties) {
-        super(properties);
+public class MagiciumUpgradeItem extends MachineUpgradeItem {
+    public MagiciumUpgradeItem() {
+        super(MachineUpgradeTier.AWAKENED_SUPREMIUM);
     }
 
+    /** Keeps the previous stacksTo(16) — the parent ctor takes no Properties. */
     @Override
-    public MachineUpgradeTier getTier() {
-        return MachineUpgradeTier.AWAKENED_SUPREMIUM;
+    public int getMaxStackSize(ItemStack stack) {
+        return 16;
     }
 
     @Override
