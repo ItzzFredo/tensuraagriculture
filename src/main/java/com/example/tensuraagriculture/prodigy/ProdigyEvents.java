@@ -13,6 +13,7 @@ import com.example.tensuraagriculture.network.OreSenseNetwork;
 import com.example.tensuraagriculture.ore.OreSenseData;
 import com.example.tensuraagriculture.skill.ProdigySkill;
 
+import it.unimi.dsi.fastutil.objects.Object2IntMap.Entry;
 import io.github.manasmods.manascore.network.api.util.Changeable;
 import io.github.manasmods.manascore.skill.api.ManasSkill;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -24,14 +25,22 @@ import io.github.manasmods.tensura.damage.TensuraDamageHelper;
 import io.github.manasmods.tensura.util.SubordinateHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.util.Mth;
+import net.minecraft.util.StringUtil;
+import net.minecraft.world.inventory.AnvilMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -444,10 +453,163 @@ public final class ProdigyEvents {
         if (pct <= 0) {
             return;
         }
+        // NeoForge only honours cost changes when the event also supplies
+        // an output (otherwise vanilla recomputes everything and the
+        // discount is dropped). Replicate vanilla's createResult for the
+        // paxel case, then apply the discount to the real numbers.
+        AnvilComputation c = computeAnvilResult(player, event.getLeft(),
+                event.getRight(), event.getName());
+        if (c.output().isEmpty()) {
+            return; // invalid combo — let vanilla produce its empty result
+        }
         double keep = 1.0 - Math.min(95.0, pct) / 100.0;
-        event.setMaterialCost(Math.max(1,
-                (int) Math.ceil(event.getMaterialCost() * keep)));
-        event.setCost(Math.max(1L, (long) Math.ceil(event.getCost() * keep)));
+        int materialCost = c.materialCost() > 0
+                ? Math.max(1, (int) Math.ceil(c.materialCost() * keep)) : 0;
+        long cost = Math.max(1L, (long) Math.ceil(c.cost() * keep));
+        if (cost >= 40 && !player.getAbilities().instabuild) {
+            return; // still too expensive — let vanilla decide
+        }
+        event.setOutput(c.output());
+        event.setMaterialCost(materialCost);
+        event.setCost(cost);
+    }
+
+    private record AnvilComputation(ItemStack output, int materialCost, long cost) {}
+
+    /**
+     * Mirrors {@link net.minecraft.world.inventory.AnvilMenu#createResult()}
+     * for a paxel in the left slot. Returns the vanilla result, material
+     * cost and XP cost so the caller can discount them.
+     */
+    private static AnvilComputation computeAnvilResult(Player player, ItemStack itemstack,
+            ItemStack itemstack2, String itemName) {
+        ItemStack empty = ItemStack.EMPTY;
+        if (!EnchantmentHelper.canStoreEnchantments(itemstack)) {
+            return new AnvilComputation(empty, 0, 0);
+        }
+        ItemStack itemstack1 = itemstack.copy();
+        ItemEnchantments.Mutable enchants = new ItemEnchantments.Mutable(
+                EnchantmentHelper.getEnchantmentsForCrafting(itemstack1));
+        long priorWork = (long) itemstack.getOrDefault(DataComponents.REPAIR_COST, 0)
+                + (long) itemstack2.getOrDefault(DataComponents.REPAIR_COST, 0);
+        int materialCost = 0;
+        int addedCost = 0;
+        boolean rightIsBook = false;
+        if (!itemstack2.isEmpty()) {
+            rightIsBook = itemstack2.has(DataComponents.STORED_ENCHANTMENTS);
+            if (itemstack1.isDamageableItem()
+                    && itemstack1.getItem().isValidRepairItem(itemstack, itemstack2)) {
+                int repair = Math.min(itemstack1.getDamageValue(),
+                        itemstack1.getMaxDamage() / 4);
+                if (repair <= 0) {
+                    return new AnvilComputation(empty, 0, 0);
+                }
+                int used;
+                for (used = 0; repair > 0 && used < itemstack2.getCount(); used++) {
+                    itemstack1.setDamageValue(itemstack1.getDamageValue() - repair);
+                    addedCost++;
+                    repair = Math.min(itemstack1.getDamageValue(),
+                            itemstack1.getMaxDamage() / 4);
+                }
+                materialCost = used;
+            } else {
+                if (!rightIsBook && (!itemstack1.is(itemstack2.getItem())
+                        || !itemstack1.isDamageableItem())) {
+                    return new AnvilComputation(empty, 0, 0);
+                }
+                if (itemstack1.isDamageableItem() && !rightIsBook) {
+                    int remaining = itemstack.getMaxDamage() - itemstack.getDamageValue();
+                    int sacrifice = itemstack2.getMaxDamage() - itemstack2.getDamageValue();
+                    int bonus = sacrifice + itemstack1.getMaxDamage() * 12 / 100;
+                    int repaired = itemstack1.getMaxDamage() - (remaining + bonus);
+                    if (repaired < 0) {
+                        repaired = 0;
+                    }
+                    if (repaired < itemstack1.getDamageValue()) {
+                        itemstack1.setDamageValue(repaired);
+                        addedCost += 2;
+                    }
+                }
+                ItemEnchantments rightEnchants =
+                        EnchantmentHelper.getEnchantmentsForCrafting(itemstack2);
+                boolean anyApplied = false;
+                boolean anyRejected = false;
+                for (Entry<Holder<Enchantment>> entry : rightEnchants.entrySet()) {
+                    Holder<Enchantment> holder = entry.getKey();
+                    int leftLevel = enchants.getLevel(holder);
+                    int newLevel = entry.getIntValue();
+                    newLevel = leftLevel == newLevel ? newLevel + 1 : Math.max(newLevel, leftLevel);
+                    Enchantment enchantment = holder.value();
+                    boolean compatible = itemstack.supportsEnchantment(holder)
+                            || player.getAbilities().instabuild;
+                    for (Holder<Enchantment> existing : enchants.keySet()) {
+                        if (!existing.equals(holder)
+                                && !Enchantment.areCompatible(holder, existing)) {
+                            compatible = false;
+                            addedCost++;
+                        }
+                    }
+                    if (!compatible) {
+                        anyRejected = true;
+                    } else {
+                        anyApplied = true;
+                        if (newLevel > enchantment.getMaxLevel()) {
+                            newLevel = enchantment.getMaxLevel();
+                        }
+                        enchants.set(holder, newLevel);
+                        int enchantCost = enchantment.getAnvilCost();
+                        if (rightIsBook) {
+                            enchantCost = Math.max(1, enchantCost / 2);
+                        }
+                        addedCost += enchantCost * newLevel;
+                        if (itemstack.getCount() > 1) {
+                            addedCost = 40;
+                        }
+                    }
+                }
+                if (anyRejected && !anyApplied) {
+                    return new AnvilComputation(empty, 0, 0);
+                }
+            }
+        }
+        int renameCost = 0;
+        if (itemName != null && !StringUtil.isBlank(itemName)) {
+            if (!itemName.equals(itemstack.getHoverName().getString())) {
+                renameCost = 1;
+                addedCost += renameCost;
+                itemstack1.set(DataComponents.CUSTOM_NAME, Component.literal(itemName));
+            }
+        } else if (itemstack.has(DataComponents.CUSTOM_NAME)) {
+            renameCost = 1;
+            addedCost += renameCost;
+            itemstack1.remove(DataComponents.CUSTOM_NAME);
+        }
+        if (rightIsBook && !itemstack1.isBookEnchantable(itemstack2)) {
+            itemstack1 = empty;
+        }
+        long cost = Mth.clamp(priorWork + addedCost, 0L, Integer.MAX_VALUE);
+        if (addedCost <= 0) {
+            itemstack1 = empty;
+        }
+        if (renameCost == addedCost && renameCost > 0 && cost >= 40) {
+            cost = 39;
+        }
+        if (cost >= 40 && !player.getAbilities().instabuild) {
+            itemstack1 = empty;
+        }
+        if (!itemstack1.isEmpty()) {
+            int repairCost = itemstack1.getOrDefault(DataComponents.REPAIR_COST, 0);
+            int rightRepairCost = itemstack2.getOrDefault(DataComponents.REPAIR_COST, 0);
+            if (repairCost < rightRepairCost) {
+                repairCost = rightRepairCost;
+            }
+            if (renameCost != addedCost || renameCost == 0) {
+                repairCost = AnvilMenu.calculateIncreasedRepairCost(repairCost);
+            }
+            itemstack1.set(DataComponents.REPAIR_COST, repairCost);
+            EnchantmentHelper.setEnchantments(itemstack1, enchants.toImmutable());
+        }
+        return new AnvilComputation(itemstack1, materialCost, cost);
     }
 
     /**
