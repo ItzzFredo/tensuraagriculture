@@ -24,9 +24,12 @@ public final class GearFishingEp {
         if (amount <= 0.0) {
             return;
         }
-        // While fishing the rod is the player's use item.
-        ItemStack rod = event.getEntity().getUseItem();
-        if (rod == null || rod.isEmpty() || !(rod.getItem() instanceof net.minecraft.world.item.FishingRodItem)) {
+        // getUseItem() is empty by the time the catch lands (reeling already
+        // stopped), so check it first, then main hand, then off hand.
+        net.minecraft.world.entity.player.Player player = event.getEntity();
+        ItemStack rod = firstRod(player.getUseItem(), player.getMainHandItem(),
+                player.getOffhandItem());
+        if (rod == null) {
             return;
         }
         DataComponentType<Double> epType = TensuraDataComponents.EP.get();
@@ -41,5 +44,15 @@ public final class GearFishingEp {
         if (updated > current) {
             rod.set(epType, updated);
         }
+    }
+
+    private static ItemStack firstRod(ItemStack... candidates) {
+        for (ItemStack stack : candidates) {
+            if (stack != null && !stack.isEmpty()
+                    && stack.getItem() instanceof net.minecraft.world.item.FishingRodItem) {
+                return stack;
+            }
+        }
+        return null;
     }
 }
