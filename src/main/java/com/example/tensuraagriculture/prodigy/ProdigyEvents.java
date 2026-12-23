@@ -702,7 +702,10 @@ public final class ProdigyEvents {
         if (!isVeinTarget(originState)) {
             return;
         }
-        double chance = ProdigyEffects.sumParam(player, "vein_miner", "chance");
+        // Master Hand (capstone_artisan.vein_chance) tops the roll up —
+        // 25% base + 75% = guaranteed vein mining.
+        double chance = ProdigyEffects.sumParam(player, "vein_miner", "chance")
+                + ProdigyEffects.sumParam(player, "capstone_artisan", "vein_chance");
         int cap = (int) ProdigyEffects.sumParam(player, "vein_miner", "cap");
         if (chance <= 0 || cap <= 0) {
             return;
