@@ -42,11 +42,15 @@ public class MagiciumGrowthAcceleratorBlock extends Block {
 
     @Override
     public void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        BlockPos cropPos = findBonemealable(level, pos);
-        if (cropPos != null) {
-            BlockState cropState = level.getBlockState(cropPos);
-            for (int i = 0; i < Config.growthAcceleratorGrowthMultiplier(); i++) {
-                cropState.randomTick(level, cropPos, random);
+        // Keep the tick scheduled even while disabled so re-enabling the
+        // feature revives already-placed accelerators.
+        if (Config.growthAcceleratorEnabled()) {
+            BlockPos cropPos = findBonemealable(level, pos);
+            if (cropPos != null) {
+                BlockState cropState = level.getBlockState(cropPos);
+                for (int i = 0; i < Config.growthAcceleratorGrowthMultiplier(); i++) {
+                    cropState.randomTick(level, cropPos, random);
+                }
             }
         }
         level.scheduleTick(pos, this, nextDelayTicks(random));
