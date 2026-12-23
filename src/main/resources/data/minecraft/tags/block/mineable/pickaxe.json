@@ -1,6 +1,9 @@
 {
   "replace": false,
   "values": [
-    "tensuraagriculture:magicium_growth_accelerator"
+    "tensuraagriculture:magicium_coal_block",
+    "tensuraagriculture:magicium_gemstone_block",
+    "tensuraagriculture:magicium_growth_accelerator",
+    "tensuraagriculture:magicium_ingot_block"
   ]
 }
