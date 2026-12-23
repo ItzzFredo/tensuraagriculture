@@ -81,6 +81,8 @@ public final class PlantRaceEvents {
         List<BlockPos> growthTargets = new ArrayList<>(); // this cycle's growth targets
         long growthTargetCycle;     // growthReadyAt value they were picked under
         int growthTargetIndex;      // round-robin cursor into growthTargets
+        int growthScanRadius;       // radius the current picks were scanned with
+        long growthScanRetryAt;     // next allowed scan after an empty result
         long lastRootPulse;    // last world-root mob strike (game time)
         long lastSweep;        // last subordinate sweep (game time)
     }
@@ -641,14 +643,27 @@ public final class PlantRaceEvents {
         }
         BlockPos center = player.blockPosition();
         double mastery = growthMastery(player);
-        if (s.growthTargetCycle != s.growthReadyAt) {
+        // Rescan on a new budget cycle, when a wider radius asks (World
+        // Root's domain outranks Verdant Touch's smaller radius), or when
+        // the last scan came up empty and its retry time has passed —
+        // growthReadyAt can't advance without a target, so an empty area
+        // would otherwise trigger a full-radius scan every spread tick.
+        boolean rescan = s.growthTargetCycle != s.growthReadyAt
+                || radius > s.growthScanRadius
+                || (s.growthTargets.isEmpty() && now >= s.growthScanRetryAt);
+        if (rescan) {
             s.growthTargets = findBonemeables(level, center, radius,
                     growthTargetCount(mastery));
             s.growthTargetCycle = s.growthReadyAt;
+            s.growthScanRadius = radius;
             s.growthTargetIndex = 0;
             if (s.growthTargets.isEmpty()) {
+                s.growthScanRetryAt = now + growthIntervalTicks();
                 return;
             }
+        }
+        if (s.growthTargets.isEmpty()) {
+            return;
         }
         BlockPos target = null;
         for (int i = 0; i < s.growthTargets.size(); i++) {
@@ -664,6 +679,7 @@ public final class PlantRaceEvents {
         if (target == null) {
             s.growthTargets.clear(); // force a fresh pick next cycle
             s.growthTargetCycle = -1;
+            s.growthScanRadius = 0;
             return;
         }
         if (!consumeGrowthTick(player, now, mastery)) {
