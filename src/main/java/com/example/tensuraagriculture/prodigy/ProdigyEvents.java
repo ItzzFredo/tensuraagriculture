@@ -207,7 +207,7 @@ public final class ProdigyEvents {
             }
         });
         player.sendSystemMessage(Component.translatable(
-                "tensuraagriculture.prodigy.hard_lesson.learned", match.getName()));
+                "tensuraagriculture.skill.prodigy.hard_lesson.learned", match.getName()));
         return true;
     }
 
