@@ -107,7 +107,11 @@ config="${mod_id}.mixins.json"
     modId="tensura"
     type="required"
     versionRange="[0,)"
-    ordering="NONE"
+    # AFTER is required: our skill classes extend tensura's Skill, whose
+    # static init reads ConfigRegistry — tensura must construct (and
+    # register its configs) before we load those classes, or
+    # Skill.SKILL_CONFIG latches null and every getMaxMastery() NPEs.
+    ordering="AFTER"
     side="BOTH"
 
 # Optional: Mystical Agradditions gates our paxels - their recipes and
