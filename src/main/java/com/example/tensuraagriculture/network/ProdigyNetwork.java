@@ -249,11 +249,46 @@ public final class ProdigyNetwork {
         sendMiningSpeedMult(player);
     }
 
+    /** Last mining-speed value sent per player, for change detection. */
+    private static final java.util.Map<java.util.UUID, Float> MINING_SPEED_LAST_SENT =
+            new java.util.HashMap<>();
+
+    /**
+     * The multiplier the client should apply. Must mirror the server-side
+     * {@code onBreakSpeed} gate exactly: no Prodigy (untoggled, disabled
+     * or unlearned) means 1.0, otherwise the client would predict faster
+     * breaks than the server allows.
+     */
+    private static float miningSpeedMultFor(ServerPlayer player) {
+        return (float) (com.example.tensuraagriculture.prodigy.ProdigyXp.hasProdigy(player)
+                ? com.example.tensuraagriculture.prodigy.ProdigyEffects.miningSpeedMult(player)
+                : 1.0);
+    }
+
     /** Pushes the Strong Arm multiplier; the client needs it for break progress. */
     public static void sendMiningSpeedMult(ServerPlayer player) {
-        PacketDistributor.sendToPlayer(player, new MiningSpeedPayload(
-                (float) com.example.tensuraagriculture.prodigy.ProdigyEffects
-                        .miningSpeedMult(player)));
+        float mult = miningSpeedMultFor(player);
+        MINING_SPEED_LAST_SENT.put(player.getUUID(), mult);
+        PacketDistributor.sendToPlayer(player, new MiningSpeedPayload(mult));
+    }
+
+    /**
+     * Called ~once per second from the player tick: resend only when the
+     * value actually changed — covers the Muscle Memory window expiring,
+     * /prodigy level|points|xp|reset, and Prodigy toggles, none of which
+     * fire a dedicated sync.
+     */
+    public static void syncMiningSpeedMult(ServerPlayer player) {
+        float mult = miningSpeedMultFor(player);
+        Float last = MINING_SPEED_LAST_SENT.get(player.getUUID());
+        if (last == null || Math.abs(last - mult) > 0.0001f) {
+            sendMiningSpeedMult(player);
+        }
+    }
+
+    /** Drops the per-player sync record on disconnect. */
+    public static void forgetMiningSpeedSync(java.util.UUID id) {
+        MINING_SPEED_LAST_SENT.remove(id);
     }
 
     /**

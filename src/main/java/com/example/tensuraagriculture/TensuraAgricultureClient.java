@@ -16,6 +16,13 @@ public class TensuraAgricultureClient {
         // Plant Size: scroll-wheel capture while the skill key is held.
         com.example.tensuraagriculture.client.PlantSizeClient.init();
 
+        // Leaving a world must drop the synced Strong Arm multiplier —
+        // otherwise a stale value keeps speeding up (or slowing) breaks.
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(
+                net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent
+                        .LoggingOut.class,
+                e -> com.example.tensuraagriculture.client.ProdigyClientState.clear());
+
         // The reincarnation screen reads Tensura's starting-skill pool
         // client-side, so keep Prodigy in it here too.
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(

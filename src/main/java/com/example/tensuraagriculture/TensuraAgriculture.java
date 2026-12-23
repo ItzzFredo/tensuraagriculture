@@ -106,7 +106,14 @@ public class TensuraAgriculture {
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onAnvilUpdate);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onPlayerTick);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
                     .addListener(com.example.tensuraagriculture.prodigy.ProdigyEvents::onPlayerLoggedIn);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS
+                    .addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent
+                            .PlayerLoggedOutEvent e) ->
+                            com.example.tensuraagriculture.network.ProdigyNetwork
+                                    .forgetMiningSpeedSync(e.getEntity().getUUID()));
             // Plant race passives (Photosynthesis, Bark Skin, Deep Roots,
             // Verdant Touch) + fire weakness — all automatic, stage-gated.
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS

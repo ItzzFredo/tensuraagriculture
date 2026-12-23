@@ -771,6 +771,18 @@ public final class ProdigyEvents {
                 List.copyOf(ProdigyEffects.allOreIds())));
     }
 
+    /**
+     * Player tick: ~once per second, resend the Strong Arm mining-speed
+     * multiplier when it changed (Muscle Memory window expiry, /prodigy
+     * commands, Prodigy toggles) — none of those fire a dedicated sync.
+     */
+    public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post event) {
+        if (!(event.getEntity() instanceof ServerPlayer player) || player.tickCount % 20 != 0) {
+            return;
+        }
+        com.example.tensuraagriculture.network.ProdigyNetwork.syncMiningSpeedMult(player);
+    }
+
     /** Login: refresh attribute effects and push tree state to the client. */
     public static void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
