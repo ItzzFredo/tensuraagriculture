@@ -195,9 +195,10 @@ public class DaVinciSkill extends Skill {
         }
         tag.putLong("da_vinci_tick", now);
         instance.markDirty();
-        if (instance.isToggled() && enabled()) {
-            applyPassives(instance, player);
-        }
+        // Always refresh: applyPassives removes the modifiers itself when
+        // the skill is toggled off or the feature flags got disabled, so
+        // bonuses can't linger after da_vinci/prodigy is turned off.
+        applyPassives(instance, player);
     }
 
     // --- Passive attribute management ---
